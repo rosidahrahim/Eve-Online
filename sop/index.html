@@ -56,7 +56,7 @@ footer li{margin:3px 0}
 <h1>Gas Harvesting and J-Space to K-Space Transport</h1>
 <div class="docinfo">
   <div><b>Applies to</b><span>All members conducting gas harvesting or hauling</span></div>
-  <div><b>Revision</b><span>1.1</span></div>
+  <div><b>Revision</b><span>1.2</span></div>
   <div><b>Date</b><span>6 December 2026</span></div>
 </div>
 <nav class="jump" aria-label="Sections">
@@ -87,6 +87,7 @@ footer li{margin:3px 0}
 <tbody>
 <tr><td>J-space / K-space</td><td>Wormhole space / known space.</td></tr>
 <tr><td>Command ship</td><td>The ship providing boosts to the harvester. In current operations, the Odysseus.</td></tr>
+<tr><td>Scanning ship</td><td>The ship used to scan and bookmark signatures. In current operations, the Astero.</td></tr>
 <tr><td>Harvester</td><td>The low-cost ship fitted with gas cloud harvesters.</td></tr>
 <tr><td>Hauler</td><td>The dedicated ship used to move cargo through K-space. In current operations, the Torrent.</td></tr>
 <tr><td>Site bookmark</td><td>The default bookmark created directly from the scan window for a gas site.</td></tr>
@@ -115,6 +116,14 @@ footer li{margin:3px 0}
   <li><span class="n">4.1.2</span><b>Sleepers present on arrival.</b> The site shall be abandoned. The Sleeper timer starts when any pilot first initiates warp to the site and runs approximately 15 to 20 minutes, so Sleepers on arrival indicate a prior visit of at least that duration. Whether the visitor was hostile cannot be determined.</li>
   <li><span class="n">4.1.3</span><b>Ordinary Perimeter Reservoir.</b> Sentry towers were replaced with Sleeper NPCs in patch 2026-03-18.1. The site shall be treated as any other gas site: harvest, then withdraw before the spawn.</li>
   <li><span class="n">4.1.4</span><b>Cloud spacing.</b> A site contains two clouds approximately 50 km apart. The cloud being harvested may therefore be well removed from the warp-in point.</li>
+  <li><span class="n">4.1.5</span><b>Scanning ship restriction.</b> The scanning ship shall be used to scan and bookmark signatures only. It shall not warp to a gas site. Any pilot initiating warp to a site starts the Sleeper timer, and a warp-in by the scanning ship would consume the harvesting window.</li>
+  <li><span class="n">4.1.6</span><b>Deployment sequence.</b> Once all signatures are scanned and bookmarked, the following sequence shall be carried out at the command ship's safe spot:
+    <ol type="a">
+      <li>The command ship pilot ejects the harvester from the maintenance bay.</li>
+      <li>The scanning pilot ejects from the scanning ship and boards the harvester.</li>
+      <li>The command ship pilot stows the scanning ship in the maintenance bay.</li>
+      <li>Both ships proceed to the site in accordance with paragraph 4.2.</li>
+    </ol></li>
 </ol>
 </section>
 
@@ -173,6 +182,7 @@ footer li{margin:3px 0}
 <tr><td>Warp core stabilizer and MJD</td><td>Does not prevent the jump from being interrupted.</td><td><span class="tag ok">Confirmed</span></td></tr>
 <tr><td>Warp disruption</td><td>A warp disruptor applies 1 point and a warp scrambler 2 points. A stabilizer is an active, non-stackable low-slot module giving +2 warp core strength. No quantity of stabilizers permits warping out of a bubble.</td><td><span class="tag ok">Confirmed</span></td></tr>
 <tr><td>Cloaking</td><td>Within 2,000 m of any object, including gas clouds, a ship cannot cloak and a cloaked ship is decloaked. Being targeted prevents cloaking. After decloaking, a ship cannot target for up to 27 s (6 s with a covert ops cloak).</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>Cloak trick</td><td>A ship aligns and gains speed while cloaked, allowing near-instant warp after uncloaking. The cloak is deactivated just before the propulsion cycle completes. It does not make a ship immune to destruction and provides no guaranteed protection at crowded gates.</td><td><span class="tag ok">Confirmed</span></td></tr>
 <tr><td>MJD completing while cloaked</td><td>Decloaks the ship.</td><td><span class="tag ok">Confirmed</span></td></tr>
 <tr><td>Ships as objects for the 2,000 m rule</td><td>Clouds, cans, drones and structures are listed. Ships are not.</td><td><span class="tag warn">Unverified</span></td></tr>
 <tr><td>Warp core strength of the command ship</td><td>To be read from Show Info. Most ships have none.</td><td><span class="tag warn">Check in game</span></td></tr>
@@ -185,7 +195,7 @@ footer li{margin:3px 0}
 <ol class="para">
   <li><span class="n">7.1.1</span>One hauler shall be positioned, fitted, at the hub most frequently used. A second hub shall be added only when the reserve and the record of completed runs justify the idle capital.</li>
   <li><span class="n">7.1.2</span>The hauler is a Deep Space Transport. Its pilot shall hold Upwell Hauler V and Transport Ships I. Skills shall be confirmed before purchase.</li>
-  <li><span class="n">7.1.3</span>The hauler shall be fitted for tank, align and warp. Fleet hangars are not affected by cargohold modules or rigs. Deep Space Transports may fit an Interdiction Nullifier, which grants temporary immunity to interdiction bubbles.</li>
+  <li><span class="n">7.1.3</span>The hauler shall be fitted for tank, align and warp. Fleet hangars are not affected by cargohold modules or rigs. Deep Space Transports may fit an Interdiction Nullifier, which grants temporary immunity to interdiction bubbles. If the cloak trick (paragraph 7.3, step 5) is to be used, a standard cloaking device and a microwarpdrive shall be fitted, and the trade-off against tank shall be tested on the actual fit.</li>
   <li><span class="n">7.1.4</span>Two shuttles shall be carried in the command ship's maintenance bay. A shuttle adds negligible mass to the wormhole and moves the pilot quickly to the hub.</li>
 </ol>
 </section>
@@ -194,7 +204,7 @@ footer li{margin:3px 0}
 <div class="scroll"><table>
 <thead><tr><th>Ship</th><th>Capacity</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><b>Torrent</b> (DST)</td><td>3,000 m&sup3; cargo plus 30,000 m&sup3; fleet hangar: approximately 33,000 m&sup3; per trip</td><td>Mass 19.8M kg. The 60,000 m&sup3; infrastructure hold accepts only permitted item types and shall not be counted for gas. <span class="tag warn">Unverified</span>: that gas may be carried in the fleet hangar, and whether the ship can cloak. Both shall be confirmed in game.</td></tr>
+<tr><td><b>Torrent</b> (DST)</td><td>3,000 m&sup3; cargo plus 30,000 m&sup3; fleet hangar: approximately 33,000 m&sup3; per trip</td><td>Mass 19.8M kg. The 60,000 m&sup3; infrastructure hold accepts only permitted item types and shall not be counted for gas. A standard cloaking device may be fitted, as it works on any ship. <span class="tag warn">Unverified</span>: that gas may be carried in the fleet hangar, and whether a covert ops cloak can be fitted. Both shall be confirmed in game.</td></tr>
 <tr><td><b>Blockade runner</b></td><td>Just over 10,000 m&sup3; when fitted for cargo</td><td>Can fit a covert ops cloak and warp while cloaked. The principal danger is warp bubbles in wormhole space. Smaller capacity requires more crossings.</td></tr>
 </tbody></table></div>
 <p class="sub">A stockpile of 44,000 m&sup3; requires approximately two Torrent trips or five blockade runner trips. The hauler shall be selected by volume: large batches favour the Torrent; small, frequent batches favour the blockade runner.</p>
@@ -205,6 +215,7 @@ footer li{margin:3px 0}
   <li><b>The pilot shall take a shuttle through the holes to the hub</b> and board the pre-fitted hauler. The second shuttle shall be retained for the next run.</li>
   <li><b>The empty hauler shall be flown into J-space.</b> It shall not be brought in until the stockpile justifies the trip.</li>
   <li><b>Cargo shall be loaded and the hauler shall depart immediately.</b> The command ship serves as the warehouse. The hauler shall not remain on grid.</li>
+  <li><b>On each departure, the hauler shall use the cloak trick</b> (if fitted and tested): align to the destination, activate the cloak and the microwarpdrive, deactivate the cloak just before the microwarpdrive cycle completes, then warp. The trick shall be tested in safe space with the actual fit and skills before use in dangerous space. It does not guarantee protection against a hostile.</li>
   <li><b>The hauler shall fly out, sell and return.</b> The hub market shall be used. Realised sales, not estimates, shall be recorded.</li>
   <li><b>If the hole collapses while the pilot is in K-space,</b> the command ship shall scan the replacement connection from inside the chain while the pilot waits at the hub. The command ship may launch probes, cloak and continue scanning cloaked. This shall be done only when the intel gate is Green.</li>
 </ol>
@@ -223,7 +234,8 @@ footer li{margin:3px 0}
 <div class="scroll"><table>
 <thead><tr><th>Item</th><th>Method</th></tr></thead>
 <tbody>
-<tr><td>Whether the Torrent can cloak, and whether it carries gas in the fleet hangar</td><td>Fitting window and Show Info</td></tr>
+<tr><td>Whether the Torrent carries gas in the fleet hangar</td><td>Fitting window and Show Info</td></tr>
+<tr><td>Whether the Torrent's fit reaches the speed required for the cloak trick</td><td>Live test in safe space</td></tr>
 <tr><td>Hole maximum jump mass against a loaded Torrent</td><td>Wormhole information window</td></tr>
 <tr><td>Command ship warp core strength against a scrambler</td><td>Show Info</td></tr>
 <tr><td>Harvester align time with and without the boost</td><td>Live test at a quiet site</td></tr>
@@ -238,6 +250,7 @@ footer li{margin:3px 0}
     <li><a href="https://wiki.eveuniversity.org/Cloaking">EVE University Wiki: Cloaking</a></li>
     <li><a href="https://wiki.eveuniversity.org/Warp_core_strength">EVE University Wiki: Warp core strength</a> and <a href="https://wiki.eveuniversity.org/Warp_Core_Stabilizer">Warp Core Stabilizer</a></li>
     <li><a href="https://wiki.eveuniversity.org/Gas_cloud_harvesting">EVE University Wiki: Gas cloud harvesting</a></li>
+    <li><a href="https://wiki.eveuniversity.org/Cloak_trick">EVE University Wiki: Cloak trick</a></li>
     <li><a href="https://wiki.eveuniversity.org/Torrent">EVE University Wiki: Torrent</a>, <a href="https://wiki.eveuniversity.org/Blockade_Runners">Blockade Runners</a> and <a href="https://wiki.eveuniversity.org/Hauling">Hauling</a></li>
     <li><a href="https://www.eveonline.com/news/view/patch-notes-version-23-02">Patch Notes, Version 23.02 (2026-03-18.1)</a></li>
     <li><a href="https://all-out.github.io/guides/wormhole-gas/">All-Out Guide to Wormhole Gas</a>: cloud spacing of approximately 50 km and the warp-in timer</li>
