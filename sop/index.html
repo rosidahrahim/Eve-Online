@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOP: Gas Huffing and J-Space to K-Space Transport</title>
+<title>SOP: Gas Harvesting and J-Space to K-Space Transport</title>
 <style>
 :root{--bg:#eef1f4;--ink:#14222e;--muted:#55677a;--line:#d2dae2;--accent:#0a6f8c;--duck:#973231;--panel:rgba(255,255,255,.84);--accent-soft:#dcf0f5;--ok:#1d7a46;--ok-soft:#dff3e7;--bad:#b3261e;--bad-soft:#fbe3e1;--warn:#9a5a00;--warn-soft:#fdf0d5;--stripe:rgba(10,111,140,.05);color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1a24;--ink:#e5edf3;--muted:#93a7b8;--line:#27394a;--accent:#55c4e2;--duck:#c75757;--panel:rgba(20,36,47,.82);--accent-soft:#123a47;--ok:#5fd08c;--ok-soft:#14392a;--bad:#ff8a80;--bad-soft:#43201e;--warn:#f2c14e;--warn-soft:#3a2f12;--stripe:rgba(85,196,226,.06);color-scheme:dark}}
@@ -12,17 +12,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 main{max-width:860px;margin:0 auto;padding:32px 16px 56px}
 .back{display:inline-flex;gap:6px;margin:0 0 18px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.9rem;font-weight:600;text-decoration:none}
 .back:hover{border-color:var(--accent)}
-h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 6px;color:var(--duck)}
+.kicker{margin:0 0 4px;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 10px;color:var(--duck)}
 h2{font-size:1.3rem;margin:36px 0 10px;color:var(--accent)}
-h3{font-size:1.05rem;margin:18px 0 6px}
-.sub{color:var(--muted);margin:0 0 14px}
-.meta{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+h3{font-size:1.05rem;margin:20px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px}
+.docinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0 18px}
+.docinfo div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.docinfo b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.docinfo span{font-size:.95rem}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 nav.jump a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none}
 nav.jump a:hover{border-color:var(--accent)}
 section.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
 section.card h3:first-child{margin-top:0}
-ul,ol{padding-left:22px;margin:6px 0}li{margin:5px 0}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:6px 0}
+ol.para{list-style:none;padding:0;margin:8px 0}
+ol.para>li{position:relative;padding-left:52px;margin:10px 0}
+ol.para>li>.n{position:absolute;left:0;top:0;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -33,12 +40,10 @@ tbody tr:nth-child(even){background:var(--stripe)}
 .tag.warn{background:var(--warn-soft);color:var(--warn)}
 .tag.bad{background:var(--bad-soft);color:var(--bad)}
 .callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
-.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
 ol.drill{counter-reset:s;list-style:none;padding:0}
 ol.drill li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0}
 ol.drill li::before{content:counter(s);position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:26px}
 a{color:var(--accent)}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:5px}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 footer li{margin:3px 0}
 @media print{.back,nav.jump{display:none}body{background:#fff;color:#000}section.card,ol.drill li{break-inside:avoid}}
@@ -47,156 +52,187 @@ footer li{margin:3px 0}
 <body>
 <main>
 <a class="back" href="../">&larr; Guides</a>
-<h1>SOP: Gas Huffing and J-Space to K-Space Transport</h1>
-<p class="sub">This is the standard for harvesting wormhole gas and transporting goods to K-space from J-space.</p>
-<p class="sub">This SOP also removes the Odysseus from being a transport ship to haul gas or goods to K-space. By following this SOP, you will not risk the Odysseus being ganked while in transit from J-space to the K-space hub.</p>
-<p class="meta">Written for a two-pilot operation: one command ship that boosts and a cheap harvester, plus a pre-positioned hauler at a K-space hub. Mechanics were checked against the EVE University Wiki and official patch notes on 6 Dec 2026. Anything not confirmed is marked <span class="tag warn">Unverified</span>.</p>
-
+<p class="kicker">Standard Operating Procedure</p>
+<h1>Gas Harvesting and J-Space to K-Space Transport</h1>
+<div class="docinfo">
+  <div><b>Applies to</b><span>All members conducting gas harvesting or hauling</span></div>
+  <div><b>Revision</b><span>1.1</span></div>
+  <div><b>Date</b><span>6 December 2026</span></div>
+</div>
 <nav class="jump" aria-label="Sections">
-  <a href="#principles">Principles</a>
-  <a href="#huffing">Part A: Huffing</a>
-  <a href="#drill">Alert drill</a>
-  <a href="#mechanics">Mechanics</a>
-  <a href="#transport">Part B: Transport</a>
-  <a href="#open">Open checks</a>
-  <a href="#sources">Sources</a>
+  <a href="#purpose">1 Purpose</a>
+  <a href="#definitions">2 Definitions</a>
+  <a href="#principles">3 Principles</a>
+  <a href="#harvesting">4 Harvesting</a>
+  <a href="#alert">5 Alert procedure</a>
+  <a href="#mechanics">6 Mechanics</a>
+  <a href="#transport">7 Transport</a>
+  <a href="#verification">8 Verification</a>
+  <a href="#references">9 References</a>
 </nav>
 
-<h2 id="principles">Principles</h2>
+<h2 id="purpose">1. Purpose and Scope</h2>
 <section class="card">
-<ol>
-  <li>Preserve capital and continuity of income before chasing one more site.</li>
-  <li>Traffic intel comes before profit. No intel, no commit.</li>
-  <li>Never assume the way back is safe because it was safe on the way in. Holes change, collapse or get rolled.</li>
-  <li>Keep the expensive ship in the hole. Use a cheap hull for anything that has to cross K-space.</li>
-  <li>A quiet killboard is not a safe system. Killboards miss quiet visitors.</li>
+<ol class="para">
+  <li><span class="n">1.1</span>This document establishes the standard for harvesting wormhole gas and transporting goods to K-space from J-space.</li>
+  <li><span class="n">1.2</span>This SOP removes the Odysseus from the role of transport ship for gas and goods bound for K-space. Compliance with this SOP will prevent the Odysseus from being exposed to the risk of being ganked in transit from J-space to the K-space hub.</li>
+  <li><span class="n">1.3</span>This SOP applies to all members of the corporation, including new recruits, who conduct gas harvesting or hauling operations.</li>
+  <li><span class="n">1.4</span>Mechanics in this document were checked against the EVE University Wiki and official patch notes on 6 December 2026. Any item that could not be confirmed is marked <span class="tag warn">Unverified</span> and shall be confirmed in game before reliance.</li>
 </ol>
 </section>
 
-<h2 id="huffing">Part A: Gas huffing at the site</h2>
-
-<h3>A1. Before you warp in</h3>
-<section class="card">
-<ul>
-  <li><b>Intel gate.</b> Check recent kills for the system (zKillboard, Anoikis) over 24 hours and 7 days. Green: go. Amber: scout first. Red: stay home.</li>
-  <li><b>Rats already on the site?</b> Skip it. The Sleeper timer starts when anyone first initiates warp to the site and runs about 15 to 20 minutes, so rats on arrival mean someone was there at least that long ago. You can't tell whether it was a hunter.</li>
-  <li><b>Ordinary Perimeter Reservoir.</b> It used to have sentry towers with no delay. They were replaced with Sleeper NPCs in patch 2026-03-18.1, so it now behaves like the other gas sites: harvest, then leave before the spawn.</li>
-  <li><b>Two clouds per site.</b> Sites hold two clouds roughly 50 km apart, so the cloud you harvest can be far from the warp-in point.</li>
-</ul>
-</section>
-
-<h3>A2. Positioning</h3>
-<section class="card">
-<ul>
-  <li><b>Never sit on the site bookmark.</b> It is the default point anyone makes straight from the scan window, and anyone looking for you will warp to it first.</li>
-  <li>Bookmark each cloud. Warp to the cloud, not the site bookmark, and stay within harvester range of the cloud (about 1,500 m in this fit).</li>
-  <li>Place each ship's safe spot off grid, on the side facing away from the site bookmark, and give the harvester a different safe spot from the command ship. One tackler then can't catch both.</li>
-  <li>Keep the command ship aligned to its safe spot while it boosts. It is the likeliest target.</li>
-  <li>Rotate your safe spots now and then so they aren't predictable.</li>
-</ul>
-</section>
-
-<h3>A3. Tripwires</h3>
+<h2 id="definitions">2. Definitions</h2>
 <div class="scroll"><table>
-<thead><tr><th>Tool</th><th>What it shows</th><th>What it misses</th></tr></thead>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><b>Overview</b></td><td>A hunter who lands within 2,000 m of any object, including a gas cloud, is decloaked and appears. This is your main alarm.</td><td>A cloaked ship that stays away from every object.</td></tr>
-<tr><td><b>D-scan</b> (about 14 AU)</td><td>Uncloaked ships and scanner probes. Run it constantly.</td><td>Any cloaked ship, always.</td></tr>
-<tr><td><b>Local</b></td><td>Only pilots who have spoken, in J-space.</td><td>Everyone else.</td></tr>
+<tr><td>J-space / K-space</td><td>Wormhole space / known space.</td></tr>
+<tr><td>Command ship</td><td>The ship providing boosts to the harvester. In current operations, the Odysseus.</td></tr>
+<tr><td>Harvester</td><td>The low-cost ship fitted with gas cloud harvesters.</td></tr>
+<tr><td>Hauler</td><td>The dedicated ship used to move cargo through K-space. In current operations, the Torrent.</td></tr>
+<tr><td>Site bookmark</td><td>The default bookmark created directly from the scan window for a gas site.</td></tr>
+<tr><td>Safe spot</td><td>A bookmark off grid to which a ship withdraws when threatened.</td></tr>
+<tr><td>MJD</td><td>Micro jump drive.</td></tr>
+<tr><td>Intel gate</td><td>The traffic assessment that shall be completed before any commitment (paragraph 4.1).</td></tr>
 </tbody></table></div>
-<div class="callout">Combat probes on d-scan mean a hunter can warp straight to you, bookmark or not. Treat them as an alert.</div>
 
-<h3>A4. Timer discipline</h3>
+<h2 id="principles">3. Operating Principles</h2>
 <section class="card">
-<p>The spawn comes 15 to 20 minutes after the first warp-in. Set your own alarm and leave by minute 13 to 15. Never fight the Sleepers.</p>
+<ol class="para">
+  <li><span class="n">3.1</span>Preservation of capital and continuity of income shall take precedence over the pursuit of additional sites.</li>
+  <li><span class="n">3.2</span>Traffic intelligence shall precede any commitment. In the absence of intelligence, no commitment shall be made.</li>
+  <li><span class="n">3.3</span>The return route shall not be assumed safe because it was safe on entry. Wormholes may change, collapse or be rolled.</li>
+  <li><span class="n">3.4</span>The Odysseus shall not be used for hauling. All transport through K-space shall be performed by a dedicated, lower-value hauler.</li>
+  <li><span class="n">3.5</span>A quiet killboard shall not be treated as evidence of safety. Killboards do not record quiet visitors.</li>
+</ol>
 </section>
 
-<h2 id="drill">Alert drill: a ship appears or combat probes show</h2>
-<p class="sub">Trigger: a new ship on the overview, or combat probes on d-scan. Practise it on a quiet site until it is automatic.</p>
+<h2 id="harvesting">4. Procedure A: Gas Harvesting</h2>
+
+<h3>4.1 Pre-engagement</h3>
+<section class="card">
+<ol class="para">
+  <li><span class="n">4.1.1</span><b>Intel gate.</b> Recent kills for the system shall be reviewed (zKillboard and Anoikis) over 24 hours and 7 days. <b>Green:</b> proceed. <b>Amber:</b> scout before committing. <b>Red:</b> do not proceed.</li>
+  <li><span class="n">4.1.2</span><b>Sleepers present on arrival.</b> The site shall be abandoned. The Sleeper timer starts when any pilot first initiates warp to the site and runs approximately 15 to 20 minutes, so Sleepers on arrival indicate a prior visit of at least that duration. Whether the visitor was hostile cannot be determined.</li>
+  <li><span class="n">4.1.3</span><b>Ordinary Perimeter Reservoir.</b> Sentry towers were replaced with Sleeper NPCs in patch 2026-03-18.1. The site shall be treated as any other gas site: harvest, then withdraw before the spawn.</li>
+  <li><span class="n">4.1.4</span><b>Cloud spacing.</b> A site contains two clouds approximately 50 km apart. The cloud being harvested may therefore be well removed from the warp-in point.</li>
+</ol>
+</section>
+
+<h3>4.2 Positioning</h3>
+<section class="card">
+<ol class="para">
+  <li><span class="n">4.2.1</span>No ship shall remain on the site bookmark. It is the point most likely to be used by a hostile arriving at the site.</li>
+  <li><span class="n">4.2.2</span>Each cloud shall be bookmarked. Ships shall warp to the cloud, not to the site bookmark, and shall remain within harvester range of the cloud (approximately 1,500 m in the current fit).</li>
+  <li><span class="n">4.2.3</span>Each ship shall have its own safe spot, off grid, on the side facing away from the site bookmark. The harvester and the command ship shall not share a safe spot.</li>
+  <li><span class="n">4.2.4</span>The command ship shall remain aligned to its safe spot while boosting, as it is the most probable target.</li>
+  <li><span class="n">4.2.5</span>Safe spots shall be rotated periodically to avoid predictability.</li>
+</ol>
+</section>
+
+<h3>4.3 Detection</h3>
+<div class="scroll"><table>
+<thead><tr><th>Instrument</th><th>Shows</th><th>Does not show</th></tr></thead>
+<tbody>
+<tr><td><b>Overview</b></td><td>A hostile that comes within 2,000 m of any object, including a gas cloud, is decloaked and appears. This is the primary alarm.</td><td>A cloaked ship that remains clear of every object.</td></tr>
+<tr><td><b>D-scan</b> (approx. 14 AU)</td><td>Uncloaked ships and scanner probes. It shall be run continuously.</td><td>Any cloaked ship, in all cases.</td></tr>
+<tr><td><b>Local</b></td><td>Only pilots who have spoken, in J-space.</td><td>All other pilots.</td></tr>
+</tbody></table></div>
+<div class="callout">Combat probes on d-scan indicate that a hostile can warp directly to the pilot, regardless of bookmarks. This shall be treated as an alert.</div>
+
+<h3>4.4 Timer discipline</h3>
+<section class="card">
+<ol class="para">
+  <li><span class="n">4.4.1</span>The Sleeper spawn occurs approximately 15 to 20 minutes after the first warp-in. An alarm shall be set, and all ships shall withdraw by minute 13 to 15.</li>
+  <li><span class="n">4.4.2</span>Sleepers shall not be engaged.</li>
+</ol>
+</section>
+
+<h2 id="alert">5. Alert Procedure</h2>
+<p class="sub"><b>Trigger:</b> a new ship appears on the overview, or combat probes appear on d-scan. The procedure shall be rehearsed on a quiet site until it can be executed without hesitation.</p>
 <ol class="drill">
-  <li><b>Command ship: start the MJD.</b> Do it first. The spool is dead time you can use. Check that you are facing away from the threat, because you can't turn once the spool starts and the jump goes the way you face.</li>
-  <li><b>Switch to the harvester and warp it to its own safe spot.</b> It takes about 3 to 4 seconds of clicks, and the harvester's align time (about 2.9 s unboosted in the simulator; boosted should be shorter) fits inside the spool.</li>
-  <li><b>Switch back to the command ship.</b> Do not cloak during the spool, because cloaking interrupts the jump.</li>
-  <li><b>On landing, cloak immediately,</b> before a lock can finish. Being targeted prevents cloaking, but a cloak that activates first makes the lock fail.</li>
-  <li><b>If you are locked and can't cloak:</b> decide this in advance. Warp, fight or run. Do not improvise.</li>
+  <li><b>Command ship: activate the MJD.</b> This shall be done first, as the spool is the only time available. The ship shall be facing away from the threat before activation, because direction cannot be changed during the spool and the jump follows the direction faced.</li>
+  <li><b>Harvester: warp to its own safe spot.</b> This takes approximately 3 to 4 seconds of input. The harvester's align time (approximately 2.9 s unboosted in the simulator; a boosted time should be shorter) fits inside the spool.</li>
+  <li><b>Command ship: do not cloak during the spool.</b> Cloaking interrupts the jump.</li>
+  <li><b>Command ship, on landing: cloak immediately,</b> before a lock can complete. Being targeted prevents cloaking, but a cloak activated first causes the lock to fail.</li>
+  <li><b>If locked and unable to cloak:</b> the response (warp, fight or withdraw) shall be decided in advance. Improvisation is not authorised.</li>
 </ol>
 
-<h3>Why the distance helps</h3>
+<h3>5.1 Planning basis</h3>
 <section class="card">
-<p>Suppose you are 90 to 100 km from the point a hunter lands. A bomber at about 3 km/s needs roughly 30 seconds to close, against a 9 to 9.6 second spool. The 3 km/s figure is <span class="tag warn">Unverified</span>: the Wiki gives only a base bomber velocity of 275 to 310 m/s before a propulsion module.</p>
-<p>A hunter that decloaks after landing also can't target for a while: up to 27 seconds with a standard cloak and up to 6 with a covert ops cloak.</p>
+<p>Assume the hostile lands 90 to 100 km from the command ship. A bomber travelling at approximately 3 km/s requires roughly 30 seconds to close, against a spool of 9 to 9.6 seconds. The 3 km/s figure is <span class="tag warn">Unverified</span>; the Wiki gives only a base bomber velocity of 275 to 310 m/s before a propulsion module.</p>
+<p>A hostile that decloaks after landing is unable to target for a period: up to 27 seconds with a standard cloak and up to 6 seconds with a covert ops cloak.</p>
 </section>
 
-<h2 id="mechanics">Mechanics this SOP relies on</h2>
+<h2 id="mechanics">6. Mechanics Reference</h2>
 <div class="scroll"><table>
 <thead><tr><th>Rule</th><th>Detail</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>MJD spool</td><td>12 s base, 5% less per level of Micro Jump Drive Operation, minimum 9 s. During spool you can't change direction and your signature radius is up 150%.</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>MJD interrupted by</td><td>Being warp scrambled, cloaked or in Bastion mode when the spool ends. A failed jump still starts the cooldown, and the module can't be shut off early.</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>MJD spool</td><td>12 s base, reduced 5% per level of Micro Jump Drive Operation, minimum 9 s. During the spool the ship cannot change direction and its signature radius is increased by 150%.</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>MJD interrupted by</td><td>Being warp scrambled, cloaked or in Bastion mode when the spool ends. A failed jump still starts the cooldown. The module cannot be shut off early.</td><td><span class="tag ok">Confirmed</span></td></tr>
 <tr><td>Bubbles and disruptors</td><td>No effect on a micro jump drive.</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>Warp core stabilizer vs MJD</td><td>Does not stop the jump being interrupted.</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>Warp disruption</td><td>Warp disruptor 1 point, warp scrambler 2. A stabilizer is an active, non-stackable low-slot module giving +2 warp core strength. No amount of stabilizers lets you warp out of a bubble.</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>Cloaking</td><td>Within 2,000 m of any object, including gas clouds, you can't cloak and cloaked ships decloak. Being targeted prevents cloaking. After decloaking you can't target for up to 27 s (6 s covert ops).</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>MJD finishing while cloaked</td><td>Decloaks the ship.</td><td><span class="tag ok">Confirmed</span></td></tr>
-<tr><td>Does a ship count as an object for the 2,000 m rule?</td><td>Clouds, cans, drones and structures are listed. Ships are not.</td><td><span class="tag warn">Unverified</span></td></tr>
-<tr><td>Command ship's own warp core strength</td><td>Read it from Show Info. Most ships have none.</td><td><span class="tag warn">Check in game</span></td></tr>
+<tr><td>Warp core stabilizer and MJD</td><td>Does not prevent the jump from being interrupted.</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>Warp disruption</td><td>A warp disruptor applies 1 point and a warp scrambler 2 points. A stabilizer is an active, non-stackable low-slot module giving +2 warp core strength. No quantity of stabilizers permits warping out of a bubble.</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>Cloaking</td><td>Within 2,000 m of any object, including gas clouds, a ship cannot cloak and a cloaked ship is decloaked. Being targeted prevents cloaking. After decloaking, a ship cannot target for up to 27 s (6 s with a covert ops cloak).</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>MJD completing while cloaked</td><td>Decloaks the ship.</td><td><span class="tag ok">Confirmed</span></td></tr>
+<tr><td>Ships as objects for the 2,000 m rule</td><td>Clouds, cans, drones and structures are listed. Ships are not.</td><td><span class="tag warn">Unverified</span></td></tr>
+<tr><td>Warp core strength of the command ship</td><td>To be read from Show Info. Most ships have none.</td><td><span class="tag warn">Check in game</span></td></tr>
 </tbody></table></div>
 
-<h2 id="transport">Part B: Moving the haul from J-space to K-space</h2>
+<h2 id="transport">7. Procedure B: Transport from J-Space to K-Space</h2>
 
-<h3>B1. Setup</h3>
+<h3>7.1 Preparation</h3>
 <section class="card">
-<ul>
-  <li><b>One Torrent at the hub you use most.</b> Add a second hub's Torrent only once your reserve and run history justify the idle ISK.</li>
-  <li><b>Hauler.</b> The Torrent is a Deep Space Transport that needs Upwell Hauler V and Transport Ships I. Check the pilot's skills before buying.</li>
-  <li><b>Fit it for tank, align and warp.</b> Fleet hangars are not affected by cargohold modules or rigs. DSTs can fit an Interdiction Nullifier, which gives temporary immunity to interdiction bubbles.</li>
-  <li><b>Shuttle.</b> Carry two in the command ship's maintenance bay. A shuttle barely dents the hole's mass and gets the pilot to the hub fast.</li>
-</ul>
+<ol class="para">
+  <li><span class="n">7.1.1</span>One hauler shall be positioned, fitted, at the hub most frequently used. A second hub shall be added only when the reserve and the record of completed runs justify the idle capital.</li>
+  <li><span class="n">7.1.2</span>The hauler is a Deep Space Transport. Its pilot shall hold Upwell Hauler V and Transport Ships I. Skills shall be confirmed before purchase.</li>
+  <li><span class="n">7.1.3</span>The hauler shall be fitted for tank, align and warp. Fleet hangars are not affected by cargohold modules or rigs. Deep Space Transports may fit an Interdiction Nullifier, which grants temporary immunity to interdiction bubbles.</li>
+  <li><span class="n">7.1.4</span>Two shuttles shall be carried in the command ship's maintenance bay. A shuttle adds negligible mass to the wormhole and moves the pilot quickly to the hub.</li>
+</ol>
 </section>
 
-<h3>B2. Capacity</h3>
+<h3>7.2 Capacity</h3>
 <div class="scroll"><table>
-<thead><tr><th>Ship</th><th>Carries</th><th>Notes</th></tr></thead>
+<thead><tr><th>Ship</th><th>Capacity</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><b>Torrent</b> (DST)</td><td>3,000 m&sup3; cargo + 30,000 m&sup3; fleet hangar, about 33,000 m&sup3; per trip</td><td>Mass 19.8M kg. Its 60,000 m&sup3; infrastructure hold takes only allowed item types, so don't count on it for gas. <span class="tag warn">Unverified</span> that gas goes in the fleet hangar and whether it can cloak. Check both in game.</td></tr>
-<tr><td><b>Blockade runner</b></td><td>Just over 10,000 m&sup3; when fit for cargo</td><td>Can fit a covert ops cloak and warp cloaked. The real danger is warp bubbles in wormhole space. More trips means more crossings.</td></tr>
+<tr><td><b>Torrent</b> (DST)</td><td>3,000 m&sup3; cargo plus 30,000 m&sup3; fleet hangar: approximately 33,000 m&sup3; per trip</td><td>Mass 19.8M kg. The 60,000 m&sup3; infrastructure hold accepts only permitted item types and shall not be counted for gas. <span class="tag warn">Unverified</span>: that gas may be carried in the fleet hangar, and whether the ship can cloak. Both shall be confirmed in game.</td></tr>
+<tr><td><b>Blockade runner</b></td><td>Just over 10,000 m&sup3; when fitted for cargo</td><td>Can fit a covert ops cloak and warp while cloaked. The principal danger is warp bubbles in wormhole space. Smaller capacity requires more crossings.</td></tr>
 </tbody></table></div>
-<p class="note">A 44,000 m&sup3; stockpile needs about two Torrent trips or five blockade runner trips. Pick by how much you carry. Big batches favour the Torrent, small frequent ones the blockade runner.</p>
+<p class="sub">A stockpile of 44,000 m&sup3; requires approximately two Torrent trips or five blockade runner trips. The hauler shall be selected by volume: large batches favour the Torrent; small, frequent batches favour the blockade runner.</p>
 
-<h3>B3. Run procedure</h3>
+<h3>7.3 Transit procedure</h3>
 <ol class="drill">
-  <li><b>Intel gate on the whole route.</b> Check traffic on both holes, each hole's remaining mass, its maximum jump mass and its <b>Reliable Lifetime</b> (an "Expired" state means it could close at any moment). Some holes cap the mass of a single jump, and a loaded Torrent starts at 19.8M kg before cargo.</li>
-  <li><b>Pilot takes a shuttle through the holes to the hub</b> and boards the pre-fitted Torrent. Leave the second shuttle for the next run.</li>
-  <li><b>Fly the empty Torrent back in.</b> Don't bring it in until the stockpile justifies the trip.</li>
-  <li><b>Load and leave at once.</b> The command ship acts as the warehouse. Hand over the cargo and don't linger on grid.</li>
-  <li><b>Fly out, sell, return.</b> Use the chosen hub's market. Record realised sales, not estimates.</li>
-  <li><b>If the hole collapses while the pilot is out,</b> the command ship scans the replacement connection from inside the chain while the pilot waits at the hub. The command ship can launch probes, cloak and keep scanning cloaked. Only do it when the intel gate is green.</li>
+  <li><b>Intel gate on the entire route.</b> Traffic on both holes, remaining mass, maximum jump mass and <b>Reliable Lifetime</b> shall be checked. An "Expired" state means the hole may close at any moment. Some holes limit the mass of a single jump; a loaded Torrent begins at 19.8M kg before cargo.</li>
+  <li><b>The pilot shall take a shuttle through the holes to the hub</b> and board the pre-fitted hauler. The second shuttle shall be retained for the next run.</li>
+  <li><b>The empty hauler shall be flown into J-space.</b> It shall not be brought in until the stockpile justifies the trip.</li>
+  <li><b>Cargo shall be loaded and the hauler shall depart immediately.</b> The command ship serves as the warehouse. The hauler shall not remain on grid.</li>
+  <li><b>The hauler shall fly out, sell and return.</b> The hub market shall be used. Realised sales, not estimates, shall be recorded.</li>
+  <li><b>If the hole collapses while the pilot is in K-space,</b> the command ship shall scan the replacement connection from inside the chain while the pilot waits at the hub. The command ship may launch probes, cloak and continue scanning cloaked. This shall be done only when the intel gate is Green.</li>
 </ol>
 
-<h3>B4. Risk maths</h3>
+<h3>7.4 Risk control</h3>
 <section class="card">
-<p>Compare the worst cases. A Torrent run risks the hauler (check its current market price) plus the cargo on that trip. The alternative risks the command ship, which costs several times more, plus the stockpile, plus your boost platform and home anchor. Using the hauler pays off unless it is more than about 5 times as likely to be caught as the command ship.</p>
-<ul>
-  <li>Cap the stockpile held in the command ship so a loss stays survivable.</li>
-  <li>Avoid known gank chokepoints in high-sec and run at quiet hours.</li>
-  <li>Never haul more than you would accept losing.</li>
-</ul>
+<ol class="para">
+  <li><span class="n">7.4.1</span>The worst case of a hauler run is the hauler (at its current market price) plus the cargo on that trip. The worst case of using the command ship is the command ship, which is worth several times more, plus the stockpile, plus the loss of the boost platform and home anchor. Using the hauler is the better course unless it is more than approximately five times as likely to be caught as the command ship.</li>
+  <li><span class="n">7.4.2</span>The stockpile held in the command ship shall be capped so that a loss remains survivable.</li>
+  <li><span class="n">7.4.3</span>Known gank chokepoints in high-sec shall be avoided, and runs shall be conducted at quiet hours.</li>
+  <li><span class="n">7.4.4</span>No cargo shall be hauled that the operator is not prepared to lose.</li>
+</ol>
 </section>
 
-<h2 id="open">Open checks before the first run</h2>
+<h2 id="verification">8. Pre-Operation Verification</h2>
 <div class="scroll"><table>
-<thead><tr><th>Check</th><th>Where</th></tr></thead>
+<thead><tr><th>Item</th><th>Method</th></tr></thead>
 <tbody>
-<tr><td>Torrent can't or can cloak, and carries gas in the fleet hangar</td><td>Fitting window, Show Info</td></tr>
-<tr><td>Hole maximum jump mass vs a loaded Torrent</td><td>Wormhole info window</td></tr>
-<tr><td>Command ship's warp core strength vs a scrambler</td><td>Show Info</td></tr>
-<tr><td>Harvester align time with and without the boost</td><td>Live test on a quiet site</td></tr>
-<tr><td>Harvester's own warp core strength</td><td>Show Info</td></tr>
-<tr><td>Daily downtime timing for run planning (about 11:00 UTC)</td><td>Server status</td></tr>
+<tr><td>Whether the Torrent can cloak, and whether it carries gas in the fleet hangar</td><td>Fitting window and Show Info</td></tr>
+<tr><td>Hole maximum jump mass against a loaded Torrent</td><td>Wormhole information window</td></tr>
+<tr><td>Command ship warp core strength against a scrambler</td><td>Show Info</td></tr>
+<tr><td>Harvester align time with and without the boost</td><td>Live test at a quiet site</td></tr>
+<tr><td>Harvester warp core strength</td><td>Show Info</td></tr>
+<tr><td>Daily downtime (approximately 11:00 UTC) when planning runs</td><td>Server status</td></tr>
 </tbody></table></div>
 
-<footer id="sources">
-  <b>Sources</b>
+<footer id="references">
+  <b>9. References</b>
   <ul>
     <li><a href="https://wiki.eveuniversity.org/Micro_Jump_Drive">EVE University Wiki: Micro Jump Drive</a></li>
     <li><a href="https://wiki.eveuniversity.org/Cloaking">EVE University Wiki: Cloaking</a></li>
@@ -204,7 +240,7 @@ footer li{margin:3px 0}
     <li><a href="https://wiki.eveuniversity.org/Gas_cloud_harvesting">EVE University Wiki: Gas cloud harvesting</a></li>
     <li><a href="https://wiki.eveuniversity.org/Torrent">EVE University Wiki: Torrent</a>, <a href="https://wiki.eveuniversity.org/Blockade_Runners">Blockade Runners</a> and <a href="https://wiki.eveuniversity.org/Hauling">Hauling</a></li>
     <li><a href="https://www.eveonline.com/news/view/patch-notes-version-23-02">Patch Notes, Version 23.02 (2026-03-18.1)</a></li>
-    <li><a href="https://all-out.github.io/guides/wormhole-gas/">All-Out Guide to Wormhole Gas</a>: two clouds about 50 km apart, and warp-in timer</li>
+    <li><a href="https://all-out.github.io/guides/wormhole-gas/">All-Out Guide to Wormhole Gas</a>: cloud spacing of approximately 50 km and the warp-in timer</li>
   </ul>
   <p>EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made guide.</p>
 </footer>
