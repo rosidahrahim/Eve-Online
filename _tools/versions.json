@@ -9,10 +9,19 @@
       "file": "Wormhole-Connection-Chart",
       "docx": "Wormhole Connection Chart",
       "desc": "Every wormhole code: destination, mass, jump limit, lifetime, statics by class.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -21,10 +30,19 @@
       "file": "Gas-Huffers-Chart",
       "docx": "Gas Huffers Chart",
       "desc": "Fullerite reservoirs in J-Space: gas, value, reactions and Sleepers.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -33,10 +51,19 @@
       "file": "SOP-Gas-Harvesting-and-Transport",
       "docx": "SOP Gas Harvesting and Transport",
       "desc": "Standard procedure for harvesting wormhole gas, responding to hostile contact, and transporting goods from J-space to K-space.",
-      "version": "1.4",
+      "version": "1.5",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.4", "date": "2026-12-06", "change": "Pertama Trading branding, version control, PDF and Word editions added. Procedure text unchanged."}
+        {
+          "version": "1.5",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.4",
+          "date": "2026-12-06",
+          "change": "Pertama Trading branding, version control, PDF and Word editions added. Procedure text unchanged."
+        }
       ]
     },
     {
@@ -45,10 +72,19 @@
       "file": "SOP-Jita-Trading-and-Respawn-HQ",
       "docx": "SOP Jita Trading and Respawn HQ",
       "desc": "How the trader sells at Jita, how to land goods safely, and how to set an HQ near Jita as the respawn point for every member.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First edition. Pertama Trading branding, version control, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First edition. Pertama Trading branding, version control, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -57,10 +93,19 @@
       "file": "Bookmark-Standard",
       "docx": "Bookmark Standard",
       "desc": "Name scanned wormhole bookmarks as Signature, J-Space ID, Class so they match Nexum.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -69,10 +114,19 @@
       "file": "Recruit-Vetting-Checklist",
       "docx": "Recruit Vetting Checklist",
       "desc": "Clickable four-stage screen for wormhole recruits: paper check, interview, trial, promotion, red flags and a scorecard.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -81,10 +135,19 @@
       "file": "Covert-Ops-Hacking-Comparison",
       "docx": "Covert Ops Hacking Comparison",
       "desc": "Helios vs Anathema vs Cheetah vs Imicus Navy Issue: full stats and the best pick for relic and data sites.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     },
     {
@@ -93,11 +156,21 @@
       "file": "What-Eve-Costs",
       "docx": "What Eve Costs",
       "desc": "Omega, PLEX and skill point prices in cash and ISK, with a calculator for the cheapest way to pay.",
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-06",
       "history": [
-        {"version": "1.0", "date": "2026-12-06", "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."}
+        {
+          "version": "1.1",
+          "date": "2026-12-06",
+          "change": "Added notice that the guide was written by Claude, with its limits."
+        },
+        {
+          "version": "1.0",
+          "date": "2026-12-06",
+          "change": "First versioned edition. Pertama Trading branding, PDF and Word editions added."
+        }
       ]
     }
-  ]
+  ],
+  "disclaimer": "These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games."
 }

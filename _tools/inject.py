@@ -73,7 +73,8 @@ def rev_block(p):
     return (
         f'<section class="pt-rev"><h2>Revision history</h2>'
         f'<div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody>{rows}</tbody></table></div>'
-        f'<p data-nodoc>This page is version {esc(p["version"])}. <a href="../downloads/{pdf_name(p)}" download>Download the PDF edition</a>.</p></section>'
+        f'<p data-nodoc>This page is version {esc(p["version"])}. <a href="../downloads/{pdf_name(p)}" download>Download the PDF edition</a>.</p>'
+        f'<p class="pt-disc"><b>Made with Claude.</b> {esc(V["disclaimer"])}</p></section>'
     )
 
 
@@ -150,7 +151,7 @@ li.card p{{color:var(--muted);font-size:.95rem;margin:6px 0 14px;flex:1}}
 a.pdf{{font-size:.82rem;font-weight:700;color:#fff;background:var(--duck);padding:5px 13px;border-radius:999px;text-decoration:none}}
 @media (prefers-color-scheme:dark){{a.pdf{{color:#1a0e00}}}}
 a.pdf:hover,a.pdf:focus-visible{{filter:brightness(1.12);outline:2px solid var(--accent);outline-offset:2px}}
-footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}
+footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--duck);border-radius:6px;background:rgba(127,127,127,.10)}}
 @media (max-width:420px){{.hero{{flex-direction:column;align-items:flex-start}}ul.cards{{grid-template-columns:1fr}}}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -174,7 +175,7 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}
   <ul class="cards">
 {cards}
   </ul>
-  <footer>Every guide has a version number and a PDF edition. EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made guide.</footer>
+  <footer><p class="disc"><b>Made with Claude.</b> {disc}</p>Every guide has a version number and a PDF edition. EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made guide.</footer>
 </main>
 </body>
 </html>
@@ -188,7 +189,7 @@ def do_index():
         f'<a class="pdf" href="downloads/{pdf_name(p)}" download>PDF</a></div></li>'
         for p in V["pages"]
     )
-    out = INDEX.format(brand=esc(BRAND), tagline=esc(V["tagline"]), site=SITE, cards=cards)
+    out = INDEX.format(brand=esc(BRAND), tagline=esc(V["tagline"]), site=SITE, cards=cards, disc=esc(V['disclaimer']))
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("wrote index.html")
 

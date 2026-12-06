@@ -28,3 +28,5 @@
 .pt-rev p a{color:var(--brand);font-weight:700}
 
 @media print{.pt-bar{border:0;padding:0}.pt-pdf{display:none}}
+
+.pt-rev p.pt-disc{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--brand);border-radius:6px;background:var(--brand-soft);color:var(--ink,#14222e)}
