@@ -60,7 +60,7 @@ def bar_block(p):
         f'<div class="pt-bar" data-nodoc>'
         f'<a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="{esc(BRAND)} logo">'
         f'<span class="pt-name"><small>&larr; All guides</small>{esc(BRAND)}</span></a>'
-        f'<div class="pt-meta"><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
+        f'<div class="pt-meta"><span class="pt-claude"><img src="../assets/claude-badge-96.png" width="24" height="24" alt="Claude logo">Made with Claude</span><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
         f'<a class="pt-pdf" href="{pdf}" download>Download PDF</a></div></div>'
     )
 
@@ -137,9 +137,9 @@ INDEX = """<!DOCTYPE html>
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 main{{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:40px 16px 56px}}
 .hero{{display:flex;align-items:center;gap:20px;margin:0 0 28px}}
-.hero img{{width:96px;height:96px;border-radius:20px;flex:none;box-shadow:0 6px 22px rgba(10,30,70,.28)}}
+.hero>img{{width:96px;height:96px;border-radius:20px;flex:none;box-shadow:0 6px 22px rgba(10,30,70,.28)}}
 h1{{font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:0 0 6px;color:var(--duck)}}
-.hero p{{color:var(--muted);margin:0}}
+.hero p{{color:var(--muted);margin:0}}\n.hero p.made{{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.88rem;font-weight:600}}\n.hero p.made img{{border-radius:6px}}
 ul.cards{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}}
 li.card{{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}}
 li.card:hover,li.card:focus-within{{border-color:var(--accent)}}
@@ -170,6 +170,7 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
     <div>
       <h1>{brand}</h1>
       <p>{tagline}</p>
+      <p class="made"><img src="assets/claude-badge-96.png" width="22" height="22" alt="Claude logo">Made with Claude</p>
     </div>
   </div>
   <ul class="cards">

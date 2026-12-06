@@ -1,6 +1,6 @@
 const fs=require('fs');
 const D=require('docx');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,HeadingLevel,LevelFormat,AlignmentType,ImageRun,Footer,Header,PageNumber,PageOrientation,ExternalHyperlink}=D;
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,HeadingLevel,LevelFormat,AlignmentType,ImageRun,Footer,Header,PageNumber,Tab,TabStopType,PageOrientation,ExternalHyperlink}=D;
 const path=require('path');
 const ROOT=path.resolve(__dirname,'..'), BUILD=process.env.PT_BUILD;
 const slug=process.argv[2], outName=process.argv[3];
@@ -94,7 +94,7 @@ const doc=new Document({
     ]},
   numbering:{config:[{reference:'bul',levels:[0,1,2].map(i=>lvl(LevelFormat.BULLET,i))},{reference:'num',levels:[0,1,2].map(i=>lvl(LevelFormat.DECIMAL,i))}]},
   sections:[{properties:{page:{size:{width:PW<PH?PW:PH,height:PW<PH?PH:PW,orientation:wide?PageOrientation.LANDSCAPE:PageOrientation.PORTRAIT},margin:{top:M,bottom:M,left:M,right:M}}},
-    headers:{default:new Header({children:[new Paragraph({spacing:{after:80},children:[new ImageRun({type:'png',data:LOGO,transformation:{width:30,height:30},altText:{title:'Logo',description:'Pertama Trading logo',name:'logo'}}),new TextRun({text:'  '+REG.brand,font:FONT,size:20,bold:true,color:'A84F00'})]})]})},
+    headers:{default:new Header({children:[new Paragraph({spacing:{after:80},tabStops:[{type:TabStopType.RIGHT,position:CW}],children:[new ImageRun({type:'png',data:LOGO,transformation:{width:30,height:30},altText:{title:'Logo',description:'Pertama Trading logo',name:'logo'}}),new TextRun({text:'  '+REG.brand,font:FONT,size:20,bold:true,color:'A84F00'}),new TextRun({children:[new Tab()],font:FONT}),new ImageRun({type:'png',data:CLAUDE,transformation:{width:24,height:24},altText:{title:'Claude logo',description:'Claude logo',name:'claude-h'}}),new TextRun({text:'  Made with Claude',font:FONT,size:18,bold:true,color:'55677A'})]})]})},
     footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:`${REG.brand}  |  ${PAGE.title}  |  Version ${PAGE.version}  |  Page `,font:FONT,size:16,color:'55677A'}),new TextRun({children:[PageNumber.CURRENT],font:FONT,size:16,color:'55677A'})]})]})},
     children}]
 });
