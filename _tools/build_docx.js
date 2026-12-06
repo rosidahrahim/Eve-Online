@@ -9,6 +9,7 @@ const REG=JSON.parse(fs.readFileSync(`${ROOT}/_tools/versions.json`,'utf8'));
 const PAGE=REG.pages.find(p=>p.slug===slug);
 const LONGD=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+x.toLocaleString('en-GB',{month:'long',timeZone:'UTC'})+' '+x.getUTCFullYear()};
 const LOGO=fs.readFileSync(`${ROOT}/assets/logo-128.png`);
+const CLAUDE=fs.readFileSync(`${ROOT}/assets/claude-badge-96.png`);
 const FONT='Arial';
 const DROP=[/^1 Purpose.*References$/,/^Highlight best/,/^■ best/,/^(15 min|Leads to|Comes from|Biggest ship through|Sort by|Code search|Filters.*|\d+ of \d+ codes|Site tier|Ship|Time on site)$/,/^Cheapest route\s*Omega/,/^\d+ of \d+ checked$/,/^Candidate$/,/^Months of Omega$/,/^← ?Back/i,/^History table$/];
 const txt=b=>(b.r||[]).map(r=>r.t).join('');
@@ -65,7 +66,8 @@ for(const b of blocks){
     const lv=[HeadingLevel.HEADING_1,HeadingLevel.HEADING_1,HeadingLevel.HEADING_2,HeadingLevel.HEADING_3][Math.min(Math.max(b.lvl-1,1),3)];
     children.push(new Paragraph({heading:lv,children:mkRuns(b.r)}));
   } else if(b.k==='p'){
-    children.push(new Paragraph({spacing:{after:b.cl?80:120},indent:b.cl?{left:700,hanging:700}:undefined,children:mkRuns(b.r)}));
+    const isDisc=/^Made with Claude\./.test(txt(b));
+    children.push(new Paragraph({spacing:{before:isDisc?240:0,after:b.cl?80:120},indent:b.cl?{left:700,hanging:700}:undefined,children:[...(isDisc?[new ImageRun({type:'png',data:CLAUDE,transformation:{width:34,height:34},altText:{title:'Claude logo',description:'Claude logo',name:'claude'}}),new TextRun({text:'  ',font:FONT})]:[]),...mkRuns(b.r)]}));
   } else if(b.k==='li'){
     if(b.ord&&!prevOrd) ordInst++;
     prevOrd=b.ord;
