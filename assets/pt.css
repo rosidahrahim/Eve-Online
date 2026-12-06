@@ -1,0 +1,30 @@
+/* Pertama Trading shared brand layer. Loaded last on every page, so it wins over each page's own variables. */
+:root{--duck:#a84f00;--brand:#a84f00;--brand-ink:#ffffff;--brand-soft:rgba(168,79,0,.10)}
+@media (prefers-color-scheme:dark){:root{--duck:#f2933a;--brand:#f2933a;--brand-ink:#1a0e00;--brand-soft:rgba(242,147,58,.12)}}
+
+/* Top bar: brand, version, PDF download */
+.pt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:8px 12px;background:var(--panel,rgba(255,255,255,.84));border:1px solid var(--line,#d2dae2);border-radius:12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pt-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.pt-brand img{display:block;border-radius:8px;flex:none}
+.pt-name{font-weight:700;line-height:1.15;color:var(--ink,#14222e);font-size:1rem}
+.pt-name small{display:block;font-weight:600;font-size:.74rem;color:var(--accent,#0a6f8c)}
+.pt-brand:hover .pt-name small{text-decoration:underline}
+.pt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt-ver{font-size:.82rem;font-weight:600;color:var(--muted,#55677a);padding:4px 10px;border:1px solid var(--line,#d2dae2);border-radius:999px;white-space:nowrap}
+.pt-pdf{font-size:.85rem;font-weight:700;color:var(--brand-ink);background:var(--brand);padding:6px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.pt-pdf:hover,.pt-pdf:focus-visible{filter:brightness(1.12);outline:2px solid var(--accent,#0a6f8c);outline-offset:2px}
+
+/* Revision history */
+.pt-rev{margin:36px 0 8px}
+.pt-rev h2{margin-top:0}
+.pt-rev .scroll{overflow-x:auto;background:var(--panel,rgba(255,255,255,.84));border:1px solid var(--line,#d2dae2);border-radius:10px}
+.pt-rev table{border-collapse:collapse;width:100%;font-size:.9rem}
+.pt-rev th,.pt-rev td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line,#d2dae2);vertical-align:top}
+.pt-rev tr:last-child td{border-bottom:0}
+.pt-rev th{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#55677a);white-space:nowrap}
+.pt-rev td:first-child{font-weight:700;white-space:nowrap}
+.pt-rev td:nth-child(2){white-space:nowrap}
+.pt-rev p{margin:10px 0 0;font-size:.9rem;color:var(--muted,#55677a)}
+.pt-rev p a{color:var(--brand);font-weight:700}
+
+@media print{.pt-bar{border:0;padding:0}.pt-pdf{display:none}}
