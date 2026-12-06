@@ -60,7 +60,7 @@ def bar_block(p):
         f'<div class="pt-bar" data-nodoc>'
         f'<a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="{esc(BRAND)} logo">'
         f'<span class="pt-name"><small>&larr; All guides</small>{esc(BRAND)}</span></a>'
-        f'<div class="pt-meta"><span class="pt-claude"><img src="../assets/claude-badge-96.png" width="24" height="24" alt="Claude logo">Made with Claude</span><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
+        f'<div class="pt-meta"><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
         f'<a class="pt-pdf" href="{pdf}" download>Download PDF</a></div></div>'
     )
 
@@ -170,7 +170,6 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
     <div>
       <h1>{brand}</h1>
       <p>{tagline}</p>
-      <p class="made"><img src="assets/claude-badge-96.png" width="22" height="22" alt="Claude logo">Made with Claude</p>
     </div>
   </div>
   <ul class="cards">

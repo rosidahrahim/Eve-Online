@@ -13,7 +13,7 @@ for a in s.find_all('a'):
     if a.get('href')=='../' : a.decompose()
 for c in s.find_all(string=lambda x:isinstance(x,Comment)): c.extract()
 title=(s.title.get_text() if s.title else slug).strip()
-BL={'div','p','h1','h2','h3','h4','h5','h6','ul','ol','table','img','section','li','tr','footer','header','main','details','summary','article'}
+BL={'dl','div','p','h1','h2','h3','h4','h5','h6','ul','ol','table','img','section','li','tr','footer','header','main','details','summary','article'}
 def inline_only(el): return not any(isinstance(d,Tag) and d.name in BL for d in el.descendants)
 def runs(el,b=False,i=False,c=False,out=None):
     out=[] if out is None else out
@@ -125,6 +125,12 @@ def walk(el):
                     hd=bool(tr.find('th')) and not tr.find('td')
                     rows.append({'h':hd,'c':cells})
                 blocks.append({'k':'t','rows':rows})
+            elif n=='dl':
+                flush(); rows=[]; cur=None
+                for c in ch.find_all(['dt','dd'],recursive=False):
+                    if c.name=='dt': cur=clean(runs(c))
+                    else: rows.append({'h':False,'c':[cur or [],clean(runs(c))]}); cur=None
+                if rows: blocks.append({'k':'t','rows':rows})
             elif n=='img': flush(); img(ch)
             elif n in('div','section','main','footer','header','article','details','summary','label','form'):
                 if inline_only(ch) and not ch.find('img'):

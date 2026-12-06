@@ -27,6 +27,8 @@ if(slug==='gas'){ blocks=gasFix(blocks);
 }
 if(slug==='plex-math'){const a=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Your numbers'), z=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Omega');
   if(a>=0&&z>a) blocks.splice(a,z-a,{k:'p',r:[{t:'The price inputs and the cheapest-route calculator are interactive and live on the web page. The tables below use the 19 Nov 2026 sheet snapshot.',b:false,i:true,c:false}]});}
+if(slug==='rolling'){const a=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Roll planner'), z=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Revision history');
+  if(a>=0&&z>a) blocks.splice(a+1,z-a-1,{k:'p',r:[{t:'The roll planner is interactive and lives on the web page. Pick the hole, enter your cold and hot masses, then add hot and cold passes in order. It keeps a running total, tells you whether your hot mass finishes a critical hole in one pass, and shows what Show Info could say after each pass.',b:false,i:true,c:false}]});}
 const wide=blocks.some(b=>b.k==='t'&&Math.max(...b.rows.map(r=>r.c.length))>=6);
 const PW=wide?16838:11906, PH=wide?11906:16838, M=1134;
 const CW=PW-2*M;
@@ -62,8 +64,7 @@ let titleDone=false;
 for(const b of blocks){
   if(b.k!=='li') prevOrd=false;
   if(b.k==='h'){
-    if(!titleDone && b.lvl===1){children.push(new Paragraph({heading:HeadingLevel.TITLE,children:mkRuns(b.r)}));children.push(new Paragraph({spacing:{after:80},children:[new TextRun({text:`Version ${PAGE.version}  |  ${LONGD(PAGE.date)}  |  ${REG.brand}`,font:FONT,size:20,bold:true,color:'55677A'})]}));
-children.push(new Paragraph({spacing:{after:200},children:[new ImageRun({type:'png',data:CLAUDE,transformation:{width:48,height:48},altText:{title:'Claude logo',description:'Claude logo',name:'claude-t'}}),new TextRun({text:'  Made with Claude',font:FONT,size:20,bold:true,color:'55677A'})]}));titleDone=true;continue;}
+    if(!titleDone && b.lvl===1){children.push(new Paragraph({heading:HeadingLevel.TITLE,children:mkRuns(b.r)}));children.push(new Paragraph({spacing:{after:200},children:[new TextRun({text:`Version ${PAGE.version}  |  ${LONGD(PAGE.date)}  |  ${REG.brand}`,font:FONT,size:20,bold:true,color:'55677A'})]}));titleDone=true;continue;}
     const lv=[HeadingLevel.HEADING_1,HeadingLevel.HEADING_1,HeadingLevel.HEADING_2,HeadingLevel.HEADING_3][Math.min(Math.max(b.lvl-1,1),3)];
     children.push(new Paragraph({heading:lv,children:mkRuns(b.r)}));
   } else if(b.k==='p'){
@@ -95,7 +96,7 @@ const doc=new Document({
     ]},
   numbering:{config:[{reference:'bul',levels:[0,1,2].map(i=>lvl(LevelFormat.BULLET,i))},{reference:'num',levels:[0,1,2].map(i=>lvl(LevelFormat.DECIMAL,i))}]},
   sections:[{properties:{page:{size:{width:PW<PH?PW:PH,height:PW<PH?PH:PW,orientation:wide?PageOrientation.LANDSCAPE:PageOrientation.PORTRAIT},margin:{top:M,bottom:M,left:M,right:M}}},
-    headers:{default:new Header({children:[new Paragraph({spacing:{after:80},tabStops:[{type:TabStopType.RIGHT,position:CW}],children:[new ImageRun({type:'png',data:LOGO,transformation:{width:48,height:48},altText:{title:'Logo',description:'Pertama Trading logo',name:'logo'}}),new TextRun({text:'  '+REG.brand,font:FONT,size:20,bold:true,color:'A84F00'}),new TextRun({children:[new Tab()],font:FONT}),new ImageRun({type:'png',data:CLAUDE,transformation:{width:24,height:24},altText:{title:'Claude logo',description:'Claude logo',name:'claude-h'}}),new TextRun({text:'  Made with Claude',font:FONT,size:18,bold:true,color:'55677A'})]})]})},
+    headers:{default:new Header({children:[new Paragraph({spacing:{after:80},tabStops:[{type:TabStopType.RIGHT,position:CW}],children:[new ImageRun({type:'png',data:LOGO,transformation:{width:30,height:30},altText:{title:'Logo',description:'Pertama Trading logo',name:'logo'}}),new TextRun({text:'  '+REG.brand,font:FONT,size:20,bold:true,color:'A84F00'})]})]})},
     footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:`${REG.brand}  |  ${PAGE.title}  |  Version ${PAGE.version}  |  Page `,font:FONT,size:16,color:'55677A'}),new TextRun({children:[PageNumber.CURRENT],font:FONT,size:16,color:'55677A'})]})]})},
     children}]
 });

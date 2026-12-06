@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wormhole Rolling and Crit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a navigator's lookup. Filter bar, one ranked list of wormhole codes that each open to mass and jump numbers plus a collapse calculator; statics by class below. */
+:root {
+  --bg: #eef1f4;
+  --panel: rgba(255,255,255,.84);
+  --ink: #14222e;
+  --muted: #55677a;
+  --line: #d2dae2;
+  --accent: #0a6f8c; --duck: #973231; --c1: #0b7a63; --c2: #3b8a1c; --c3: #937400; --c4: #bd5a00; --c5: #c4161c; --c6: #8a2cae;
+  --accent-soft: #dcf0f5;
+  --ok: #1d7a46;
+  --ok-soft: #dff3e7;
+  --warn: #9a5a00;
+  --warn-soft: #fbedd0;
+  --bad: #b3261e;
+  --bad-soft: #fbe3e1;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a24; --panel: rgba(20,36,47,.82); --ink: #e5edf3; --muted: #93a7b8; --line: #27394a;
+    --accent: #55c4e2; --duck: #c75757; --c1: #4fd1a8; --c2: #92dc5c; --c3: #f2d14a; --c4: #ff9b3d; --c5: #ff4d4d; --c6: #c98bff; --accent-soft: #123a47; --ok: #5fd08c; --ok-soft: #14392a;
+    --warn: #f0b24c; --warn-soft: #3d2f10; --bad: #ff8b82; --bad-soft: #43201e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a24; --panel: rgba(20,36,47,.82); --ink: #e5edf3; --muted: #93a7b8; --line: #27394a;
+  --accent: #55c4e2; --duck: #c75757; --c1: #4fd1a8; --c2: #92dc5c; --c3: #f2d14a; --c4: #ff9b3d; --c5: #ff4d4d; --c6: #c98bff; --accent-soft: #123a47; --ok: #5fd08c; --ok-soft: #14392a;
+  --warn: #f0b24c; --warn-soft: #3d2f10; --bad: #ff8b82; --bad-soft: #43201e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 28px 16px 64px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; color: var(--duck); }
+h2 { font-size: 1.7rem; margin-bottom: 6px; }
+h3 { font-size: 1.15rem; margin: 18px 0 8px; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--accent); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.back:hover { border-color: var(--accent); }
+.lede { max-width: 62ch; font-size: 1.1rem; margin: 10px 0 6px; }
+.meta { color: var(--muted); font-size: 0.88rem; margin: 0; max-width: 72ch; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin: 26px 0 14px; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.ctl { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
+.ctl.wide { flex-basis: 100%; }
+.ctl > span, .ctl > label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button, select, input { font: inherit; color: inherit; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #06222c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #06222c; } }
+select, input[type=text], input[type=number] { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); min-width: 0; }
+input[type=text] { width: 150px; }
+input[type=number] { width: 110px; }
+label.check { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 500; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.count { font-size: 0.9rem; color: var(--muted); margin: 0 0 10px; }
+
+#list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+details.wh { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+details.wh[open] { border-color: var(--accent); }
+details.wh > summary { list-style: none; cursor: pointer; padding: 14px; display: grid; grid-template-columns: 1.1fr 1.7fr 1fr 1fr 0.8fr 1.3fr; gap: 10px 14px; align-items: center; }
+details.wh > summary::-webkit-details-marker { display: none; }
+.cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lab { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.val { font-family: var(--mono); font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.code { font-family: var(--display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.code::after { content: "\25BE"; margin-left: 8px; color: var(--muted); font-size: 0.9rem; }
+details[open] .code::after { content: "\25B4"; }
+.route { font-size: 1.02rem; font-weight: 500; }
+.arrow { color: var(--muted); padding: 0 4px; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+.pill.s { background: var(--bad-soft); color: var(--bad); }
+.pill.m { background: var(--warn-soft); color: var(--warn); }
+.pill.l { background: var(--accent-soft); color: var(--accent); }
+.pill.x { background: var(--ok-soft); color: var(--ok); }
+.tag { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: middle; }
+.tag.reg { background: var(--warn-soft); color: var(--warn); }
+.body { padding: 4px 14px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.body > div { min-width: 0; }
+dl.kv { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.94rem; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.calc { display: flex; flex-direction: column; gap: 8px; }
+.calc .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.92rem; }
+.result { font-family: var(--mono); font-size: 1.05rem; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.cl1 { color: var(--c1); font-weight: 600; } .cl2 { color: var(--c2); font-weight: 600; } .cl3 { color: var(--c3); font-weight: 600; }
+.cl4 { color: var(--c4); font-weight: 600; } .cl5 { color: var(--c5); font-weight: 700; } .cl6 { color: var(--c6); font-weight: 600; }
+.chip.cc { border-color: currentColor; font-weight: 600; }
+.chip.cc[aria-pressed="true"] { border-color: var(--accent); }
+.pos { color: var(--ok); } .neg { color: var(--bad); }
+td.hl, th.hl { background: var(--accent-soft); }
+td.v, th.v { text-align: right; padding-right: 12px; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sitegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+.sitegrid h3 { margin: 6px 0 6px; font-size: 1.05rem; }
+.sitegrid ul { margin: 0; padding-left: 18px; font-size: 0.93rem; }
+.sitegrid li { margin-bottom: 3px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid var(--line); }
+.roll-out table td, .roll-out table th { white-space: nowrap; }
+.roll-sum { margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.95rem; }
+.roll-sum p { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); }
+.roll-sum p.warn { background: var(--warn-soft); color: var(--warn); }
+.roll-sum p.bad { background: var(--bad-soft); color: var(--bad); }
+.roll-sum p.ok { background: var(--ok-soft); color: var(--ok); }
+ol.steps { margin: 8px 0 0; padding-left: 20px; } ol.steps li { margin-bottom: 6px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: var(--accent); }
+.btn.hot { border-color: var(--bad); color: var(--bad); }
+.btn.cold { border-color: var(--accent); color: var(--accent); }
+.note { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--warn); background: var(--warn-soft); font-size: 0.92rem; border-radius: 0 6px 6px 0; }
+.empty { padding: 18px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+
+section.block { margin-top: 44px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.panelbox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px 14px; margin-top: 8px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th { text-align: left; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.c { font-family: var(--mono); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); max-width: 78ch; }
+
+@media (max-width: 720px) {
+  details.wh > summary { grid-template-columns: 1fr 1fr; }
+  .cell.route-cell { grid-column: 1 / -1; order: 2; }
+  .body { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; animation: none !important; } }
+.meta a, .block a { color: var(--accent); font-weight: 600; }
+</style>
+<!--pt:head-->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#156a89">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pertama Trading">
+<meta property="og:title" content="Wormhole Rolling and Crit | Pertama Trading">
+<meta property="og:description" content="How to roll a wormhole shut, read its mass state and finish a critical hole, with a pass-by-pass roll planner.">
+<meta property="og:image" content="https://rosidahrahim.github.io/Eve-Online/assets/logo-512.png">
+<link rel="stylesheet" href="../assets/pt.css">
+<!--/pt:head-->
+</head>
+<body>
+<div class="wrap">
+  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><span class="pt-ver">Version 1.0 &middot; 6 Dec 2026</span><a class="pt-pdf" href="../downloads/Wormhole-Rolling-and-Crit_v1.0.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+  <header>
+    <h1>Wormhole Rolling and Crit</h1>
+    <p class="lede">How to roll a wormhole shut, how to read its mass state, and how to finish it once it goes critical. Use the roll planner to track every pass.</p>
+    <p class="meta">Hole masses come from the <a href="../wormholes/">Wormhole Connection Chart</a> (EVE University Wiki). Mass is in millions of kg, as the in-game Show Info reads. Each hole is born with 90% to 110% of its listed total mass, so the exact limit is never known.</p>
+  </header>
+
+  <section class="block" id="rolling">
+    <h2>Rolling guide</h2>
+    <p class="meta">Rolling is collapsing a hole on purpose by sending a heavy ship through it until its mass limit runs out. You roll to cut off a threat, to reset a static, or to find a new connection. The method below uses a battleship, with the Praxis as the worked example.</p>
+
+    <h3>How the mass works</h3>
+    <div class="panelbox">
+      <dl class="kv" style="margin-top:10px">
+        <dt>Hot and cold</dt><dd>Hot means the propulsion module is on during the jump, cold means off. Turning it on adds mass.</dd>
+        <dt>Same size, same mass</dt><dd>An afterburner and a microwarpdrive of the same size add the same mass.</dd>
+        <dt>Higgs anchor</dt><dd>The large Higgs Anchor rig is the key part of a rolling fit. The All-Out guide gives no numeric effect for it.</dd>
+        <dt>Hole total</dt><dd>Each hole is born with 90% to 110% of its listed total mass, so you never know the exact limit.</dd>
+        <dt>Every jump counts</dt><dd>Mass is spent in both directions. A round trip costs your cold mass plus your hot mass, or hot twice.</dd>
+      </dl>
+      <p class="note">Reference masses from the All-Out guide: Megathron hot with Higgs 300M kg, cold with Higgs 200M, hot unrigged 150M, cold unrigged 100M. Thorax hot with Higgs 125M, cold 25M. The unrigged pair shows the prop module adds about 50M kg, and the rigged pair shows it adding about 100M.</p>
+    </div>
+
+    <h3>The Praxis as a roller</h3>
+    <div class="panelbox">
+      <dl class="kv" style="margin-top:10px">
+        <dt>Hull mass</dt><dd>87M kg</dd>
+        <dt>Slots</dt><dd>7 high, 7 mid, 7 low, 3 large rigs</dd>
+        <dt>Target (cold)</dt><dd>about 200M kg</dd>
+        <dt>Target (hot)</dt><dd>about 300M kg</dd>
+      </dl>
+      <p class="meta" style="margin-top:10px">The Praxis hull is light next to a Megathron, so it needs about 113M kg of fitted mass (armor plates, rig, modules) to reach a 200M cold weight. The ship info window shows the fitted mass, so fit it, then toggle the prop module and read the cold and hot numbers yourself. A forum thread on Praxis rollers gives its own cold and hot figures, but another poster in the same thread says those numbers are wrong, so measure your own fit. Keep the hot weight under the hole's per-jump limit. If it comes out over, take plates offline rather than guessing.</p>
+      <p class="note">The wiki's own rolling guides quote the large-hole jump limit as both 300M and 375M kg, and its attributes table says 375M. Read Show Info on the hole you are rolling and keep your hot mass under that number.</p>
+    </div>
+
+    <h3>Step by step</h3>
+    <div class="panelbox">
+      <ol class="steps">
+        <li><strong>Check the hole.</strong> Show Info gives the destination, the lifetime state, and the mass state (more than 50%, under 50%, or under 10% left). Find its total mass in the <a href="../wormholes/">Wormhole Connection Chart</a>.</li>
+        <li><strong>Prepare.</strong> Fit the roller with a scanner and probes so you can find your way home. Bookmark the hole on both sides. Tell a second pilot where you are.</li>
+        <li><strong>Start with hot and cold passes.</strong> On a fresh hole, All-Out alternates cold and hot passes from inside the hole, watching for the mass state to change. Its safe pattern for a 2,000M hole is cold out, hot in, repeated, with the last pass chosen from what Show Info reports.</li>
+        <li><strong>Wait out polarization.</strong> After each jump you are polarized for 5 minutes, so each pass takes time. Use that time to check Show Info.</li>
+        <li><strong>Watch for reduced.</strong> When Show Info says under 50% left, the hole has taken about half its total mass. This narrows the unknown 10% spread.</li>
+        <li><strong>Watch for critical.</strong> Critical means under 10% left. The most mass a critical hole can still hold is 11% of its listed total. If your hot mass is above that, one hot pass finishes it.</li>
+        <li><strong>Finish on the right side.</strong> If the hole turns critical while you are outside, a hot pass back in rolls it. If you are inside, use a cheap threader ship with a cheap clone: go cold out and hot in until the hole closes or rolls you out.</li>
+        <li><strong>If it rolls early.</strong> If the hole closes before critical, you may be stranded on the far side. Probe your way home, and keep the roller insured.</li>
+      </ol>
+      <p class="meta" style="margin-top:10px">All-Out reports its method fails about 5% of the time from random mass variation, and most other failures are human error. Once several ships of unknown mass have jumped, the sums stop being reliable.</p>
+    </div>
+
+    <h3>Roll planner</h3>
+    <p class="meta">Pick the hole, enter your cold and hot masses, then add passes in order. The planner keeps a running total and shows what Show Info could say after each pass.</p>
+    <div class="controls" id="rollCtl">
+      <div class="ctl"><label for="rollHole">Hole</label><select id="rollHole"></select></div>
+      <div class="ctl"><label for="rollCold">Cold mass (M kg)</label><input type="number" id="rollCold" value="200" min="1" step="1"></div>
+      <div class="ctl"><label for="rollHot">Hot mass (M kg)</label><input type="number" id="rollHot" value="300" min="1" step="1"></div>
+      <div class="ctl"><label for="rollStart">You start</label><select id="rollStart"><option value="in">Inside (home side)</option><option value="out">Outside</option></select></div>
+      <div class="ctl btnrow" style="flex-basis:100%">
+        <button type="button" class="btn hot" id="rollAddHot">Add hot pass</button>
+        <button type="button" class="btn cold" id="rollAddCold">Add cold pass</button>
+        <button type="button" class="btn" id="rollUndo">Undo</button>
+        <button type="button" class="btn" id="rollReset">Reset</button>
+      </div>
+    </div>
+    <div id="rollOut" class="roll-out" aria-live="polite"></div>
+  </section>
+
+  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.0</td><td>6 Dec 2026</td><td>First edition. Split out of the Wormhole Connection Chart.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.0. <a href="../downloads/Wormhole-Rolling-and-Crit_v1.0.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+  <footer>
+    Source: EVE University Wiki (Wormhole attributes, Wormhole space, Wormhole sites, Visual wormhole identification, Praxis, Wormhole Community Static Rolling Guide) and the All-Out Rolling Wormholes guide, content under CC BY-SA 4.0. Statics listed are the wiki's per-class sets. Check a hole's mass state in Show Info before rolling it.
+  </footer>
+</div>
+
+<script>
+(function () {
+  // code, from, to, totalMass(t), jumpMass(t), regen(t/day), lifetime(h)
+  var D = [
+    ["A009","","C13",500000,5000,0,4.5],["A239","C2","LS",2000000,375000,0,24],["A641","HS","HS",2000000,1000000,0,16],
+    ["A982","C3","C6",3000000,375000,0,24],["B041","HS","C6",5000000,375000,500000,48],["B274","C2","HS",2000000,375000,0,24],
+    ["B449","LS/NS","HS",2000000,1000000,0,16],["B520","C6","HS",5000000,375000,500000,24],["B735","","Drifter",750000,375000,0,16],
+    ["C008","","C5",1000000,5000,500000,4.5],["C125","C1","C2",1000000,62000,0,16],["C140","C5/C6","LS",3300000,2000000,0,24],
+    ["C247","C4","C3",2000000,375000,0,16],["C248","C6","NS",3300000,2000000,500000,24],["C391","C6","LS",5000000,2000000,500000,24],
+    ["C414","","Drifter",750000,375000,0,16],["C729","Adjacent","Pochven",1000000,375000,0,16],["D364","C5","C2",1000000,375000,0,16],
+    ["D382","C2","C2",2000000,375000,0,16],["D792","C5","HS",3000000,1000000,0,24],["D845","C3","HS",5000000,375000,500000,24],
+    ["E004","","C1",1000000,5000,500000,4.5],["E175","C5","C4",2000000,375000,0,16],["E545","C2","NS",2000000,375000,0,24],
+    ["E587","Thera","NS",3000000,1000000,0,16],["F135","C2/C3","Thera",750000,375000,0,16],["F216","C2-C6","Pochven",1000000,375000,0,16],
+    ["F353","C1","Thera",100000,62000,0,16],["G008","","C6",1000000,5000,500000,4.5],["G024","C6","C2",2000000,375000,0,16],
+    ["H121","C1","C1",500000,62000,0,16],["H296","C5","C5",3300000,2000000,0,24],["H900","C4","C5",3000000,375000,0,24],
+    ["I182","C3","C2",2000000,375000,0,16],["J244","C1","LS",1000000,62000,0,24],["J377","C1-C4","Turnur",1000000,62000,0,24],
+    ["K329","C4","NS",3000000,375000,0,24],["K346","C3","NS",3000000,375000,0,24],["L005","","C2",1000000,5000,500000,4.5],
+    ["L031","NS","Thera",3000000,1000000,0,16],["L477","C6","C3",2000000,375000,0,16],["L614","C1","C5",1000000,62000,0,24],
+    ["M001","","C4",1000000,5000,500000,4.5],["M164","LS","Thera",2000000,375000,0,16],["M267","C5","C3",1000000,375000,0,16],
+    ["M555","HS","C5",3000000,1000000,0,24],["M609","C1","C4",1000000,62000,0,16],["N062","C2","C5",3000000,375000,0,24],
+    ["N110","C1","HS",1000000,62000,0,24],["N290","C4","LS",3000000,375000,0,24],["N432","LS/NS","C5",3300000,2000000,0,24],
+    ["N766","C4","C2",2000000,375000,0,16],["N770","C3","C5",3000000,375000,0,24],["N944","LS/NS","LS",3300000,2000000,0,24],
+    ["N968","C3","C3",2000000,375000,0,16],["O128","K-space","C4",1000000,375000,100000,24],["O477","C2","C3",2000000,375000,0,16],
+    ["O883","C1","C3",1000000,62000,0,16],["P060","C4","C1",500000,62000,0,16],["Q003","","NS",1000000,5000,500000,4.5],
+    ["Q063","Thera","HS",500000,62000,0,16],["Q317","C6","C1",500000,62000,0,16],["R051","HS","LS",3000000,1000000,0,16],
+    ["R081","Pochven","C4",1000000,450000,0,16],["R259","","Drifter",750000,375000,0,16],["R474","C2","C6",3000000,375000,0,24],
+    ["R943","K-space","C2",750000,375000,0,16],["S047","C4","HS",3000000,375000,0,24],["S199","LS/NS","NS",3300000,2000000,0,24],
+    ["S804","C1","C6",1000000,62000,0,24],["S877","","Drifter",750000,375000,0,16],["T405","C3","C4",2000000,375000,0,16],
+    ["T458","HS","Thera",500000,62000,0,16],["U210","C3","LS",3000000,375000,0,23.5],["U319","LS/NS","C6",3300000,2000000,500000,48],
+    ["U372","Drone NS","Pochven",1000000,375000,0,16],["U574","C4","C6",3000000,375000,0,24],["V283","HS","NS",3000000,1000000,0,24],
+    ["V301","C3","C1",500000,62000,0,16],["V753","C5","C6",3300000,2000000,0,24],["V898","Thera","LS",2000000,375000,0,16],
+    ["V911","C6","C5",3300000,2000000,0,24],["V928","","Drifter",750000,375000,0,16],["W237","C6","C6",3300000,2000000,0,24],
+    ["X450","Pochven","Drone NS",1000000,375000,0,16],["X702","K-space","C3",1000000,375000,0,24],["X877","C4","C4",2000000,375000,0,16],
+    ["Y683","C2","C4",2000000,375000,0,16],["Y790","C5","C1",500000,62000,0,16],["Z006","","C3",1000000,5000,5000,4.5],
+    ["Z060","C1","NS",1000000,62000,0,24],["Z142","C5/C6","NS",3300000,2000000,0,24],["Z457","C6","C4",2000000,375000,0,16],
+    ["Z647","C2","C1",500000,62000,0,16],["Z971","K-space","C1",100000,62000,0,16]
+  ].map(function (r) { return { code: r[0], from: r[1], to: r[2], total: r[3], jump: r[4], regen: r[5], life: r[6] }; });
+
+  function place(s) {
+    if (!s) return "Unknown";
+    if (s === "HS") return "Highsec"; if (s === "LS") return "Lowsec"; if (s === "NS") return "Nullsec";
+    if (s === "LS/NS") return "Low or null"; if (s === "K-space") return "K-space";
+    return s;
+  }
+  var el = function (id) { return document.getElementById(id); };
+
+  // ---------- roll planner ----------
+  var rollPasses = [];
+  function rollState(P, T0) {
+    var f = P / T0;
+    if (f >= 1.1) return { t: "Collapsed", k: "bad" };
+    if (f >= 0.99) return { t: "Critical if open; may have collapsed", k: "bad" };
+    if (f >= 0.9) return { t: "May be critical or collapsed", k: "bad" };
+    if (f >= 0.81) return { t: "Reduced, may be critical", k: "warn" };
+    if (f >= 0.55) return { t: "Reduced (under 50% left)", k: "warn" };
+    if (f >= 0.45) return { t: "May show reduced", k: "" };
+    return { t: "Stable (over 50% left)", k: "ok" };
+  }
+  function fm(n) { return Math.round(n).toLocaleString("en-US"); }
+  function renderRoll() {
+    var d = D.filter(function (x) { return x.code === el("rollHole").value; })[0];
+    var cold = +el("rollCold").value, hot = +el("rollHot").value;
+    var T0 = d.total / 1000, jump = d.jump / 1000;
+    var startIn = el("rollStart").value === "in";
+    var sum = [];
+    var critMax = 0.11 * T0;
+    sum.push('<p>' + d.code + ': listed total ' + fm(T0) + 'M kg, so the real limit is between ' + fm(T0 * 0.9) + 'M and ' + fm(T0 * 1.1) + 'M. Per-jump limit ' + fm(jump) + 'M kg.</p>');
+    if (!(cold > 0) || !(hot > 0)) { sum.push('<p class="warn">Enter positive cold and hot masses.</p>'); }
+    else {
+      if (hot > jump) sum.push('<p class="bad">Your hot mass of ' + fm(hot) + 'M is over this hole\'s ' + fm(jump) + 'M limit. The ship cannot jump hot. Take plates offline or pick another hole.</p>');
+      else if (cold > jump) sum.push('<p class="bad">Your cold mass is over the ' + fm(jump) + 'M limit.</p>');
+      if (hot < cold) sum.push('<p class="warn">Hot mass is lower than cold mass. Check the numbers.</p>');
+      sum.push(hot > critMax
+        ? '<p class="ok">Final pass rule: a critical hole has at most ' + fm(critMax) + 'M left. Your hot mass of ' + fm(hot) + 'M is above that, so one hot pass finishes it.</p>'
+        : '<p class="warn">Final pass rule: a critical hole can hold up to ' + fm(critMax) + 'M. Your hot mass of ' + fm(hot) + 'M is below that, so a single hot pass may not finish it. Plan on more than one.</p>');
+      sum.push('<p>Full round trips: about ' + (T0 * 0.9 / (cold + hot)).toFixed(1) + ' to ' + (T0 * 1.1 / (cold + hot)).toFixed(1) + ' (cold plus hot each).</p>');
+    }
+    var rows = "", P = 0, side = startIn;
+    rollPasses.forEach(function (ps, i) {
+      var m = ps === "H" ? hot : cold;
+      P += m;
+      var wasIn = side; side = !side;
+      var st = rollState(P, T0);
+      var risk = (!side && P >= 0.9 * T0) ? " You may be stranded outside." : "";
+      var heavy = m > jump ? " Too heavy to jump." : "";
+      rows += "<tr><td class=\"v\">" + (i + 1) + "</td><td>" + (ps === "H" ? "Hot" : "Cold") + "</td><td class=\"v\">" + fm(m) + "M</td><td>" + (wasIn ? "Out" : "In") + "</td><td class=\"v\">" + fm(P) + "M</td><td class=\"" + (st.k === "bad" ? "neg" : st.k === "ok" ? "pos" : "") + "\">" + st.t + risk + heavy + "</td></tr>";
+    });
+    var tbl = rollPasses.length
+      ? '<div class="panelbox tbl"><table><thead><tr><th class="v">#</th><th>Pass</th><th class="v">Mass</th><th>Direction</th><th class="v">Passed so far</th><th>What Show Info could say</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+      : '<p class="meta" style="margin-top:10px">No passes yet. Add a hot or cold pass.</p>';
+    if (rollPasses.length) {
+      var Pn = P;
+      if (Pn >= 1.1 * T0) sum.push('<p class="bad">The hole is certainly collapsed after pass ' + rollPasses.length + '. You finish ' + (side ? "inside" : "outside") + '.</p>');
+      else if (Pn >= 0.9 * T0) sum.push('<p class="bad">The hole may already be gone. If it is still open, you are ' + (side ? "inside" : "outside") + '.</p>');
+      else sum.push('<p>' + fm(Pn) + 'M used. The hole can take between ' + fm(0.9 * T0 - Pn) + 'M and ' + fm(1.1 * T0 - Pn) + 'M more before it collapses. You are ' + (side ? "inside" : "outside") + '.</p>');
+    }
+    el("rollOut").innerHTML = '<div class="roll-sum">' + sum.join("") + "</div>" + tbl;
+  }
+  (function initRoll() {
+    var sel = el("rollHole");
+    sel.innerHTML = D.map(function (x) {
+      return '<option value="' + x.code + '">' + x.code + " \u00b7 " + place(x.from || "Signature") + " to " + place(x.to) + " \u00b7 " + fm(x.total / 1000) + "M total</option>";
+    }).join("");
+    sel.value = "D382";
+    sel.addEventListener("change", function () { rollPasses = []; renderRoll(); });
+    ["rollCold", "rollHot", "rollStart"].forEach(function (id) { el(id).addEventListener("input", renderRoll); el(id).addEventListener("change", renderRoll); });
+    el("rollAddHot").addEventListener("click", function () { rollPasses.push("H"); renderRoll(); });
+    el("rollAddCold").addEventListener("click", function () { rollPasses.push("C"); renderRoll(); });
+    el("rollUndo").addEventListener("click", function () { rollPasses.pop(); renderRoll(); });
+    el("rollReset").addEventListener("click", function () { rollPasses = []; renderRoll(); });
+    renderRoll();
+  })();
+})();
+</script>
+</body>
+</html>
