@@ -35,3 +35,12 @@
 .disc img{flex:none}
 .pt-claude{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--muted,#55677a);white-space:nowrap}
 .pt-claude img{border-radius:6px;display:block}
+
+/* Back to top button (right side, shows after scrolling down) */
+.pt-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.pt-top.show{opacity:1;visibility:visible;transform:none}
+.pt-top:hover{filter:brightness(1.12)}
+.pt-top:focus-visible{outline:3px solid var(--accent,#0a6f8c);outline-offset:3px}
+.pt-top svg{width:22px;height:22px;display:block}
+@media (prefers-reduced-motion:reduce){.pt-top{transition:none}}
+@media print{.pt-top{display:none!important}}

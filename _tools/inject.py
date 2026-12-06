@@ -50,7 +50,8 @@ def head_block(p, prefix):
         f'\n<meta property="og:title" content="{esc(title)}">'
         f'\n<meta property="og:description" content="{esc(p["desc"])}">'
         f'\n<meta property="og:image" content="{SITE}assets/logo-512.png">'
-        f'\n<link rel="stylesheet" href="{prefix}assets/pt.css">\n'
+        f'\n<link rel="stylesheet" href="{prefix}assets/pt.css">'
+        f'\n<script src="{prefix}assets/pt.js" defer></script>\n'
     )
 
 
@@ -162,6 +163,8 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
 <meta property="og:title" content="{brand} Guides">
 <meta property="og:description" content="{tagline}">
 <meta property="og:image" content="{site}assets/logo-512.png">
+<link rel="stylesheet" href="assets/pt.css">
+<script src="assets/pt.js" defer></script>
 </head>
 <body>
 <main>
