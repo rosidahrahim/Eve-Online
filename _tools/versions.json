@@ -9,9 +9,14 @@
       "file": "Wormhole-Connection-Chart",
       "docx": "Wormhole Connection Chart",
       "desc": "Every wormhole code: destination, mass, jump limit, lifetime, statics by class.",
-      "version": "1.5",
-      "date": "2026-12-06",
+      "version": "1.6",
+      "date": "2026-12-07",
       "history": [
+        {
+          "version": "1.6",
+          "date": "2026-12-07",
+          "change": "Added a link to whtype.info, a wormhole type lookup."
+        },
         {
           "version": "1.5",
           "date": "2026-12-06",
