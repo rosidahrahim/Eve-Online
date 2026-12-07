@@ -143,6 +143,22 @@
       ]
     },
     {
+      "slug": "hot-systems",
+      "title": "Hot Systems: Avoid Activities",
+      "file": "Hot-Systems-Avoid-Activities",
+      "docx": "Hot Systems Avoid Activities",
+      "desc": "Which J-space systems are hot, how to rate them from killboard data, and why members must not run activities when a hot system is connected to the seeding system.",
+      "version": "1.0",
+      "date": "2026-12-07",
+      "history": [
+        {
+          "version": "1.0",
+          "date": "2026-12-07",
+          "change": "First edition. Heat ratings, restrictions for Hot Systems next to the Seeding System, and a register from zKillboard data of 7 December 2026."
+        }
+      ]
+    },
+    {
       "slug": "jita",
       "title": "SOP: Jita Trading and Respawn HQ",
       "file": "SOP-Jita-Trading-and-Respawn-HQ",
