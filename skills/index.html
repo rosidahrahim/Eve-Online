@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertama Skills Training School</title>
+<style>
+:root{--bg:#eef1f4;--ink:#14222e;--muted:#55677a;--line:#d2dae2;--accent:#0a6f8c;--duck:#973231;--panel:rgba(255,255,255,.84);--accent-soft:#dcf0f5;--ok:#1d7a46;--ok-soft:#dff3e7;--bad:#b3261e;--bad-soft:#fbe3e1;--warn:#9a5a00;--warn-soft:#fdf0d5;--stripe:rgba(10,111,140,.05);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a24;--ink:#e5edf3;--muted:#93a7b8;--line:#27394a;--accent:#55c4e2;--duck:#c75757;--panel:rgba(20,36,47,.82);--accent-soft:#123a47;--ok:#5fd08c;--ok-soft:#14392a;--bad:#ff8a80;--bad-soft:#43201e;--warn:#f2c14e;--warn-soft:#3a2f12;--stripe:rgba(85,196,226,.06);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 56px}
+.back{display:inline-flex;gap:6px;margin:0 0 18px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.9rem;font-weight:600;text-decoration:none}
+.kicker{margin:0 0 4px;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:0 0 10px;color:var(--duck)}
+h2{font-size:1.3rem;margin:36px 0 10px;color:var(--accent)}
+h3{font-size:1.1rem;margin:20px 0 8px}
+.sub{color:var(--muted);margin:0 0 12px}
+.docinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0 18px}
+.docinfo div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.docinfo b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+nav.jump a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+section.card h3:first-child{margin-top:0}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:6px 0}
+ol.para{list-style:none;padding:0;margin:8px 0}
+ol.para>li{position:relative;padding-left:52px;margin:10px 0}
+ol.para>li>.n{position:absolute;left:0;top:0;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent);color:#fff;font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--stripe)}
+table.kv{margin:0 0 6px}table.kv td:first-child{white-space:nowrap;color:var(--muted);font-weight:600;width:1%}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;vertical-align:middle}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+button.copy{font:inherit;font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (prefers-color-scheme:dark){button.copy{color:#06222c}}
+button.copy:hover,button.copy:focus-visible{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:2px}
+.ok-msg{color:var(--ok);font-weight:700;font-size:.85rem}
+pre{margin:6px 0 0;padding:10px 12px;max-height:220px;overflow:auto;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;font:.85rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre[hidden]{display:none}
+a{color:var(--accent)}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer li{margin:3px 0}
+@media print{.back,nav.jump{display:none}body{background:#fff;color:#000}section.card{break-inside:avoid}}
+</style>
+<!--pt:head-->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#156a89">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pertama Trading">
+<meta property="og:title" content="Pertama Skills Training School | Pertama Trading">
+<meta property="og:description" content="Skill plans to import into the game: the Magic 14 and four Venture gas-huffing plans, from Alpha clone to Master at V.">
+<meta property="og:image" content="https://rosidahrahim.github.io/Eve-Online/assets/logo-512.png">
+<link rel="stylesheet" href="../assets/pt.css">
+<script src="../assets/pt.js" defer></script>
+<!--/pt:head-->
+</head>
+<body>
+<main>
+<!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><span class="pt-ver">Version 1.0 &middot; 9 Dec 2026</span><a class="pt-pdf" href="../downloads/Pertama-Skills-Training-School_v1.0.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+<p class="kicker">Training Catalogue</p>
+<h1>Pertama Skills Training School</h1>
+<p class="sub">Skill plans for Pertama Trading pilots, from a new Alpha clone to a full Venture gas huffer.</p>
+<div class="docinfo">
+  <div><b>Applies to</b><span>All members and recruits</span></div>
+  <div><b>Revision</b><span>1.0</span></div>
+  <div><b>Date</b><span>9 December 2026</span></div>
+</div>
+<nav class="jump" aria-label="Sections" data-nodoc>
+  <a href="#purpose">1 Purpose</a>
+  <a href="#school">2 How it works</a>
+  <a href="#magic14">3 Magic 14</a>
+  <a href="#plans">4 Gas Huffing plans</a>
+  <a href="#importing">5 Importing</a>
+  <a href="#notes">6 Training notes</a>
+  <a href="#verification">7 Limits</a>
+  <a href="#references">8 References</a>
+</nav>
+
+<h2 id="purpose">1. Purpose and Scope</h2>
+<section class="card">
+<ol class="para">
+  <li><span class="n">1.1</span>This page is the training catalogue of the Pertama Skills Training School. It gives each member a skill plan to import into the game, so every pilot trains the same skills in the same order.</li>
+  <li><span class="n">1.2</span>This edition covers Gas Huffing in a Venture, the corporation's core activity (see the SOP: Gas Harvesting and Transport and the Gas Huffer&#x27;s Chart on this site). More courses will be added as later editions.</li>
+  <li><span class="n">1.3</span>Every plan on this page leaves out the Magic 14 skills. Members train those from their own Magic 14 plan, listed in section 3.</li>
+</ol>
+</section>
+
+<h2 id="school">2. How the School Works</h2>
+<div class="scroll"><table>
+<thead><tr><th>Plan</th><th>Who</th><th>What it gives</th></tr></thead>
+<tbody>
+<tr><td><b>Magic 14</b></td><td>Everyone, first</td><td>Fitting, tank, capacitor, targeting and navigation skills that help every ship.</td></tr>
+<tr><td><b>4.4 Alpha Clone Max</b></td><td>Alpha clones</td><td>The most gas-huffing skill an Alpha can train. Two Tech 1 harvesters.</td></tr>
+<tr><td><b>4.1 Tier 1: Entry</b></td><td>New huffers, Omega or Alpha</td><td>Venture, two harvesters, MWD, basic probe scanning.</td></tr>
+<tr><td><b>4.2 Tier 2: Full Consortium</b></td><td>Omega pilots</td><td>Gas Cloud Harvester II, Mining Frigate V, better scanning, ECM drones.</td></tr>
+<tr><td><b>4.3 Master at V</b></td><td>Omega pilots who want everything</td><td>Every skill in the course at level V.</td></tr>
+</tbody></table></div>
+
+<h2 id="magic14">3. Foundation: the Magic 14</h2>
+<p>The Magic 14 are 14 support skills that improve every ship a pilot flies. Train them first, from a separate plan.</p>
+<div class="scroll"><table>
+<thead><tr><th>Group</th><th>Skill</th><th>Bonus per level</th><th>Why it matters here</th></tr></thead>
+<tbody>
+<tr><td>Engineering</td><td>CPU Management</td><td>+5% ship CPU output</td><td>Fitting bottleneck on doctrine fits</td></tr><tr><td>Engineering</td><td>Power Grid Management</td><td>+5% ship power grid output</td><td>Fitting bottleneck on doctrine fits</td></tr><tr><td>Engineering</td><td>Capacitor Management</td><td>+5% capacitor capacity</td><td>Keeps MWD and tank running</td></tr><tr><td>Engineering</td><td>Capacitor Systems Operation</td><td>-5% capacitor recharge time</td><td>Keeps MWD and tank running</td></tr><tr><td>Armor</td><td>Mechanics</td><td>+5% structure hit points</td><td>Last line of defence</td></tr><tr><td>Armor</td><td>Hull Upgrades</td><td>+5% armor hit points</td><td>Armor-tank hulls</td></tr><tr><td>Shields</td><td>Shield Management</td><td>+5% shield capacity</td><td>Venture is a shield-tank hull</td></tr><tr><td>Shields</td><td>Shield Operation</td><td>-5% shield recharge time</td><td>Venture is a shield-tank hull</td></tr><tr><td>Targeting</td><td>Long Range Targeting</td><td>+5% targeting range</td><td></td></tr><tr><td>Targeting</td><td>Signature Analysis</td><td>+5% scan resolution</td><td>Faster target locking</td></tr><tr><td>Navigation</td><td>Navigation</td><td>+5% sub-warp velocity</td><td></td></tr><tr><td>Navigation</td><td>Evasive Maneuvering</td><td>+5% ship agility</td><td>Faster align, faster warp</td></tr><tr><td>Navigation</td><td>Warp Drive Operation</td><td>-10% capacitor to initiate warp</td><td>Matters on long J-space warps</td></tr><tr><td>Spaceship Command</td><td>Spaceship Command</td><td>+2% ship agility</td><td>Align time</td></tr>
+</tbody></table></div>
+<section class="card">
+<h3>Training order</h3>
+<ol class="para">
+  <li><span class="n">3.1</span><b>CPU Management and Power Grid Management first.</b> They are the usual bottleneck when copying a corporation fit. Train both to V early.</li>
+  <li><span class="n">3.2</span><b>Everything else to IV, then V as needed.</b> Level IV gives 80% of the maximum bonus for about 18% of the skill points of level V.</li>
+  <li><span class="n">3.3</span><b>Venture priorities.</b> Evasive Maneuvering, Spaceship Command and Warp Drive Operation shorten align time and keep long warps from running the capacitor dry. Shield Management and Shield Operation raise the tank.</li>
+</ol>
+<div data-nodoc class="copyrow"><button type="button" class="copy" data-target="magic-txt">Copy Magic 14 to IV</button><span class="ok-msg" aria-live="polite"></span></div>
+<pre data-nodoc id="magic-txt">CPU Management 4
+Power Grid Management 4
+Capacitor Management 4
+Capacitor Systems Operation 4
+Mechanics 4
+Hull Upgrades 4
+Shield Management 4
+Shield Operation 4
+Long Range Targeting 4
+Signature Analysis 4
+Navigation 4
+Evasive Maneuvering 4
+Warp Drive Operation 4
+Spaceship Command 4</pre>
+</section>
+
+<h2 id="plans">4. Gas Huffing Plans</h2>
+<p>Each plan is a list of skills and the level to train each to. Use the Copy buttons to paste a plan straight into the game.</p>
+<section class="card plan" id="tier1">
+<h3>4.1 Tier 1: Entry <span class="tag ok">Omega or Alpha</span></h3>
+<table class="kv"><tbody>
+<tr><td>Plan name</td><td><b>Venture Consortium - Gas Huffing (Tier 1 Entry)</b></td></tr>
+<tr><td>Catalogue description</td><td>Fast entry plan for Venture gas huffing: Mining Frigate, two harvesters, MWD, shield fit and basic probe scanning. Pair with the Magic 14 plan.</td></tr>
+<tr><td>One-line version</td><td>Entry Venture gas huffing: harvesters, MWD, shields and basic scanning (pair with Magic 14).</td></tr>
+</tbody></table>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>Train to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Mining</td><td>4</td><td>Prerequisite for Gas Cloud Harvesting. Mining V adds nothing to gas.</td></tr><tr><td>Mining Frigate</td><td>3</td><td>Venture hull skill. Each level cuts gas harvester cycle time 5%.</td></tr><tr><td>Gas Cloud Harvesting</td><td>2</td><td>Lets you fit two harvesters, the most a Venture can carry.</td></tr><tr><td>Afterburner</td><td>3</td><td>Prerequisite for High Speed Maneuvering.</td></tr><tr><td>High Speed Maneuvering</td><td>3</td><td>Cheaper MWD for the 5MN MWD escape fit.</td></tr><tr><td>Shield Upgrades</td><td>3</td><td>Fits shield extenders and rigs.</td></tr><tr><td>Astrometrics</td><td>3</td><td>Probe scanning. Prerequisite for Astrometric Acquisition.</td></tr><tr><td>Astrometric Rangefinding</td><td>2</td><td>Probe strength: resolves signatures in fewer scans.</td></tr><tr><td>Astrometric Acquisition</td><td>2</td><td>Shorter scan time.</td></tr>
+</tbody></table></div>
+<p>No drones in this tier. ECM drones need Drones V and Electronic Warfare IV, so they start in Tier 2.</p>
+<div data-nodoc class="copyrow"><button type="button" class="copy" data-target="tier1-txt">Copy skill list</button><button type="button" class="copy" data-target="tier1-desc">Copy description</button><span class="ok-msg" aria-live="polite"></span></div>
+<pre data-nodoc id="tier1-txt">Mining 4
+Mining Frigate 3
+Gas Cloud Harvesting 2
+Afterburner 3
+High Speed Maneuvering 3
+Shield Upgrades 3
+Astrometrics 3
+Astrometric Rangefinding 2
+Astrometric Acquisition 2</pre>
+<pre data-nodoc id="tier1-desc" hidden>Fast entry plan for Venture gas huffing: Mining Frigate, two harvesters, MWD, shield fit and basic probe scanning. Pair with the Magic 14 plan.</pre>
+</section><section class="card plan" id="tier2">
+<h3>4.2 Tier 2: Full Consortium <span class="tag warn">Omega only</span></h3>
+<table class="kv"><tbody>
+<tr><td>Plan name</td><td><b>Venture Consortium - Gas Huffing (Tier 2 Master)</b></td></tr>
+<tr><td>Catalogue description</td><td>Full Venture gas-huffing plan: Gas Cloud Harvester II, Mining Frigate V, stronger scanning, Tech 2 shield support and ECM drones. Pair with the Magic 14 plan.</td></tr>
+<tr><td>One-line version</td><td>Full Venture gas huffing with Harvester II, max hull bonus, upgraded scan, tank and ECM drones (pair with Magic 14).</td></tr>
+</tbody></table>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>Train to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Mining</td><td>4</td><td>Prerequisite for Gas Cloud Harvesting.</td></tr><tr><td>Mining Frigate</td><td>5</td><td>Hull skill: 25% shorter harvester cycle at level V.</td></tr><tr><td>Gas Cloud Harvesting</td><td>5</td><td>Unlocks Gas Cloud Harvester II, about twice the yield rate of Tech 1.</td></tr><tr><td>Afterburner</td><td>3</td><td>Prerequisite for High Speed Maneuvering.</td></tr><tr><td>High Speed Maneuvering</td><td>4</td><td>Cheaper MWD for escapes.</td></tr><tr><td>Shield Upgrades</td><td>4</td><td>Extenders and rigs.</td></tr><tr><td>Tactical Shield Manipulation</td><td>4</td><td>Level IV for Tech 2 shield hardeners and amplifiers.</td></tr><tr><td>Astrometrics</td><td>4</td><td>Prerequisite for Astrometric Pinpointing.</td></tr><tr><td>Astrometric Rangefinding</td><td>3</td><td>Probe strength.</td></tr><tr><td>Astrometric Pinpointing</td><td>3</td><td>Less scan deviation.</td></tr><tr><td>Astrometric Acquisition</td><td>3</td><td>Shorter scan time.</td></tr><tr><td>Drones</td><td>5</td><td>Prerequisite for Electronic Warfare Drone Interfacing.</td></tr><tr><td>Electronic Warfare</td><td>4</td><td>Prerequisite for Electronic Warfare Drone Interfacing and the Hornet EC-300.</td></tr><tr><td>Electronic Warfare Drone Interfacing</td><td>2</td><td>Lets the Venture fly an ECM drone to break a tackle lock.</td></tr>
+</tbody></table></div>
+<p>Buy the Gas Cloud Harvesting skillbook first (see section 6.4). Level V is a long train.</p>
+<div data-nodoc class="copyrow"><button type="button" class="copy" data-target="tier2-txt">Copy skill list</button><button type="button" class="copy" data-target="tier2-desc">Copy description</button><span class="ok-msg" aria-live="polite"></span></div>
+<pre data-nodoc id="tier2-txt">Mining 4
+Mining Frigate 5
+Gas Cloud Harvesting 5
+Afterburner 3
+High Speed Maneuvering 4
+Shield Upgrades 4
+Tactical Shield Manipulation 4
+Astrometrics 4
+Astrometric Rangefinding 3
+Astrometric Pinpointing 3
+Astrometric Acquisition 3
+Drones 5
+Electronic Warfare 4
+Electronic Warfare Drone Interfacing 2</pre>
+<pre data-nodoc id="tier2-desc" hidden>Full Venture gas-huffing plan: Gas Cloud Harvester II, Mining Frigate V, stronger scanning, Tech 2 shield support and ECM drones. Pair with the Magic 14 plan.</pre>
+</section><section class="card plan" id="master">
+<h3>4.3 Master at V <span class="tag warn">Omega only</span></h3>
+<table class="kv"><tbody>
+<tr><td>Plan name</td><td><b>Venture Consortium - Gas Huffing (Master at V)</b></td></tr>
+<tr><td>Catalogue description</td><td>Every gas-huffing skill taken to level V: the completionist plan. Pair with the Magic 14 plan.</td></tr>
+<tr><td>One-line version</td><td>Max-level Venture gas-huffing plan, every skill to V (pair with Magic 14).</td></tr>
+</tbody></table>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>Train to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Mining</td><td>5</td><td>Completionist. Only Mining IV is required for gas.</td></tr><tr><td>Mining Frigate</td><td>5</td><td>Maximum hull bonus.</td></tr><tr><td>Gas Cloud Harvesting</td><td>5</td><td>Gas Cloud Harvester II.</td></tr><tr><td>Afterburner</td><td>5</td><td></td></tr><tr><td>High Speed Maneuvering</td><td>5</td><td>Lowest MWD capacitor use.</td></tr><tr><td>Shield Upgrades</td><td>5</td><td></td></tr><tr><td>Tactical Shield Manipulation</td><td>5</td><td>Completionist. Level IV already unlocks Tech 2 modules.</td></tr><tr><td>Astrometrics</td><td>5</td><td></td></tr><tr><td>Astrometric Rangefinding</td><td>5</td><td>Strongest probes.</td></tr><tr><td>Astrometric Pinpointing</td><td>5</td><td></td></tr><tr><td>Astrometric Acquisition</td><td>5</td><td></td></tr><tr><td>Drones</td><td>5</td><td></td></tr><tr><td>Light Drone Operation</td><td>5</td><td></td></tr><tr><td>Electronic Warfare</td><td>4</td><td>Prerequisite only, trained to IV.</td></tr><tr><td>Electronic Warfare Drone Interfacing</td><td>5</td><td></td></tr>
+</tbody></table></div>
+<p>Trim Mining V and Tactical Shield Manipulation V if you want to save skill points: neither adds to gas yield.</p>
+<div data-nodoc class="copyrow"><button type="button" class="copy" data-target="master-txt">Copy skill list</button><button type="button" class="copy" data-target="master-desc">Copy description</button><span class="ok-msg" aria-live="polite"></span></div>
+<pre data-nodoc id="master-txt">Mining 5
+Mining Frigate 5
+Gas Cloud Harvesting 5
+Afterburner 5
+High Speed Maneuvering 5
+Shield Upgrades 5
+Tactical Shield Manipulation 5
+Astrometrics 5
+Astrometric Rangefinding 5
+Astrometric Pinpointing 5
+Astrometric Acquisition 5
+Drones 5
+Light Drone Operation 5
+Electronic Warfare 4
+Electronic Warfare Drone Interfacing 5</pre>
+<pre data-nodoc id="master-desc" hidden>Every gas-huffing skill taken to level V: the completionist plan. Pair with the Magic 14 plan.</pre>
+</section><section class="card plan" id="alpha">
+<h3>4.4 Alpha Clone Max <span class="tag ok">Alpha</span></h3>
+<table class="kv"><tbody>
+<tr><td>Plan name</td><td><b>Venture Consortium - Gas Huffing (Alpha Max)</b></td></tr>
+<tr><td>Catalogue description</td><td>Maximum Venture gas-huffing plan an Alpha clone can train: Mining Frigate IV, two Tech 1 harvesters, shield tank, probe scanning. Pair with the Magic 14 plan.</td></tr>
+<tr><td>One-line version</td><td>Maxed Alpha Venture gas huffing with Tech 1 harvesters, Tech 2 shields and scanning (pair with Magic 14).</td></tr>
+</tbody></table>
+<div class="scroll"><table><thead><tr><th>Skill</th><th>Train to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Mining</td><td>4</td><td>Alpha cap. Prerequisite for Gas Cloud Harvesting.</td></tr><tr><td>Mining Frigate</td><td>4</td><td>Alpha cap: 20% of the hull&#x27;s 25% cycle-time reduction.</td></tr><tr><td>Gas Cloud Harvesting</td><td>2</td><td>Two Tech 1 harvesters, the most a Venture fits. Gas Cloud Harvester II is not available.</td></tr><tr><td>Afterburner</td><td>3</td><td>Alpha cap.</td></tr><tr><td>High Speed Maneuvering</td><td>3</td><td>Alpha cap.</td></tr><tr><td>Shield Upgrades</td><td>4</td><td>Alpha cap.</td></tr><tr><td>Tactical Shield Manipulation</td><td>4</td><td>Alpha cap.</td></tr><tr><td>Astrometrics</td><td>3</td><td>Alpha cap.</td></tr><tr><td>Astrometric Rangefinding</td><td>2</td><td>Alpha cap.</td></tr><tr><td>Astrometric Acquisition</td><td>2</td><td>Alpha cap.</td></tr><tr><td>Drones</td><td>5</td><td>Optional. Drone skills add little to gas yield.</td></tr><tr><td>Light Drone Operation</td><td>5</td><td>Optional.</td></tr><tr><td>Drone Avionics</td><td>4</td><td>Optional. Drone control range.</td></tr>
+</tbody></table></div>
+<p>Astrometric Pinpointing and Electronic Warfare Drone Interfacing cannot be trained on an Alpha clone, so Alphas have no ECM drone.</p>
+<div data-nodoc class="copyrow"><button type="button" class="copy" data-target="alpha-txt">Copy skill list</button><button type="button" class="copy" data-target="alpha-desc">Copy description</button><span class="ok-msg" aria-live="polite"></span></div>
+<pre data-nodoc id="alpha-txt">Mining 4
+Mining Frigate 4
+Gas Cloud Harvesting 2
+Afterburner 3
+High Speed Maneuvering 3
+Shield Upgrades 4
+Tactical Shield Manipulation 4
+Astrometrics 3
+Astrometric Rangefinding 2
+Astrometric Acquisition 2
+Drones 5
+Light Drone Operation 5
+Drone Avionics 4</pre>
+<pre data-nodoc id="alpha-desc" hidden>Maximum Venture gas-huffing plan an Alpha clone can train: Mining Frigate IV, two Tech 1 harvesters, shield tank, probe scanning. Pair with the Magic 14 plan.</pre>
+</section>
+
+<h2 id="importing">5. Importing a Plan into the Game</h2>
+<section class="card">
+<ol class="para">
+  <li><span class="n">5.1</span>Press <b>Copy skill list</b> on the plan you want.</li>
+  <li><span class="n">5.2</span>In the game, open Skills (Alt+X) and go to the Skill Plans tab. Create a new skill plan.</li>
+  <li><span class="n">5.3</span>Open the plan menu and choose the import from clipboard option. Paste the list.</li>
+  <li><span class="n">5.4</span>Name the plan with the plan name shown on this page and paste in the catalogue description. A plan can be shared to the corporation&#x27;s Skill Plans tab.</li>
+  <li><span class="n">5.5</span>Skills that are missing a prerequisite are normally added for you by the importer. Check the queue before you start training.</li>
+</ol>
+<p class="callout"><b>Not tested in the client.</b> These steps and the menu names come from an AI-written draft, not from a check in the game. If a line is refused, use the skill names and levels in the tables above.</p>
+</section>
+
+<h2 id="notes">6. Training Notes</h2>
+<section class="card">
+<ol class="para">
+  <li><span class="n">6.1</span><b>Only two skills raise gas yield in a Venture.</b> Mining Frigate shortens the harvester cycle by 5% per level, to 25% at level V. Gas Cloud Harvesting unlocks Gas Cloud Harvester II at level V.</li>
+  <li><span class="n">6.2</span><b>A Venture fits at most two harvesters.</b> Gas Cloud Harvesting allows one harvester per level, so level II is all a Tech 1 fit needs. Past level II the skill is for Harvester II.</li>
+  <li><span class="n">6.3</span><b>Mining IV is a prerequisite, Mining V is not.</b> Mining V adds nothing to gas.</li>
+  <li><span class="n">6.4</span><b>Gas Cloud Harvesting is a skillbook to buy.</b> Sources quote about 24 to 30 million ISK. Check the market price before ordering.</li>
+  <li><span class="n">6.5</span><b>Surviving a hostile contact.</b> Spaceship Command V, Evasive Maneuvering V and High Speed Maneuvering IV or better keep align times short for a clean escape on a combat probe sighting or a Sleeper timer. The SOP: Gas Harvesting and Transport governs what a member does.</li>
+  <li><span class="n">6.6</span><b>ECM drones.</b> A Hornet EC-300 needs Electronic Warfare IV, Drones V and Electronic Warfare Drone Interfacing. It can break a tackle frigate&#x27;s lock. It is a Tier 2 skill and is not available to Alpha clones.</li>
+</ol>
+</section>
+
+<h2 id="verification">7. Limits and Verification</h2>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Where the plans came from</td><td>A Google Gemini chat of 9 December 2026 supplied the first drafts. Claude checked each plan against EVE University pages and changed what did not agree.</td></tr>
+<tr><td>Changes from the Gemini draft</td><td>ECM drones moved from Tier 1 to Tier 2, because Electronic Warfare Drone Interfacing needs Drones V and Electronic Warfare IV. Astrometric Pinpointing removed from Tier 1, because it needs Astrometrics IV. Electronic Warfare IV and Drones V added to Tier 2 and Master. Each plan now lists each skill once at its target level, not once per level.</td></tr>
+<tr><td>Skill points for Magic 14 level IV</td><td>The draft said 14% of level V. The correct figure is about 18%.</td></tr>
+<tr><td>Alpha level caps</td><td>Taken from EVE University&#x27;s Alpha clone and skill pages. CCP can change the Alpha skill set. <span class="tag warn">Check in game</span></td></tr>
+<tr><td>Gas Cloud Harvesting cap for Alpha</td><td>EVE University&#x27;s Resource Processing page gives level II. A summary of its Alpha table read III. A Venture uses two harvesters, so level II is all that is needed. <span class="tag warn">Unverified</span></td></tr>
+<tr><td>Drone Avionics for Alpha</td><td>Level IV comes from a summary of EVE University&#x27;s Alpha table. The skill is optional for gas. <span class="tag warn">Unverified</span></td></tr>
+<tr><td>Import menu and format</td><td>Not tested in the client (section 5). <span class="tag warn">Unverified</span></td></tr>
+<tr><td>Gas Cloud Harvester II yield</td><td>Community guides put it at about twice the Tech 1 rate. No exact figure is given here.</td></tr>
+<tr><td>Skillbook prices</td><td>Quoted from forum and wiki sources of different dates. Prices move.</td></tr>
+</tbody></table></div>
+
+<!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.0</td><td>9 Dec 2026</td><td>First edition. Magic 14 and four Venture gas-huffing skill plans (Tier 1, Tier 2, Master at V, Alpha Max) with copy buttons, checked against EVE University.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.0. <a href="../downloads/Pertama-Skills-Training-School_v1.0.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+<footer id="references">
+  <b>8. References</b>
+  <ul>
+    <li><a href="https://wiki.eveuniversity.org/The_Magic_14">The Magic 14</a>, EVE University Wiki</li>
+    <li><a href="https://wiki.eveuniversity.org/Alpha_clone">Alpha clone</a>, EVE University Wiki: Alpha skill limits</li>
+    <li><a href="https://wiki.eveuniversity.org/Skills:Resource_Processing">Skills: Resource Processing</a>, EVE University Wiki: Mining and Gas Cloud Harvesting</li>
+    <li><a href="https://wiki.eveuniversity.org/Venture">Venture</a>, EVE University Wiki</li>
+    <li><a href="https://wiki.eveuniversity.org/Exploration_skills">Exploration skills</a>, EVE University Wiki: Astrometrics prerequisites</li>
+    <li><a href="https://wiki.eveuniversity.org/Skills:Electronic_Systems">Skills: Electronic Systems</a> and <a href="https://wiki.eveuniversity.org/Drone_Interfacing">Drone Interfacing</a>, EVE University Wiki: ECM drone prerequisites</li>
+    <li><a href="https://share.gemini.google/eHFyoVstbUnK">Google Gemini chat &quot;EVE Online Magic 14&quot;</a>: first drafts of the skill plans, 9 December 2026</li>
+    <li>SOP: Gas Harvesting and Transport, and Gas Huffer&#x27;s Chart (this site)</li>
+  </ul>
+  <p>EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made guide.</p>
+</footer>
+</main>
+<script>
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("button.copy"); if(!b) return;
+  var el=document.getElementById(b.dataset.target); if(!el) return;
+  var txt=el.textContent, msg=b.parentNode.querySelector(".ok-msg");
+  function done(ok){ if(msg){ msg.textContent=ok?"Copied":"Copy failed: select the list and copy it by hand"; setTimeout(function(){msg.textContent="";},2500); } }
+  function legacy(){ try{ var t=document.createElement("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); var ok=document.execCommand("copy"); t.remove(); done(ok); }catch(x){ done(false); } }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true);},legacy); } else legacy();
+});
+</script>
+</body>
+</html>

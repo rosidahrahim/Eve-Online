@@ -287,6 +287,22 @@
       ]
     },
     {
+      "slug": "skills",
+      "title": "Pertama Skills Training School",
+      "file": "Pertama-Skills-Training-School",
+      "docx": "Pertama Skills Training School",
+      "desc": "Skill plans to import into the game: the Magic 14 and four Venture gas-huffing plans, from Alpha clone to Master at V.",
+      "version": "1.0",
+      "date": "2026-12-09",
+      "history": [
+        {
+          "version": "1.0",
+          "date": "2026-12-09",
+          "change": "First edition. Magic 14 and four Venture gas-huffing skill plans (Tier 1, Tier 2, Master at V, Alpha Max) with copy buttons, checked against EVE University."
+        }
+      ]
+    },
+    {
       "slug": "covert-ops",
       "title": "Covert Ops Hacking Comparison",
       "file": "Covert-Ops-Hacking-Comparison",
