@@ -164,7 +164,7 @@ footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); max-width: 7
 </head>
 <body>
 <div class="wrap">
-  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><span class="pt-ver">Version 1.6 &middot; 7 Dec 2026</span><a class="pt-pdf" href="../downloads/Wormhole-Connection-Chart_v1.6.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><span class="pt-ver">Version 1.7 &middot; 10 Dec 2026</span><a class="pt-pdf" href="../downloads/Wormhole-Connection-Chart_v1.7.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
   <header>
     <h1>Wormhole Connection Chart</h1>
     <p class="lede">Every wormhole code with where it leads, how much mass it takes, the biggest ship per jump and how long it lasts. Open a row to work out how many jumps it has left.</p>
@@ -305,6 +305,34 @@ footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); max-width: 7
     </div>
   </section>
 
+  <section class="block" id="pochven">
+    <h2>Pochven holes</h2>
+    <p class="meta">Pochven is Triglavian space: 27 systems at -1.0 split into three Krais (Perun, Svarog and Veles). Five wormhole types touch it. anoik.is returns nothing for them because its database looks to predate the Pochven wormhole types, so look them up here (Code search above) or on whtype.info instead.</p>
+    <div class="panelbox tbl">
+      <table>
+        <thead><tr><th>Code</th><th>Spawns in</th><th>Leads to</th><th>Total mass</th><th>Per jump</th><th>Lifetime</th></tr></thead>
+        <tbody>
+          <tr><td class="c">F216</td><td>C2 to C6 W-space</td><td>Pochven</td><td>1,000M</td><td>375M</td><td>16h</td></tr>
+          <tr><td class="c">C729</td><td>K-space near a Pochven system's old map location</td><td>Pochven</td><td>1,000M</td><td>375M</td><td>16h</td></tr>
+          <tr><td class="c">U372</td><td>Drone-region nullsec</td><td>Pochven</td><td>1,000M</td><td>375M</td><td>16h</td></tr>
+          <tr><td class="c">R081</td><td>Pochven</td><td>C4 W-space</td><td>1,000M</td><td>450M</td><td>16h</td></tr>
+          <tr><td class="c">X450</td><td>Pochven</td><td>Drone-region nullsec</td><td>1,000M</td><td>375M</td><td>16h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panelbox">
+      <dl class="kv" style="margin-top:10px">
+        <dt>F216</dt><dd>Opens from a <span class="cl2">C2</span> to <span class="cl6">C6</span> system into Pochven. Battleships fit, capitals do not. It takes about 1,000M kg in total before it collapses.</dd>
+        <dt>Not statics</dt><dd>None of the five is a static. When one dies or is rolled a new one spawns, but its far end moves, so you cannot farm a fixed route.</dd>
+        <dt>Which side</dt><dd>R081 and X450 spawn inside Pochven. F216, U372 and C729 open from outside. Every Pochven system keeps one C729 entrance in nearby K-space, with its K162 exit inside.</dd>
+        <dt>Warp-in</dt><dd>The first time, you land at a fixed warp-in off the hole, not on it. Bookmark it to warp straight to it after that.</dd>
+        <dt>NPCs</dt><dd>Expect guards at the hole and roaming rats that match the far side: Drifters on the J-space holes, EDENCOM on C729, Rogue Drones on the nullsec holes. Triglavians shoot on sight unless your standings with them are good.</dd>
+        <dt>Reading Show Info</dt><dd>EVE University files Pochven as class 25. Inside Pochven the system info shows the Krai and Triglavian Collective, as in Nani (Krai Svarog).</dd>
+      </dl>
+      <p class="note">The Brave Collective wiki lists older figures (300M per jump, and 12h for C729). This page follows the EVE University table. Check Show Info on the hole before you commit a hull.</p>
+    </div>
+  </section>
+
   <section class="block" id="rules">
     <h2>Reading the numbers</h2>
     <div class="panelbox">
@@ -320,9 +348,9 @@ footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); max-width: 7
     </div>
   </section>
 
-  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.6</td><td>7 Dec 2026</td><td>Added a link to whtype.info, a wormhole type lookup.</td></tr><tr><td>1.5</td><td>6 Dec 2026</td><td>Rolling guide and roll planner moved to their own page, Wormhole Rolling and Crit. Claude badge moved to the bottom of the page.</td></tr><tr><td>1.4</td><td>6 Dec 2026</td><td>Claude badge repeated under the title so every viewer shows it.</td></tr><tr><td>1.3</td><td>6 Dec 2026</td><td>Added a Made with Claude badge to the top bar and document headers.</td></tr><tr><td>1.2</td><td>6 Dec 2026</td><td>Added the Claude logo to the authorship notice.</td></tr><tr><td>1.1</td><td>6 Dec 2026</td><td>Added notice that the guide was written by Claude, with its limits.</td></tr><tr><td>1.0</td><td>6 Dec 2026</td><td>First versioned edition. Pertama Trading branding, PDF and Word editions added.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.6. <a href="../downloads/Wormhole-Connection-Chart_v1.6.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.7</td><td>10 Dec 2026</td><td>Added a Pochven holes section: F216, C729, U372, R081 and X450, with why anoik.is does not list them.</td></tr><tr><td>1.6</td><td>7 Dec 2026</td><td>Added a link to whtype.info, a wormhole type lookup.</td></tr><tr><td>1.5</td><td>6 Dec 2026</td><td>Rolling guide and roll planner moved to their own page, Wormhole Rolling and Crit. Claude badge moved to the bottom of the page.</td></tr><tr><td>1.4</td><td>6 Dec 2026</td><td>Claude badge repeated under the title so every viewer shows it.</td></tr><tr><td>1.3</td><td>6 Dec 2026</td><td>Added a Made with Claude badge to the top bar and document headers.</td></tr><tr><td>1.2</td><td>6 Dec 2026</td><td>Added the Claude logo to the authorship notice.</td></tr><tr><td>1.1</td><td>6 Dec 2026</td><td>Added notice that the guide was written by Claude, with its limits.</td></tr><tr><td>1.0</td><td>6 Dec 2026</td><td>First versioned edition. Pertama Trading branding, PDF and Word editions added.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.7. <a href="../downloads/Wormhole-Connection-Chart_v1.7.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
 <footer>
-    Source: EVE University Wiki (Wormhole attributes, Wormhole space, Wormhole sites, Visual wormhole identification, Praxis, Wormhole Community Static Rolling Guide) and the All-Out Rolling Wormholes guide, content under CC BY-SA 4.0. Statics listed are the wiki's per-class sets. Check a hole's mass state in Show Info before rolling it. Related tool: whtype.info.
+    Source: EVE University Wiki (Wormhole attributes, Wormhole space, Wormhole sites, Visual wormhole identification, Praxis, Wormhole Community Static Rolling Guide) and the All-Out Rolling Wormholes guide, content under CC BY-SA 4.0. Pochven notes also from the Brave Collective wiki (Triglavian Space). Statics listed are the wiki's per-class sets. Check a hole's mass state in Show Info before rolling it. Related tool: whtype.info.
   </footer>
 </div>
 

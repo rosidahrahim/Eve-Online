@@ -9,9 +9,14 @@
       "file": "Wormhole-Connection-Chart",
       "docx": "Wormhole Connection Chart",
       "desc": "Every wormhole code: destination, mass, jump limit, lifetime, statics by class.",
-      "version": "1.6",
-      "date": "2026-12-07",
+      "version": "1.7",
+      "date": "2026-12-10",
       "history": [
+        {
+          "version": "1.7",
+          "date": "2026-12-10",
+          "change": "Added a Pochven holes section: F216, C729, U372, R081 and X450, with why anoik.is does not list them."
+        },
         {
           "version": "1.6",
           "date": "2026-12-07",
