@@ -71,9 +71,14 @@
       "file": "Gas-Huffers-Chart",
       "docx": "Gas Huffers Chart",
       "desc": "Fullerite reservoirs in J-Space: gas, value, reactions and Sleepers.",
-      "version": "1.5",
-      "date": "2026-12-06",
+      "version": "1.6",
+      "date": "2026-12-10",
       "history": [
+        {
+          "version": "1.6",
+          "date": "2026-12-10",
+          "change": "Core reservoirs corrected: they also spawn in shattered systems below C5. Added a warning after an Instrumental Core Reservoir was found in shattered C3 J003789, where Sleepless Sentinels killed a Prospect. New sources credited."
+        },
         {
           "version": "1.5",
           "date": "2026-12-06",
