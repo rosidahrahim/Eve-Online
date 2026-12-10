@@ -132,8 +132,8 @@ INDEX = """<!DOCTYPE html>
 <title>{brand} Guides</title>
 <meta name="description" content="{tagline}">
 <style>
-:root{{--bg:#eef1f4;--ink:#14222e;--muted:#55677a;--line:#d2dae2;--accent:#0a6f8c;--duck:#a84f00;--panel:rgba(255,255,255,.84);color-scheme:light}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#0e1a24;--ink:#e5edf3;--muted:#93a7b8;--line:#27394a;--accent:#55c4e2;--duck:#f2933a;--panel:rgba(20,36,47,.82);color-scheme:dark}}}}
+:root{{--bg:#f0eee6;--ink:#14222e;--muted:#55677a;--line:#dedcd1;--accent:#0a6f8c;--duck:#a84f00;--panel:rgba(255,255,255,.84);color-scheme:light}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#262624;--ink:#e5edf3;--muted:#93a7b8;--line:#45443f;--accent:#55c4e2;--duck:#f2933a;--panel:#30302e;color-scheme:dark}}}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 main{{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:40px 16px 56px}}
