@@ -153,6 +153,11 @@ a.pdf{{font-size:.82rem;font-weight:700;color:#fff;background:var(--duck);paddin
 @media (prefers-color-scheme:dark){{a.pdf{{color:#1a0e00}}}}
 a.pdf:hover,a.pdf:focus-visible{{filter:brightness(1.12);outline:2px solid var(--accent);outline-offset:2px}}
 footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--duck);border-radius:6px;background:rgba(127,127,127,.10)}}
+.discord{{margin:28px 0 0;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}}
+.discord .dtext{{flex:1 1 260px}}
+.discord h2{{margin:0 0 6px;font-size:1.3rem;color:var(--duck)}}
+.discord p{{color:var(--muted);margin:0;font-size:.95rem}}
+.discord iframe{{display:block;flex:0 0 auto;width:350px;max-width:100%;height:500px;border:0;border-radius:10px;background:#2b2d31}}
 @media (max-width:420px){{.hero{{flex-direction:column;align-items:flex-start}}ul.cards{{grid-template-columns:1fr}}}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -178,6 +183,13 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
   <ul class="cards">
 {cards}
   </ul>
+  <section class="discord" aria-labelledby="discord-h">
+    <div class="dtext">
+      <h2 id="discord-h">Join us on Discord</h2>
+      <p>See who&#x27;s online, read the #announcements channel and hop into the corp Discord to fly with Pertama Trading.</p>
+    </div>
+    <iframe src="https://discord.com/widget?id=1579429286664994931&amp;theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" loading="lazy" title="Pertama Trading Discord server" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+  </section>
   <footer><p class="disc"><img src="assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> {disc}</span></p>Every guide has a version number and a PDF edition. EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made guide.</footer>
 </main>
 </body>
