@@ -359,9 +359,14 @@
       "file": "What-Eve-Costs",
       "docx": "What Eve Costs",
       "desc": "Omega, PLEX and skill point prices in cash and ISK, with a calculator for the cheapest way to pay.",
-      "version": "1.5",
-      "date": "2026-12-06",
+      "version": "1.6",
+      "date": "2026-12-14",
       "history": [
+        {
+          "version": "1.6",
+          "date": "2026-12-14",
+          "change": "Prices refreshed from the sheet's Nov 2026 v3 tab (29 Nov): Omega and boost bundles back to full price, PLEX pack sale shown as a toggle, reworked Mastery packs, new Faction Campaign packs, 29 Nov history row."
+        },
         {
           "version": "1.5",
           "date": "2026-12-06",
