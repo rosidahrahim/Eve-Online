@@ -399,14 +399,14 @@
       "title": "Join Pertama Trading",
       "file": "Join-Pertama-Trading",
       "docx": "Join Pertama Trading",
-      "desc": "Who we are, what new pilots get, what we ask, how vetting works and how to apply through our Discord.",
+      "desc": "A relaxed, nomadic wormhole corp for new players: we teach hacking, scanning and solo J-space survival. How to join.",
       "version": "1.0",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "history": [
         {
           "version": "1.0",
-          "date": "2026-12-14",
-          "change": "First edition. Recruiting page for new pilots, linked from a Join button on every page."
+          "date": "2026-12-15",
+          "change": "First edition. Recruiting page for new players, linked from a Join button on every page."
         }
       ]
     }
