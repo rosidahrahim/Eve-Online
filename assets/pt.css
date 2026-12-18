@@ -45,6 +45,11 @@
 @media (prefers-reduced-motion:reduce){.pt-top{transition:none}}
 @media print{.pt-top{display:none!important}}
 
+/* Faded ship backdrop: fixed behind every page, never covers text or takes clicks */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(ship-bg.webp) no-repeat 78% 62%/min(900px,92vw) auto;opacity:.09}
+@media (prefers-color-scheme:dark){body::before{opacity:.2}}
+@media print{body::before{display:none}}
+
 /* Join us pill in the top bar */
 .pt-join{font-size:.85rem;font-weight:700;color:var(--brand);border:1px solid var(--brand);padding:5px 13px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .pt-join:hover,.pt-join:focus-visible{background:var(--brand-soft);outline:2px solid var(--accent,#0a6f8c);outline-offset:2px}
