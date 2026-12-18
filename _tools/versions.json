@@ -399,13 +399,13 @@
       "title": "Join Pertama Trading",
       "file": "Join-Pertama-Trading",
       "docx": "Join Pertama Trading",
-      "desc": "A relaxed, nomadic wormhole corp for new players: we teach hacking, scanning and solo J-space survival. How to join.",
+      "desc": "Newbros only: a relaxed, nomadic wormhole corp that gives you your first ship free and teaches hacking, scanning and solo J-space survival.",
       "version": "1.0",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "history": [
         {
           "version": "1.0",
-          "date": "2026-12-15",
+          "date": "2026-12-18",
           "change": "First edition. Recruiting page for new players, linked from a Join button on every page."
         }
       ]
