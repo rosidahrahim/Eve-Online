@@ -26,7 +26,7 @@ if(slug==='gas'){ blocks=gasFix(blocks);
   blocks.forEach(x=>{if(x.k==='p'&&x.r.length===1&&/both gases here$/.test(x.r[0].t)&&!/\(both gases here\)$/.test(x.r[0].t)) x.r[0].t=x.r[0].t.replace(/\s*both gases here$/,' (both gases here)');});
 }
 if(slug==='plex-math'){const a=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Your numbers'), z=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Omega');
-  if(a>=0&&z>a) blocks.splice(a,z-a,{k:'p',r:[{t:'The price inputs and the cheapest-route calculator are interactive and live on the web page. The tables below use the 19 Nov 2026 sheet snapshot.',b:false,i:true,c:false}]});}
+  if(a>=0&&z>a) blocks.splice(a,z-a,{k:'p',r:[{t:'The price inputs and the cheapest-route calculator are interactive and live on the web page. The tables below use the 29 Nov 2026 sheet snapshot at full prices.',b:false,i:true,c:false}]});}
 if(slug==='rolling'){const a=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Roll planner'), z=blocks.findIndex(x=>x.k==='h'&&txt(x)==='Revision history');
   if(a>=0&&z>a) blocks.splice(a+1,z-a-1,{k:'p',r:[{t:'The roll planner is interactive and lives on the web page. Pick the hole, enter your cold and hot masses, then add hot and cold passes in order. It keeps a running total, tells you whether your hot mass finishes a critical hole in one pass, and shows what Show Info could say after each pass.',b:false,i:true,c:false}]});}
 const wide=blocks.some(b=>b.k==='t'&&Math.max(...b.rows.map(r=>r.c.length))>=6);

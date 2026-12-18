@@ -86,10 +86,10 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <main>
-  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><a class="pt-join" href="../join/">Join us</a><span class="pt-ver">Version 1.5 &middot; 6 Dec 2026</span><a class="pt-pdf" href="../downloads/What-Eve-Costs_v1.5.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><a class="pt-join" href="../join/">Join us</a><span class="pt-ver">Version 1.6 &middot; 14 Dec 2026</span><a class="pt-pdf" href="../downloads/What-Eve-Costs_v1.6.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
   <h1>What Eve Costs</h1>
-  <p class="lede">Omega, PLEX and skill points priced in cash and in ISK, with the cheapest route worked out for you. Prices are a snapshot of the 19 Nov 2026 tab of a community sheet. Set the ISK prices below to today's market and the ISK figures follow.</p>
-  <p class="banner"><strong>Sale over.</strong> The Omega sale ended Thu 26 Nov 2026 at 23:59 UTC. The cash prices on this page are the sale prices from the 19 Nov snapshot, so check the EVE store for what you will actually pay today. PLEX prices below can be switched between sale and normal.</p>
+  <p class="lede">Omega, PLEX and skill points priced in cash and in ISK, with the cheapest route worked out for you. Prices are a snapshot of the 29 Nov 2026 tab of a community sheet. Set the ISK prices below to today's market and the ISK figures follow.</p>
+  <p class="banner"><strong>No Omega sale running.</strong> Omega and the boost bundles are back to full price. The 25% off PLEX pack sale ended around 3 Dec and the Mastery pack sale ended Wed 9 Dec 2026, so tick the sale box only to compare. Check the EVE store for what you will actually pay today.</p>
 
   <nav class="jump" aria-label="Sections">
     <a href="#calc">Cheapest route</a><a href="#omega">Omega</a><a href="#plex">PLEX packs</a><a href="#sp">Skill points</a><a href="#packs">Starter packs</a><a href="#market">Extractors &amp; market</a>
@@ -97,13 +97,13 @@ footer a{color:var(--accent)}
 
   <section class="card" id="settings">
     <h2>Your numbers</h2>
-    <p class="sub">These feed every ISK figure and the route calculator. Defaults are the 19 Nov 2026 prices from the sheet, in millions of ISK.</p>
+    <p class="sub">These feed every ISK figure and the route calculator. Defaults are the 29 Nov 2026 prices from the sheet, in millions of ISK.</p>
     <div class="controls">
-      <label>PLEX price (M ISK)<input id="pPlex" type="number" step="0.01" min="0" value="4.929"></label>
-      <label>Skill Extractor (M ISK)<input id="pExt" type="number" step="1" min="0" value="477"></label>
-      <label>Large Skill Injector (M ISK)<input id="pInj" type="number" step="1" min="0" value="722.8"></label>
+      <label>PLEX price (M ISK)<input id="pPlex" type="number" step="0.01" min="0" value="4.95"></label>
+      <label>Skill Extractor (M ISK)<input id="pExt" type="number" step="1" min="0" value="475.8"></label>
+      <label>Large Skill Injector (M ISK)<input id="pInj" type="number" step="1" min="0" value="731.9"></label>
       <label class="chk"><input id="optMarkee" type="checkbox"> Buy via Markee Dragon with code <code>wckg</code> (3% off cash)</label>
-      <label class="chk"><input id="optSale" type="checkbox"> Use sale PLEX prices for Omega</label>
+      <label class="chk"><input id="optSale" type="checkbox"> Use the ended PLEX pack sale prices (25% off, late Nov)</label>
     </div>
   </section>
 
@@ -119,17 +119,14 @@ footer a{color:var(--accent)}
 
   <section class="card" id="omega">
     <h2>Omega</h2>
-    <p class="sub">Cash prices are the 19 Nov sale snapshot. PLEX prices show both the sale and the normal price where they differ.</p>
+    <p class="sub">Full prices from the 29 Nov snapshot, no Omega sale running. The New Eden Store also sells 7 days of Omega for 25 PLEX.</p>
     <div class="tbl"><table id="omegaTbl"></table></div>
-    <h3>Omega + PLEX bundles</h3>
-    <p class="sub">Omega bundled with PLEX. The sheet's own verdict on the 19 Nov snapshot: these were worse than the plain Omega sale.</p>
-    <div class="tbl"><table id="bundleTbl"></table></div>
     <p class="note">The sheet also notes that buying through Markee Dragon with creator code <code>wckg</code> saves another 3%. Its own Markee column does not match 3% off on the 6, 12 and 24 month rows, so this page works the 3% out itself.</p>
   </section>
 
   <section class="card" id="plex">
     <h2>PLEX packs</h2>
-    <p class="sub">What a PLEX pack costs, how many months of Omega it buys at the PLEX prices you picked, and what that works out to in cash.</p>
+    <p class="sub">Full prices, with the late November sale price alongside. Tick the sale box at the top to work everything out at sale prices. What a PLEX pack costs, how many months of Omega it buys at the PLEX prices you picked, and what that works out to in cash.</p>
     <div class="tbl"><table id="plexTbl"></table></div>
     <p class="note">The 80,000 pack is only for buyers who contact CCP directly and ask for a larger than normal pack. Months of Omega assume you spend the PLEX on the best mix of 1, 3, 6, 12 and 24 month packages.</p>
   </section>
@@ -142,7 +139,7 @@ footer a{color:var(--accent)}
       <button class="chip" id="cPlex" aria-pressed="false" type="button">PLEX</button>
     </div>
     <div class="tbl"><table id="spTbl"></table></div>
-    <p class="note">Mastery packs also include Omega days, PLEX, MCT certificates and Skill Extractors that the skill point ranking ignores, so their real value is higher than the ranking shows.</p>
+    <p class="note">Mastery packs also include Omega days, PLEX, MCT certificates and Skill Extractors that the skill point ranking ignores, so their real value is higher than the ranking shows. The reworked Mastery packs were priced on sale until 9 Dec 2026 and the sheet has no price for them after it, so check the store. In PLEX they were two-for-one: all five together cost 9,600 PLEX for about 22.18M SP, 750 days of Omega, 8 MCT certificates and 24 Skill Extractors.</p>
   </section>
 
   <section class="card" id="packs">
@@ -161,26 +158,27 @@ footer a{color:var(--accent)}
     <p class="sub">Buying Skill Extractors with PLEX beats the market when PLEX is cheap against the extractor price. Edit the prices at the top to check today's numbers.</p>
     <div class="tbl"><table id="extTbl"></table></div>
     <h3>Price history</h3>
-    <p class="sub">Fifteen snapshots from the sheet, Jan 2025 to Nov 2026, newest on the right. The spread is what a Large Skill Injector costs over a Skill Extractor.</p>
+    <p class="sub">Sixteen snapshots from the sheet, Jan 2025 to Nov 2026, newest on the right. The spread is what a Large Skill Injector costs over a Skill Extractor.</p>
     <div class="charts" id="charts"></div>
     <details><summary>History table</summary>
       <div class="tbl" style="margin-top:8px"><table id="histTbl"></table></div>
     </details>
   </section>
 
-  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.5</td><td>6 Dec 2026</td><td>Claude badge moved to the bottom of the page.</td></tr><tr><td>1.4</td><td>6 Dec 2026</td><td>Claude badge repeated under the title so every viewer shows it.</td></tr><tr><td>1.3</td><td>6 Dec 2026</td><td>Added a Made with Claude badge to the top bar and document headers.</td></tr><tr><td>1.2</td><td>6 Dec 2026</td><td>Added the Claude logo to the authorship notice.</td></tr><tr><td>1.1</td><td>6 Dec 2026</td><td>Added notice that the guide was written by Claude, with its limits.</td></tr><tr><td>1.0</td><td>6 Dec 2026</td><td>First versioned edition. Pertama Trading branding, PDF and Word editions added.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.5. <a href="../downloads/What-Eve-Costs_v1.5.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.6</td><td>14 Dec 2026</td><td>Prices refreshed from the sheet&#x27;s Nov 2026 v3 tab (29 Nov): Omega and boost bundles back to full price, PLEX pack sale shown as a toggle, reworked Mastery packs, new Faction Campaign packs, 29 Nov history row.</td></tr><tr><td>1.5</td><td>6 Dec 2026</td><td>Claude badge moved to the bottom of the page.</td></tr><tr><td>1.4</td><td>6 Dec 2026</td><td>Claude badge repeated under the title so every viewer shows it.</td></tr><tr><td>1.3</td><td>6 Dec 2026</td><td>Added a Made with Claude badge to the top bar and document headers.</td></tr><tr><td>1.2</td><td>6 Dec 2026</td><td>Added the Claude logo to the authorship notice.</td></tr><tr><td>1.1</td><td>6 Dec 2026</td><td>Added notice that the guide was written by Claude, with its limits.</td></tr><tr><td>1.0</td><td>6 Dec 2026</td><td>First versioned edition. Pertama Trading branding, PDF and Word editions added.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.6. <a href="../downloads/What-Eve-Costs_v1.6.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
 <footer>
     <h2>How to read this</h2>
     <ul>
       <li><strong>Months for cash</strong> is the cheapest exact mix of 1, 3, 6, 12 and 24 month Omega packages at the cash prices above. With the Markee box ticked each price drops 3%.</li>
       <li><strong>Buying PLEX with cash first</strong> finds the cheapest mix of PLEX packs that holds enough PLEX for the PLEX route, so it may leave a few spare PLEX.</li>
       <li><strong>ISK figures</strong> are PLEX count times the PLEX price you set. They are the sell price of PLEX, not a guarantee you can fill the order.</li>
-      <li>The Omega and bundle prices are the sale prices from 19 Nov 2026. The sale ended on 26 Nov, so recheck before you buy.</li>
+      <li>Omega and boost bundle prices are the full prices from 29 Nov 2026. The Omega + PLEX bundles from the November sale are gone from the sheet, so they are gone from this page.</li>
       <li>Three starter packs (Frontline Cadet, Empire Guardian, Nexus Reckoning) show a lower skill points per dollar figure in the sheet because it counts only the booster skill points. This page counts the bought skill points too.</li>
-      <li>The sheet labels the 1,500 and 6,000 PLEX skill bundles Undock and Warp. Their skill point totals match the Afterburn and Jump bundles, so they are labelled that way here.</li>
+      <li>Where the sheet names one accelerator but counts the skill points of another, this page uses the sheet's skill point figure and says so in the row. That covers the PLEX Undock bundle and the PLEX Level 2 Mastery pack. The Warp and Jump PLEX bundles list 6x Genius in the sheet but count 2x, as here.</li>
+      <li>The Hypercore price reads 180k on both 19 Nov and 29 Nov, which may be a carried-over value.</li>
       <li>The sheet's Skill Extractor "bounceback" columns are left out. Their figures use the 12 Sep extractor price, so they do not reflect today's price.</li>
     </ul>
-    <p>Sources: <a href="https://docs.google.com/spreadsheets/d/1K2CEaO4P3hhAZFMcLy8_E4wtm_QHG8tQlsylVHvANgA/edit?gid=1993726289#gid=1993726289">How much does Eve cost me today! Plex Math sucks</a>, a community sheet by goninzo, Nov 2026 tab, last edited 19 Nov 2026 (all prices and history). <a href="https://secure.eveonline.com/third-party-retailers">EVE third-party retailers</a> (Markee Dragon). Price history appraisal: <a href="https://janice.e-351.com/a/z8hWJ8">Janice</a>.</p>
+    <p>Sources: <a href="https://docs.google.com/spreadsheets/d/1K2CEaO4P3hhAZFMcLy8_E4wtm_QHG8tQlsylVHvANgA/edit?gid=1993726289#gid=1993726289">How much does Eve cost me today! Plex Math sucks</a>, a community sheet by goninzo, Nov 2026 v3 tab, last edited 5 Dec 2026 (all prices and history). <a href="https://secure.eveonline.com/third-party-retailers">EVE third-party retailers</a> (Markee Dragon). Price history appraisal: <a href="https://janice.e-351.com/a/z8hWJ8">Janice</a>.</p>
   </footer>
 </main>
 
@@ -192,33 +190,28 @@ function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d||0,ma
 function usd(n){return "$"+fmt(n,2)}
 function isk(plex){var b=plex*num("pPlex")/1000;return b>=1?fmt(b,2)+" B":fmt(b*1000,0)+" M"}
 function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0}
-function pill(t){var c={"sale":"sale","50% off":"sale","no sale":"none","new":"warn","check":"warn","previous":"warn","gone":"gone"}[t.toLowerCase().split(" (")[0]]||"none";return '<span class="pill '+c+'">'+t+'</span>'}
+function pill(t){var c={"sale":"sale","50% off":"sale","no sale":"none","new":"warn","check":"warn","previous":"warn","sale ended":"gone","gone":"gone"}[t.toLowerCase().split(" (")[0]]||"none";return '<span class="pill '+c+'">'+t+'</span>'}
 
-/* ---------- data (Nov 2026 tab, snapshot 2026-11-19) ---------- */
+/* ---------- data (Nov 2026 v3 tab, snapshot 2026-11-29) ---------- */
 var OMEGA=[
- {m:1,usd:15,sale:375,base:500,x:"Ibis Copper Lightning skin, 100k SP, 155k SP in boosters, Glamourex booster, 2 agency support drops"},
- {m:3,usd:36,sale:960,base:1200,x:"Malediction, Ibis Copper Lightning"},
- {m:6,usd:63,sale:1785,base:2100,x:"Pioneer, Malediction, Ibis Copper Lightning"},
- {m:12,usd:108,sale:3600,base:3600,x:"Gnosis, Orthrus, Pioneer, Malediction, Ibis Copper Lightning"},
- {m:24,usd:198,sale:6600,base:6600,x:"Gaia, Barghest, Gnosis, Orthrus, Pioneer, Malediction, Ibis Copper Lightning"}
+ {m:1,usd:20,base:500,x:"100k SP, 155k SP in boosters, Glamourex booster, 2 agency support drops"},
+ {m:3,usd:48,base:1200,x:""},
+ {m:6,usd:84,base:2100,x:""},
+ {m:12,usd:144,base:3600,x:""},
+ {m:24,usd:264,base:6600,x:""}
 ];
-var BUNDLE=[
- {m:3,usd:48,plex:200,buys:"Less than 1 month (375 PLEX)"},
- {m:6,usd:84,plex:500,buys:"1 month, 125 PLEX left"},
- {m:12,usd:144,plex:1000,buys:"3 months, 40 PLEX left"},
- {m:24,usd:264,plex:1500,buys:"6 months needs 285 more PLEX"}
-];
+/* usd = full price, sale = late Nov 2026 sale price (ended about 3 Dec) */
 var PACKS=[
- {p:50,usd:2.49},{p:100,usd:5},{p:200,usd:10},{p:500,usd:25},{p:1000,usd:45},{p:1500,usd:65},
- {p:3000,usd:125},{p:6000,usd:240},{p:12000,usd:420},{p:20000,usd:650},{p:80000,usd:2000,big:true}
+ {p:50,usd:2.49},{p:100,usd:5},{p:200,usd:10},{p:500,usd:25,sale:18.75},{p:1000,usd:45,sale:33.75},{p:1500,usd:65,sale:48.75},
+ {p:3000,usd:125,sale:93.75},{p:6000,usd:240,sale:180},{p:12000,usd:420,sale:315},{p:20000,usd:650,sale:487.5},{p:80000,usd:2000,big:true}
 ];
 /* SP bundles: n, price, bought SP (k), booster SP (k), tag, extras */
 var SP_USD=[
  {n:"Genius Cerebral Accelerator",c:5,sp:0,b:622.08,t:"no sale",x:"+12 for 24 hours"},
- {n:"Undock Boost Bundle",c:8,sp:648,b:622.08,t:"50% off",x:"Genius accelerator"},
- {n:"Afterburn Boost Bundle",c:24,sp:1944,b:1244.16,t:"50% off",x:"2x Genius accelerator"},
- {n:"Warp Boost Bundle",c:48,sp:3888,b:1244.16,t:"50% off",x:"2x Genius accelerator"},
- {n:"Jump Boost Bundle",c:96,sp:7776,b:1244.16,t:"50% off",x:"2x Genius accelerator"},
+ {n:"Undock Boost Bundle",c:16,sp:648,b:622.08,t:"no sale",x:"Genius accelerator"},
+ {n:"Afterburn Boost Bundle",c:48,sp:1944,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
+ {n:"Warp Boost Bundle",c:96,sp:3888,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
+ {n:"Jump Boost Bundle",c:192,sp:7776,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
  {n:"3 for 2: Undock",c:32,sp:1944,b:1866.24,t:"previous",x:"Previous deal"},
  {n:"3 for 2: Afterburn",c:96,sp:5832,b:3732.48,t:"previous",x:"Previous deal"},
  {n:"3 for 2: Warp",c:192,sp:11664,b:3732.48,t:"previous",x:"Previous deal"},
@@ -228,24 +221,28 @@ var SP_USD=[
  {n:"Graduate Bundle",c:20.89,sp:750,b:552.96,t:"no sale",x:"2x Specialist accelerator"},
  {n:"Prodigy Bundle",c:32.89,sp:1250,b:311.04,t:"no sale",x:"2x Advanced accelerator"},
  {n:"Master Bundle",c:42.99,sp:1750,b:138.24,t:"no sale",x:"2x Standard accelerator"},
- {n:"Level 1 Mastery Pack",c:10,sp:0,b:622.08,t:"no sale",x:"15 days Omega, Genius accelerator"},
+ {n:"Level 1 Mastery Pack",c:5,sp:0,b:622.08,t:"sale ended",x:"15 days Omega, Genius accelerator"},
+ {n:"Level 2 Mastery Pack",c:15,sp:100,b:622.08,t:"sale ended",x:"100 PLEX, 30 days Omega, Genius accelerator, Basic Glamourex, 2 Agency Support Drops"},
+ {n:"Level 3 Mastery Pack",c:30,sp:648,b:622.08,t:"sale ended",x:"500 PLEX, 60 days Omega, Genius accelerator"},
+ {n:"Level 4 Mastery Pack",c:60,sp:1944,b:622.08,t:"sale ended",x:"1,000 PLEX, 90 days Omega, Genius accelerator, 2 MCT certificates, 2 Skill Extractors"},
+ {n:"Level 5 Mastery Pack",c:175,sp:3888,b:622.08,t:"sale ended",x:"3,000 PLEX, 180 days Omega, Genius accelerator, 6 MCT certificates, 20 Skill Extractors"},
+ {n:"Amarr Campaign Pack",c:30,sp:648,b:622.08,t:"new",x:"500 PLEX, Amarr Pilot Expert System, Oracle Navy Issue, Zealot Mandate of Faith SKIN, Genius accelerator"},
+ {n:"Caldari Campaign Pack",c:30,sp:648,b:622.08,t:"new",x:"500 PLEX, Caldari Pilot Expert System, Naga Navy Issue, Cerberus State Regulator SKIN, Genius accelerator"},
+ {n:"Gallente Campaign Pack",c:30,sp:648,b:622.08,t:"new",x:"500 PLEX, Gallente Pilot Expert System, Talos Navy Issue, Deimos Presidential Agent SKIN, Genius accelerator"},
+ {n:"Minmatar Campaign Pack",c:30,sp:648,b:622.08,t:"new",x:"500 PLEX, Minmatar Pilot Expert System, Tornado Fleet Issue, Vagabond Stark Strategist SKIN, Genius accelerator"},
  {n:"Into Anoikis Pack",c:15,sp:0,b:432,t:"no sale",x:"15 days Omega, Wormhole Pilot Expert System, Expert accelerator, 2 random boosters, 1 SKINR item"},
  {n:"Insurgent Uprising Pack ($15)",c:15,sp:0,b:432,t:"no sale",x:"15 days Omega, Insurgent Expert System, Expert accelerator, 2 random boosters, 1 SKINR item"},
- {n:"Insurgent Uprising Pack ($20)",c:20,sp:648,b:622.08,t:"no sale",x:"500 PLEX, Genius accelerator"},
- {n:"Level 2 Mastery Pack",c:20,sp:250,b:622.08,t:"no sale",x:"100 PLEX, 30 days Omega, Genius accelerator"},
- {n:"Level 3 Mastery Pack",c:50,sp:750,b:552.96,t:"no sale",x:"500 PLEX, 60 days Omega, 2x Specialist accelerator"},
- {n:"Level 4 Mastery Pack",c:100,sp:1250,b:311.04,t:"no sale",x:"1,000 PLEX, 90 days Omega, 2x Advanced accelerator, 2 MCT certificates, 2 Skill Extractors"},
- {n:"Level 5 Mastery Pack",c:250,sp:1750,b:138.24,t:"no sale",x:"3,000 PLEX, 180 days Omega, 2x Standard accelerator, 2 MCT certificates, 10 Skill Extractors"}
+ {n:"Insurgent Uprising Pack ($20)",c:20,sp:648,b:622.08,t:"no sale",x:"500 PLEX, Genius accelerator"}
 ];
 var SP_PLEX=[
- {n:"Level 1 Mastery Pack",c:300,sp:250,b:622.08,t:"no sale",x:"7 days Omega, Genius accelerator"},
- {n:"Undock Boost Bundle",c:500,sp:648,b:622.08,t:"no sale",x:"Expert accelerator"},
- {n:"Level 2 Mastery Pack",c:600,sp:500,b:501.12,t:"no sale",x:"14 days Omega, Expert + Standard accelerator"},
- {n:"Level 3 Mastery Pack",c:1200,sp:750,b:552.96,t:"no sale",x:"60 days Omega, 2x Specialist accelerator"},
+ {n:"Level 1 Mastery Pack (2 for 1)",c:300,sp:0,b:1244.16,t:"sale ended",x:"30 days Omega, 2x Genius accelerator"},
+ {n:"Undock Boost Bundle",c:500,sp:648,b:622.08,t:"no sale",x:"Expert accelerator (the sheet counts Genius skill points)"},
+ {n:"Level 2 Mastery Pack (2 for 1)",c:600,sp:1496,b:311.04,t:"sale ended",x:"60 days Omega, 2x Specialist accelerator (the sheet counts 2x Advanced skill points), 4 Agency Support Drops, 2 Basic Glamourex"},
+ {n:"Level 3 Mastery Pack (2 for 1)",c:1200,sp:1296,b:2488.32,t:"sale ended",x:"120 days Omega, 4x Genius accelerator"},
  {n:"Afterburn Boost Bundle",c:1500,sp:1944,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
- {n:"Level 4 Mastery Pack",c:2500,sp:1250,b:311.04,t:"no sale",x:"90 days Omega, 2x Advanced accelerator, 2 MCT certificates, 1 Skill Extractor"},
- {n:"Warp Boost Bundle",c:3000,sp:3888,b:552.96,t:"no sale",x:"2x Genius accelerator (the sheet counts fewer booster SP here than for the cash version)"},
- {n:"Level 5 Mastery Pack",c:5000,sp:1750,b:1244.16,t:"no sale",x:"180 days Omega, 2x Standard accelerator, 3 MCT certificates, 10 Skill Extractors, 3 body resculpt certificates, 1,000 Hypercores"},
+ {n:"Level 4 Mastery Pack (2 for 1)",c:2500,sp:2592,b:2488.32,t:"sale ended",x:"180 days Omega, 4x Genius accelerator, 4 MCT certificates, 4 Skill Extractors"},
+ {n:"Warp Boost Bundle",c:3000,sp:3888,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
+ {n:"Level 5 Mastery Pack (2 for 1)",c:5000,sp:7776,b:2488.32,t:"sale ended",x:"360 days Omega, 4x Genius accelerator, 4 MCT certificates, 20 Skill Extractors"},
  {n:"Jump Boost Bundle",c:6000,sp:7776,b:1244.16,t:"no sale",x:"2x Genius accelerator"},
  {n:"Apprentice Bundle",c:280,sp:250,b:622.08,t:"no sale",x:"Genius accelerator"},
  {n:"Novice Bundle",c:520,sp:500,b:501.12,t:"no sale",x:"Expert + Standard accelerator"},
@@ -278,16 +275,17 @@ var BOOST=[
 ];
 var EXT=[{q:2,p:140},{q:20,p:1190},{q:100,p:5600}];
 var HIST={
- dates:["2026-11-19","2026-09-12","2026-06-23","2026-06-23","2026-06-17","2026-05-05","2026-02-06","2026-01-19","2025-12-20","2025-11-12","2025-09-20","2025-05-22","2025-04-17","2025-03-14","2025-01-17"],
- plex:[4.929,4.87,4.65,5.1,4.69,4.776,4.712,4.734,4.698,5.165,5.576,6.375,6.72,6.249,6.148],
- ext:[477,469.1,473.6,459.7,456,445.5,485,498.1,468.2,425,446.9,425,405.7,538.3,508.3],
- hyper:[180,293.9,296.5,282.6,258.6,241.8,414,384,385,305.2,335.2,305.2,294.9,310.5,319.3],
- inj:[722.8,729.5,740,717.7,739,754.9,780.9,773.5,736.8,839.4,760.3,839.4,795.3,872.8,864.1],
- diff:[245.8,260.4,266.4,258,283,309.4,295.9,275.4,268.6,414.4,313.4,414.4,389.6,334.5,355.8]
+ dates:["2026-11-29","2026-11-19","2026-09-12","2026-06-23","2026-06-23","2026-06-17","2026-05-05","2026-02-06","2026-01-19","2025-12-20","2025-11-12","2025-09-20","2025-05-22","2025-04-17","2025-03-14","2025-01-17"],
+ plex:[4.95,4.929,4.87,4.65,5.1,4.69,4.776,4.712,4.734,4.698,5.165,5.576,6.375,6.72,6.249,6.148],
+ ext:[475.8,477,469.1,473.6,459.7,456,445.5,485,498.1,468.2,425,446.9,425,405.7,538.3,508.3],
+ hyper:[180,180,293.9,296.5,282.6,258.6,241.8,414,384,385,305.2,335.2,305.2,294.9,310.5,319.3],
+ inj:[731.9,722.8,729.5,740,717.7,739,754.9,780.9,773.5,736.8,839.4,760.3,839.4,795.3,872.8,864.1],
+ diff:[256.1,245.8,260.4,266.4,258,283,309.4,295.9,275.4,268.6,414.4,313.4,414.4,389.6,334.5,355.8]
 };
 
 /* ---------- optimisers ---------- */
-function omegaNes(){return OMEGA.map(function(o){return {m:o.m,c:$("optSale").checked?o.sale:o.base}})}
+function omegaNes(){return OMEGA.map(function(o){return {m:o.m,c:o.base}})}
+function packUsd(p){return $("optSale").checked&&p.sale?p.sale:p.usd}
 function cashFactor(){return $("optMarkee").checked?0.97:1}
 /* cheapest exact total of N months */
 function bestExact(items,N){
@@ -306,7 +304,7 @@ function maxMonths(items,P){
 function bestPacks(P){
   var U=50,need=Math.ceil(P/U),top=need+400,INF=1e18,dp=[0],ch=[0],i,j;
   var packs=PACKS.filter(function(p){return !p.big});
-  for(i=1;i<=top;i++){dp[i]=INF;ch[i]=-1;for(j=0;j<packs.length;j++){var u=packs[j].p/U;if(u<=i&&dp[i-u]+packs[j].usd<dp[i]-1e-9){dp[i]=dp[i-u]+packs[j].usd;ch[i]=j}}}
+  for(i=1;i<=top;i++){dp[i]=INF;ch[i]=-1;for(j=0;j<packs.length;j++){var u=packs[j].p/U;if(u<=i&&dp[i-u]+packUsd(packs[j])<dp[i]-1e-9){dp[i]=dp[i-u]+packUsd(packs[j]);ch[i]=j}}}
   var bx=need;for(i=need;i<=top;i++)if(dp[i]<dp[bx]-1e-9)bx=i;
   var out={},k=bx;while(k>0){var pk=packs[ch[k]];out[pk.p]=(out[pk.p]||0)+1;k-=pk.p/U}
   return {cost:dp[bx],plex:bx*U,combo:out};
@@ -338,24 +336,20 @@ function renderCalc(){
 function row(c){return "<tr>"+c.join("")+"</tr>"}
 function td(v,cls,title){return "<td"+(cls?' class="'+cls+'"':"")+(title?' title="'+title+'"':"")+">"+v+"</td>"}
 function renderOmega(){
-  var f=cashFactor(),sale=$("optSale").checked;
-  var h="<thead><tr><th>Length</th><th class='n'>Cash</th><th class='n'>Per month</th>"+($("optMarkee").checked?"<th class='n'>With code</th>":"")+"<th class='n'>PLEX sale</th><th class='n'>PLEX normal</th><th class='n'>PLEX per month</th><th class='n'>ISK per month</th><th>Extras</th></tr></thead><tbody>";
+  var f=cashFactor();
+  var h="<thead><tr><th>Length</th><th class='n'>Cash</th><th class='n'>Per month</th>"+($("optMarkee").checked?"<th class='n'>With code</th>":"")+"<th class='n'>PLEX</th><th class='n'>PLEX per month</th><th class='n'>ISK per month</th><th>Extras</th></tr></thead><tbody>";
   OMEGA.forEach(function(o){
-    var pl=sale?o.sale:o.base;
-    h+=row([td(o.m+" month"+(o.m>1?"s":""),"nm"),td(usd(o.usd),"n"),td(usd(o.usd/o.m),"n"),$("optMarkee").checked?td(usd(o.usd*f)+" ("+usd(o.usd*f/o.m)+"/mo)","n"):"",td(fmt(o.sale),"n"),td(fmt(o.base),"n"),td(fmt(pl/o.m,1),"n"),td(isk(pl/o.m),"n"),td(o.x,"x")]);
+    h+=row([td(o.m+" month"+(o.m>1?"s":""),"nm"),td(usd(o.usd),"n"),td(usd(o.usd/o.m),"n"),$("optMarkee").checked?td(usd(o.usd*f)+" ("+usd(o.usd*f/o.m)+"/mo)","n"):"",td(fmt(o.base),"n"),td(fmt(o.base/o.m,1),"n"),td(isk(o.base/o.m),"n"),td(o.x||"&ndash;","x")]);
   });
   $("omegaTbl").innerHTML=h+"</tbody>";
-  var b="<thead><tr><th>Length</th><th class='n'>Cash</th><th class='n'>Per month</th><th class='n'>PLEX included</th><th class='n'>Worth in ISK</th><th>Included PLEX buys (sale prices)</th></tr></thead><tbody>";
-  BUNDLE.forEach(function(x){b+=row([td(x.m+" months"),td(usd(x.usd),"n"),td(usd(x.usd/x.m),"n"),td(fmt(x.plex),"n"),td(isk(x.plex),"n"),td(x.buys,"x")])});
-  $("bundleTbl").innerHTML=b+"</tbody>";
 }
 function renderPlex(){
   var f=cashFactor(),items=omegaNes();
-  var h="<thead><tr><th>Pack</th><th class='n'>Cash</th><th class='n'>PLEX per $</th><th class='n'>$ per 1,000 PLEX</th><th class='n'>Worth in ISK</th><th class='n'>$ per 1 B ISK</th><th class='n'>Months of Omega</th><th class='n'>$ per month</th></tr></thead><tbody>";
+  var h="<thead><tr><th>Pack</th><th class='n'>Cash</th><th class='n'>Late Nov sale</th><th class='n'>PLEX per $</th><th class='n'>$ per 1,000 PLEX</th><th class='n'>Worth in ISK</th><th class='n'>$ per 1 B ISK</th><th class='n'>Months of Omega</th><th class='n'>$ per month</th></tr></thead><tbody>";
   PACKS.forEach(function(p){
-    var mo=maxMonths(items,p.p),c=p.usd*($("optMarkee").checked&&!p.big?f:1);
+    var u0=packUsd(p),mo=maxMonths(items,p.p),c=u0*($("optMarkee").checked&&!p.big?f:1);
     var perB=p.p*num("pPlex")/1000;
-    h+=row([td(fmt(p.p)+" PLEX"),td(usd(c),"n"),td(fmt(p.p/p.usd,1),"n"),td(usd(c/p.p*1000),"n"),td(isk(p.p),"n"),td(perB>0?usd(c/perB):"n/a","n"),td(mo>=120?"120+":String(mo),"n"),td(mo&&mo<120?usd(c/mo):"n/a","n")]);
+    h+=row([td(fmt(p.p)+" PLEX"),td(usd(c),"n"),td(p.sale?usd(p.sale):"&ndash;","n"),td(fmt(p.p/u0,1),"n"),td(usd(c/p.p*1000),"n"),td(isk(p.p),"n"),td(perB>0?usd(c/perB):"n/a","n"),td(mo>=120?"120+":String(mo),"n"),td(mo&&mo<120?usd(c/mo):"n/a","n")]);
   });
   $("plexTbl").innerHTML=h+"</tbody>";
 }
