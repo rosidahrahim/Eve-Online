@@ -61,7 +61,7 @@ def bar_block(p):
         f'<div class="pt-bar" data-nodoc>'
         f'<a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="{esc(BRAND)} logo">'
         f'<span class="pt-name"><small>&larr; All guides</small>{esc(BRAND)}</span></a>'
-        f'<div class="pt-meta"><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
+        f'<div class="pt-meta"><a class="pt-join" href="../join/">Join us</a><span class="pt-ver">Version {esc(p["version"])} &middot; {short(p["date"])}</span>'
         f'<a class="pt-pdf" href="{pdf}" download>Download PDF</a></div></div>'
     )
 
@@ -153,6 +153,9 @@ a.pdf{{font-size:.82rem;font-weight:700;color:#fff;background:var(--duck);paddin
 @media (prefers-color-scheme:dark){{a.pdf{{color:#1a0e00}}}}
 a.pdf:hover,a.pdf:focus-visible{{filter:brightness(1.12);outline:2px solid var(--accent);outline-offset:2px}}
 footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--duck);border-radius:6px;background:rgba(127,127,127,.10)}}
+a.join{{display:inline-block;margin-top:12px;font-weight:700;font-size:1rem;color:#fff;background:var(--duck);padding:9px 20px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.22)}}
+@media (prefers-color-scheme:dark){{a.join{{color:#1a0e00}}}}
+a.join:hover,a.join:focus-visible{{filter:brightness(1.12);outline:2px solid var(--accent);outline-offset:2px}}
 .discord{{margin:28px 0 0;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}}
 .discord .dtext{{flex:1 1 260px}}
 .discord h2{{margin:0 0 6px;font-size:1.3rem;color:var(--duck)}}
@@ -178,6 +181,7 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
     <div>
       <h1>{brand}</h1>
       <p>{tagline}</p>
+      <a class="join" href="join/">Join Pertama Trading &rarr;</a>
     </div>
   </div>
   <ul class="cards">
@@ -187,6 +191,7 @@ footer{{margin-top:36px;color:var(--muted);font-size:.85rem}}\n.disc{{display:fl
     <div class="dtext">
       <h2 id="discord-h">Join us on Discord</h2>
       <p>See who&#x27;s online, read the #announcements channel and hop into the corp Discord to fly with Pertama Trading.</p>
+      <p style="margin-top:10px"><a href="join/" style="color:var(--accent);font-weight:700">Want to join the corp? Read how to apply &rarr;</a></p>
     </div>
     <iframe src="https://discord.com/widget?id=1579429286664994931&amp;theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" loading="lazy" title="Pertama Trading Discord server" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
   </section>

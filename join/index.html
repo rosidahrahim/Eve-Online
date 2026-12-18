@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Pertama Trading</title>
+<style>
+:root{--bg:#f0eee6;--ink:#14222e;--muted:#55677a;--line:#dedcd1;--accent:#0a6f8c;--panel:rgba(255,255,255,.84);--ok:#1d7a46;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#262624;--ink:#e5edf3;--muted:#93a7b8;--line:#45443f;--accent:#55c4e2;--panel:#30302e;--ok:#5fd08c;--bad:#ff8b82;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:28px 16px 64px}
+.back{display:inline-flex;margin:0 0 18px;color:var(--accent)}
+header{margin:6px 0 26px}
+.tag{display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--duck);border:1px solid var(--duck);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.05;margin:0 0 10px;color:var(--duck)}
+.lede{color:var(--muted);margin:0 0 18px;max-width:62ch;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+a.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px;border:1px solid var(--duck)}
+a.btn.main{background:var(--duck);color:var(--brand-ink,#fff)}
+a.btn.ghost{color:var(--duck);background:transparent}
+a.btn:hover,a.btn:focus-visible{filter:brightness(1.12);outline:2px solid var(--accent);outline-offset:2px}
+section{margin-top:34px}
+h2{font-size:1.35rem;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent)}
+h3{font-size:1.05rem;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{color:var(--muted);font-size:.95rem;margin:0}
+.card a{color:var(--accent);font-weight:600}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin:6px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+.card.yes{border-left:4px solid var(--ok)}
+.card.no{border-left:4px solid var(--bad)}
+.card.yes h3{color:var(--ok)}
+.card.no h3{color:var(--bad)}
+.card ul.clean li{color:var(--ink);font-size:.95rem}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--duck);color:var(--brand-ink,#fff);font-weight:700;display:grid;place-items:center}
+ol.steps li b{display:block}
+ol.steps li span{color:var(--muted);font-size:.95rem}
+.discord{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.discord .dtext{flex:1 1 260px}
+.discord .dtext p{color:var(--muted)}
+.discord iframe{display:block;flex:0 0 auto;width:350px;max-width:100%;height:500px;border:0;border-radius:10px;background:#2b2d31}
+code{font-family:ui-monospace,Consolas,monospace;background:rgba(127,127,127,.15);padding:1px 6px;border-radius:5px}
+.card.offer{border-left:4px solid var(--duck)}
+.card.offer h3{color:var(--duck)}
+.card.offer p{color:var(--ink)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table.ships{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+table.ships th,table.ships td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ships thead th{font-size:1.05rem;color:var(--duck)}
+table.ships thead th img.ship{display:block;width:80px;height:80px;border-radius:10px;margin:0 0 8px;border:1px solid var(--line);object-fit:cover}
+table.ships thead th small{display:block;font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+table.ships td:first-child{color:var(--muted);font-weight:600}
+table.ships tr.grp td{background:rgba(127,127,127,.10);color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:6px 12px}
+table.ships td.b,.best{color:var(--ok);font-weight:700}
+p.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+<!--pt:head-->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#156a89">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pertama Trading">
+<meta property="og:title" content="Join Pertama Trading | Pertama Trading">
+<meta property="og:description" content="Newbros only: a relaxed, nomadic wormhole corp that gives you your first ship free and teaches hacking, scanning and solo J-space survival.">
+<meta property="og:image" content="https://rosidahrahim.github.io/Eve-Online/assets/logo-512.png">
+<link rel="stylesheet" href="../assets/pt.css">
+<script src="../assets/pt.js" defer></script>
+<!--/pt:head-->
+</head>
+<body>
+<main>
+<!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><a class="pt-join" href="../join/">Join us</a><span class="pt-ver">Version 1.0 &middot; 18 Dec 2026</span><a class="pt-pdf" href="../downloads/Join-Pertama-Trading_v1.0.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+<header>
+  <span class="tag">Now recruiting: newbros only</span>
+  <h1>Join Pertama Trading</h1>
+  <p class="lede">A very relaxed, loose wormhole corp that takes new players only. We teach you to hack, scan and survive in J-space flying solo, the nomad way, and we give you your first ship for free. No mandatory fleets, no quotas, no pressure.</p>
+  <div class="cta" data-nodoc>
+    <a class="btn main" href="#apply">How to apply</a>
+    <a class="btn ghost" href="#pick">Pick your free ship</a>
+    <a class="btn ghost" href="#discord">Open our Discord</a>
+  </div>
+</header>
+
+<section aria-labelledby="who">
+  <h2 id="who">Who we are</h2>
+  <p>Pertama Trading is a small, laid-back wormhole corporation with a nomadic play style. We roam the chain in cheap, nimble ships, take what the holes give us and move on. We don't run Sleeper combat sites: that's not the nomad way. Log in when you like, fly what you like, ask anything.</p>
+  <div class="grid">
+    <div class="card"><h3>Very relaxed</h3><p>Real life comes first. No activity requirements and no mandatory ops.</p></div>
+    <div class="card"><h3>Newbros only</h3><p>We take new players and build them into confident wormhole pilots. No experience needed.</p></div>
+    <div class="card"><h3>Nomadic</h3><p>Small ships, light footprint, always ready to move. Survival skills over big fleets.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="free">
+  <h2 id="free">Your first ship is on us</h2>
+  <p>The corp sponsors every newbro's first ship, so losing ISK isn't what stops you learning.</p>
+  <div class="cols">
+    <div class="card offer">
+      <h3>Alpha pilots</h3>
+      <p>Pick any T1 exploration frigate from the chart below. We hand it to you <b>fully fitted, for free</b>. Lose it while learning and we replace it through our <b>SRP</b> (Ship Replacement Program): <b>one replacement per week</b>.</p>
+    </div>
+    <div class="card offer">
+      <h3>Omega pilots</h3>
+      <p>A <b>fully fitted T2 covert ops frigate, for free</b>. This is a one-time welcome gift, given once when you join.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pick">
+  <h2 id="pick">Pick your free ship</h2>
+  <p>The four T1 exploration frigates, one per empire. All four carry the same exploration bonuses, so pick the one that suits you. <span class="best">Highlighted</span> = best in the row.</p>
+  <div class="scroll">
+  <table class="ships">
+    <thead><tr><th></th><th><img class="ship" src="../assets/ships/magnate.png" width="80" height="80" alt="Magnate, the Amarr exploration frigate">Magnate<small>Amarr</small></th><th><img class="ship" src="../assets/ships/heron.png" width="80" height="80" alt="Heron, the Caldari exploration frigate">Heron<small>Caldari</small></th><th><img class="ship" src="../assets/ships/imicus.png" width="80" height="80" alt="Imicus, the Gallente exploration frigate">Imicus<small>Gallente</small></th><th><img class="ship" src="../assets/ships/probe.png" width="80" height="80" alt="Probe, the Minmatar exploration frigate">Probe<small>Minmatar</small></th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">Best for</td></tr>
+      <tr><td>In short</td><td>Toughest armor, biggest capacitor, 4 low slots</td><td>5 mid slots and most CPU: the easiest to fit for scanning and hacking</td><td>Lightest hull, 4 mid slots</td><td>Fastest, smallest signature</td></tr>
+      <tr class="grp"><td colspan="5">Price</td></tr>
+      <tr><td>Hull price (est.)</td><td>411,113 ISK</td><td>523,683 ISK</td><td>424,305 ISK</td><td>420,110 ISK</td></tr>
+      <tr class="grp"><td colspan="5">Tank</td></tr>
+      <tr><td>Shield</td><td>250 HP</td><td class="b">400 HP</td><td>275 HP</td><td>300 HP</td></tr>
+      <tr><td>Armor</td><td class="b">350 HP</td><td>200 HP</td><td>325 HP</td><td>308 HP</td></tr>
+      <tr><td>Structure</td><td>250 HP</td><td>200 HP</td><td class="b">275 HP</td><td>225 HP</td></tr>
+      <tr><td>Signature radius</td><td>39 m</td><td>40 m</td><td>41 m</td><td class="b">38 m</td></tr>
+      <tr><td>Sensor strength</td><td>10 Radar</td><td class="b">12 Gravimetric</td><td>11 Magnetometric</td><td>9 Ladar</td></tr>
+      <tr class="grp"><td colspan="5">Flight</td></tr>
+      <tr><td>Max velocity</td><td>350 m/s</td><td>340 m/s</td><td>330 m/s</td><td class="b">368 m/s</td></tr>
+      <tr><td>Inertia modifier (lower aligns faster)</td><td>3.8 x</td><td class="b">3.57 x</td><td>4.15 x</td><td>3.58 x</td></tr>
+      <tr><td>Mass</td><td>1,072,000 kg</td><td>1,150,000 kg</td><td class="b">997,000 kg</td><td>1,123,000 kg</td></tr>
+      <tr><td>Warp speed</td><td>5.0 AU/s</td><td>5.0 AU/s</td><td>5.0 AU/s</td><td>5.0 AU/s</td></tr>
+      <tr class="grp"><td colspan="5">Targeting</td></tr>
+      <tr><td>Targeting range</td><td>34 km</td><td class="b">37.5 km</td><td>35 km</td><td>32.5 km</td></tr>
+      <tr><td>Scan resolution</td><td>445 mm</td><td>430 mm</td><td>450 mm</td><td class="b">465 mm</td></tr>
+      <tr class="grp"><td colspan="5">Capacitor</td></tr>
+      <tr><td>Capacity</td><td class="b">325 GJ</td><td>245 GJ</td><td>270 GJ</td><td>235 GJ</td></tr>
+      <tr><td>Recharge time</td><td>3m</td><td>2m 15s</td><td>2m 30s</td><td class="b">2m 10s</td></tr>
+      <tr class="grp"><td colspan="5">Fitting</td></tr>
+      <tr><td>CPU</td><td>230 tf</td><td class="b">268 tf</td><td>250 tf</td><td>240 tf</td></tr>
+      <tr><td>Powergrid</td><td class="b">26 MW</td><td>24 MW</td><td>21 MW</td><td>25 MW</td></tr>
+      <tr><td>Slots (high / mid / low)</td><td>3 / 3 / 4</td><td class="b">3 / 5 / 2</td><td>3 / 4 / 3</td><td>3 / 4 / 3</td></tr>
+      <tr><td>Turret / launcher hardpoints</td><td>2 / 2</td><td>2 / 2</td><td>1 / 0</td><td>2 / 2</td></tr>
+      <tr><td>Rig slots</td><td>3 small</td><td>3 small</td><td>3 small</td><td>3 small</td></tr>
+      <tr><td>Drones (capacity / bandwidth)</td><td>40 m³ / 15 Mbit</td><td>35 m³ / 15 Mbit</td><td>40 m³ / 10 Mbit</td><td>35 m³ / 15 Mbit</td></tr>
+      <tr><td>Cargo hold</td><td>400 m³</td><td>400 m³</td><td>400 m³</td><td>400 m³</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Pictures and figures are from the in-game ship comparison. Prices are the game's estimate for the bare hull and change with the market.</p>
+</section>
+
+<section aria-labelledby="offer">
+  <h2 id="offer">What we teach you</h2>
+  <div class="grid">
+    <div class="card"><h3>Scanning</h3><p>Probing down signatures, reading wormhole types with the <a href="../wormholes/">Wormhole Connection Chart</a>, and bookmarking with our <a href="../bookmarks/">bookmark standard</a>.</p></div>
+    <div class="card"><h3>Hacking</h3><p>Relic and data sites in a covert ops frigate. Pick your ship with the <a href="../covert-ops/">Covert Ops Hacking Comparison</a>.</p></div>
+    <div class="card"><h3>Risk control and solo survival</h3><p>How to be risk averse: d-scan habits, spotting hunters, safe spots, cloaking, when to leave and the <a href="../hot-systems/">hot systems rules</a>, so you get home with your loot.</p></div>
+    <div class="card"><h3>Gas huffing</h3><p>Ventures and Prospects, guided by the <a href="../gas/">Gas Huffer's Chart</a> and our <a href="../sop/">gas SOP</a>.</p></div>
+    <div class="card"><h3>A skill plan from day one</h3><p>The <a href="../skills/">Pertama Skills Training School</a> has the Magic 14 and Venture plans, from Alpha clone to Master at V.</p></div>
+    <div class="card"><h3>Support and training</h3><p>Advice and training from corp mates, and someone to fly your first chain trips with you.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="req">
+  <h2 id="req">What we ask</h2>
+  <div class="cols">
+    <div class="card yes">
+      <h3>You should</h3>
+      <ul class="clean">
+        <li>Be a new player. Alpha clones are welcome.</li>
+        <li>Be interested in wormholes (J-space).</li>
+        <li>Want to learn scanning, hacking and solo wormhole survival.</li>
+        <li>Hang out on our Discord and ask questions.</li>
+        <li>Keep corp intel inside the corp.</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h3>The only rules</h3>
+      <ul class="clean">
+        <li>A quick read-only ESI check, so we know you are who you say.</li>
+        <li>Tell us about any alts on the account.</li>
+        <li>No roles or hangar access at first.</li>
+        <li>Don't share corp bookmarks or locations outside the corp.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="vet">
+  <h2 id="vet">How joining works</h2>
+  <p>We're relaxed, not careless. Every wormhole corp has to keep spies out, so there's a short, friendly check.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Say hello</h3><p>Come into our Discord and tell us a bit about yourself.</p></div>
+    <div class="card"><h3>2. Quick check</h3><p>A read-only ESI token and a short chat about what you want to learn.</p></div>
+    <div class="card"><h3>3. Fly with us</h3><p>Your first few trips in J-space with a corp mate.</p></div>
+    <div class="card"><h3>4. You're in</h3><p>More access opens up as you settle in.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="apply">
+  <h2 id="apply">How to apply</h2>
+  <ol class="steps">
+    <li><b>Join our Discord</b><span>Use the Join Discord button in the server box below. Say hello and ask for a recruiter.</span></li>
+    <li><b>Tell us about you</b><span>Your character's name, any alts on the account, your timezone and what you want to learn first.</span></li>
+    <li><b>Do the quick check</b><span>A recruiter sends you the read-only ESI link and has a short chat with you.</span></li>
+    <li><b>Apply in game</b><span>Search for the corporation <code>Pertama Trading</code> in the game and send your application once the recruiter tells you to.</span></li>
+  </ol>
+</section>
+
+<section id="discord" aria-labelledby="discord-h" data-nodoc>
+  <h2 id="discord-h">Our Discord</h2>
+  <div class="discord">
+    <div class="dtext">
+      <p>See who's online and press <b>Join Discord</b> at the bottom of the server box to come in. Recruiters answer there.</p>
+      <p><a class="btn main" id="invite" href="#discord" hidden>Join Discord</a></p>
+    </div>
+    <iframe src="https://discord.com/widget?id=1579429286664994931&amp;theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" loading="lazy" title="Pertama Trading Discord server" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+  </div>
+</section>
+
+<!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.0</td><td>18 Dec 2026</td><td>First edition. Recruiting page for new players, linked from a Join button on every page.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.0. <a href="../downloads/Join-Pertama-Trading_v1.0.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+<footer>EVE Online and the EVE logo are the registered trademarks of CCP hf. This is a fan-made page.</footer>
+</main>
+<script>
+// Show a direct invite button when the Discord server publishes an instant invite in its widget.
+fetch("https://discord.com/api/guilds/1579429286664994931/widget.json")
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (d && d.instant_invite) {
+      const a = document.getElementById("invite");
+      a.href = d.instant_invite; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
