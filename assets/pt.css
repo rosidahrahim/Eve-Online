@@ -44,3 +44,8 @@
 .pt-top svg{width:22px;height:22px;display:block}
 @media (prefers-reduced-motion:reduce){.pt-top{transition:none}}
 @media print{.pt-top{display:none!important}}
+
+/* Faded ship backdrop: fixed behind every page, never covers text or takes clicks */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(ship-bg.webp) no-repeat 78% 62%/min(900px,92vw) auto;opacity:.09}
+@media (prefers-color-scheme:dark){body::before{opacity:.2}}
+@media print{body::before{display:none}}
