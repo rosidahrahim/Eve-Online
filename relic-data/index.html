@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relic and Data Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Same look as the Gas Huffer's Chart. Sites grouped by wormhole class; each row opens to its Sleeper waves. */
+:root {
+  --bg: #f0eee6;
+  --panel: rgba(255,255,255,.84);
+  --ink: #14222e;
+  --muted: #55677a;
+  --line: #dedcd1;
+  --accent: #0a6f8c; --duck: #973231; --c1: #0b7a63; --c2: #3b8a1c; --c3: #937400; --c4: #bd5a00; --c5: #c4161c; --c6: #8a2cae;
+  --accent-soft: #dcf0f5;
+  --ok: #1d7a46;
+  --ok-soft: #dff3e7;
+  --warn: #9a5a00;
+  --warn-soft: #fbedd0;
+  --bad: #b3261e;
+  --bad-soft: #fbe3e1;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #262624; --panel: #30302e; --ink: #e5edf3; --muted: #93a7b8; --line: #45443f;
+    --accent: #55c4e2; --duck: #c75757; --c1: #4fd1a8; --c2: #92dc5c; --c3: #f2d14a; --c4: #ff9b3d; --c5: #ff4d4d; --c6: #c98bff; --accent-soft: #123a47; --ok: #5fd08c; --ok-soft: #14392a;
+    --warn: #f0b24c; --warn-soft: #3d2f10; --bad: #ff8b82; --bad-soft: #43201e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #262624; --panel: #30302e; --ink: #e5edf3; --muted: #93a7b8; --line: #45443f;
+  --accent: #55c4e2; --duck: #c75757; --c1: #4fd1a8; --c2: #92dc5c; --c3: #f2d14a; --c4: #ff9b3d; --c5: #ff4d4d; --c6: #c98bff; --accent-soft: #123a47; --ok: #5fd08c; --ok-soft: #14392a;
+  --warn: #f0b24c; --warn-soft: #3d2f10; --bad: #ff8b82; --bad-soft: #43201e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 28px 16px 64px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; color: var(--duck); }
+h2 { font-size: 1.7rem; margin-bottom: 6px; }
+h3 { font-size: 1.15rem; margin: 18px 0 8px; }
+.lede { max-width: 62ch; font-size: 1.1rem; margin: 10px 0 6px; }
+.meta { color: var(--muted); font-size: 0.88rem; margin: 0; max-width: 70ch; }
+.num, td.n, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin: 26px 0 14px; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.ctl { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
+.ctl > span, .ctl > label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button, select, input { font: inherit; color: inherit; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #06222c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #06222c; } }
+select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+
+/* name check */
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 0; }
+.namebox { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--bad); border-radius: 10px; padding: 12px 14px; }
+.namebox.safe { border-top-color: var(--ok); }
+.namebox h3 { margin: 0 0 4px; font-size: 1.35rem; }
+.namebox p { margin: 6px 0 0; font-size: 0.95rem; }
+
+/* site list */
+.cl1 { color: var(--c1); } .cl2 { color: var(--c2); } .cl3 { color: var(--c3); } .cl4 { color: var(--c4); } .cl5 { color: var(--c5); } .cl6 { color: var(--c6); }
+.chip.cc { border-color: currentColor; font-weight: 600; }
+.chip.cc[aria-pressed="true"] { border-color: var(--accent); }
+#sites h2 { margin: 26px 0 8px; }
+details.site { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+details.site[open] { border-color: var(--accent); }
+details.site > summary { list-style: none; cursor: pointer; padding: 14px; display: grid; grid-template-columns: 1.3fr 2fr; gap: 10px 18px; align-items: center; }
+details.site > summary::-webkit-details-marker { display: none; }
+.site-name { font-size: 1.4rem; line-height: 1.1; margin: 0; }
+.site-name::after { content: "\25BE"; margin-left: 8px; color: var(--muted); font-size: 0.9rem; }
+details[open] .site-name::after { content: "\25B4"; }
+.stats { display: grid; grid-template-columns: 0.8fr 0.7fr 1fr 1.1fr 1fr; gap: 8px 14px; }
+.cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lab { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.val { font-family: var(--mono); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+.pill.low { background: var(--ok-soft); color: var(--ok); }
+.pill.mid { background: var(--warn-soft); color: var(--warn); }
+.pill.high { background: var(--bad-soft); color: var(--bad); }
+.body { padding: 6px 14px 14px; border-top: 1px solid var(--line); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th { text-align: left; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 18px; }
+tr:last-child td { border-bottom: 0; }
+.ships span { display: block; }
+.opt { color: var(--warn); font-size: 0.85em; }
+.note { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--warn); background: var(--warn-soft); font-size: 0.92rem; border-radius: 0 6px 6px 0; }
+.panelbox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin-top: 12px; }
+section.ref { margin-top: 44px; }
+
+footer { margin-top: 44px; color: var(--muted); font-size: 0.9rem; }
+footer ul { padding-left: 18px; margin: 8px 0 0; }
+footer li { margin-bottom: 4px; }
+footer a, .meta a { color: var(--accent); }
+
+@media (max-width: 860px) {
+  details.site > summary { grid-template-columns: 1fr; }
+  .names { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr 1fr 1fr; }
+  /* each wave becomes a small card, so nothing needs sideways scrolling */
+  table.waves thead { display: none; }
+  table.waves, table.waves tbody { display: block; }
+  table.waves tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.waves tr:last-child { border-bottom: 0; }
+  table.waves td { border: 0; padding: 0; text-align: left; }
+  table.waves td::before { content: attr(data-l); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; font-family: var(--body); }
+  table.waves td.w, table.waves td.ships, table.waves td.next, table.waves td.fx { grid-column: 1 / -1; }
+  table.waves td.w::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+<!--pt:head-->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#156a89">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pertama Trading">
+<meta property="og:title" content="Relic and Data Sites | Pertama Trading">
+<meta property="og:description" content="The 24 Sleeper relic and data sites in C1 to C6: waves, triggers, DPS and blue loot, and which sites are safe to hack.">
+<meta property="og:image" content="https://rosidahrahim.github.io/Eve-Online/assets/logo-512.png">
+<link rel="stylesheet" href="../assets/pt.css">
+<script src="../assets/pt.js" defer></script>
+<!--/pt:head-->
+</head>
+<body>
+<div class="wrap">
+  <!--pt:bar--><div class="pt-bar" data-nodoc><a class="pt-brand" href="../"><img src="../assets/logo-96.png" width="36" height="36" alt="Pertama Trading logo"><span class="pt-name"><small>&larr; All guides</small>Pertama Trading</span></a><div class="pt-meta"><a class="pt-join" href="../join/">Join us</a><span class="pt-ver">Version 1.0 &middot; 23 Dec 2026</span><a class="pt-pdf" href="../downloads/Relic-and-Data-Sites_v1.0.pdf" download>Download PDF</a></div></div><!--/pt:bar-->
+  <header>
+    <h1>Relic and Data Sites</h1>
+    <p class="lede">The 24 Sleeper relic and data sites in C1 to C6 wormholes: what shoots you in each one, wave by wave, and what it pays.</p>
+    <p class="meta">Site data from Rykki's wormhole site guide, a community sheet by Rykki, Karr, Nolak and Grubu. Snapshot taken 23 Dec 2026. Gas sites are on the <a href="../gas/">Gas Huffer's Chart</a>.</p>
+    <div class="names">
+      <div class="namebox">
+        <h3>Forgotten or Unsecured: guarded</h3>
+        <p><strong>Forgotten</strong> is a Sleeper relic site. <strong>Unsecured</strong> is a Sleeper data site. You must tank or kill the Sleepers before you can hack, so do not warp a hacking frigate into one. These are the 24 sites on this page.</p>
+      </div>
+      <div class="namebox safe">
+        <h3>Ruined or Central: no guards</h3>
+        <p><strong>Ruined</strong> (relic) and <strong>Central</strong> (data) followed by a pirate faction name have no NPC defenders and no triggers. They appear in C1 to C3 and in some shattered systems. These are the ones to hack. Other players can still kill you there.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Filters" data-nodoc>
+    <div class="ctl">
+      <span id="class-lab">Wormhole class</span>
+      <div class="chips" role="group" aria-labelledby="class-lab" id="classChips"></div>
+    </div>
+    <div class="ctl">
+      <span id="type-lab">Site type</span>
+      <div class="chips" role="group" aria-labelledby="type-lab" id="typeChips"></div>
+    </div>
+    <div class="ctl">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="class">Wormhole class</option>
+        <option value="dps">Worst wave DPS, lowest first</option>
+        <option value="loot">Blue loot, highest first</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="sites"></div>
+
+  <section class="ref" aria-labelledby="slH">
+    <h2 id="slH">Sleepers in these sites</h2>
+    <p class="meta">Per ship. Scram is warp scramble strength, neut is GJ per second, rep is HP per second of remote repair. Speed is in m/s. Orbit is in km.</p>
+    <div class="tbl panelbox"><table id="slTbl"></table></div>
+  </section>
+
+  <!--pt:rev--><section class="pt-rev"><h2>Revision history</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>1.0</td><td>23 Dec 2026</td><td>First edition, from Rykki&#x27;s wormhole site guide.</td></tr></tbody></table></div><p data-nodoc>This page is version 1.0. <a href="../downloads/Relic-and-Data-Sites_v1.0.pdf" download>Download the PDF edition</a>.</p><p class="pt-disc"><img src="../assets/claude-badge-96.png" width="48" height="48" alt="Claude logo"><span><b>Made with Claude.</b> These guides, and their PDF and Word editions, were written by Claude, an AI assistant made by Anthropic, for Pertama Trading. Claude can make mistakes, so check figures in game before you rely on them. Pertama Trading is not affiliated with or endorsed by Anthropic or CCP Games.</span></p></section><!--/pt:rev-->
+<footer>
+    <h2>How to read this</h2>
+    <ul>
+      <li><strong>Worst wave</strong> is the highest total DPS of any one wave, with every Sleeper in it shooting you. It includes Sleepers that may not spawn.</li>
+      <li><strong>Alpha</strong> is the biggest single volley from the whole wave. <strong>EHP</strong> is what you have to chew through to clear it.</li>
+      <li><strong>Next wave</strong> names the ship whose death brings the next wave. Leave it until last. Where it says the hack, no ship triggers the wave: the sheet says it comes on the hack.</li>
+      <li><strong>May not spawn</strong> marks Sleepers the sheet lists as optional. EHP counts them, blue loot does not.</li>
+      <li><strong>Blue loot</strong> is the Sleeper loot that sells to NPC buy orders. It does not include salvage or what you hack from the cans.</li>
+      <li>Every Sleeper here deals EM and thermal damage with turrets, and explosive and kinetic damage with missiles.</li>
+      <li><strong>Capitals in C5 and C6.</strong> The first dreadnought, carrier, force auxiliary or lancer to warp into one of these sites spawns Avengers.</li>
+      <li>Ghost sites, named Covert Research Facility, also appear in wormholes. They are not safe either and are not covered here.</li>
+      <li>These figures are copied from the sheet and have not been checked in game.</li>
+    </ul>
+    <p>Sources: <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSaCHnBRDw8Ki6nuamMzQv3InN978Zh7F6RcwlYdJHnlQkDrrdz5zrG3Of_8eoyxeqJimMHt9-7GjLn/pubhtml">Grubu's Maintained Nolak's Updated Karr's Modified Rykki's Guide 1.5</a>, by Rykki Atruin, Karr, Nolak and Grubu Niminenson. EVE University Wiki: <a href="https://wiki.eveuniversity.org/Relic_and_data_sites">Relic and data sites</a>, <a href="https://wiki.eveuniversity.org/Forgotten_Frontier_Conversion_Module">Forgotten Frontier Conversion Module</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SLEEPERS = {
+    "Emergent Defender": {"cls": "F", "scram": 0, "web": 1, "neut": 0, "rep": 0, "sig": 35, "spd": 2160, "orb": 6500, "dps": 23, "alpha": 161, "ehp": 4200},
+    "Emergent Escort": {"cls": "F", "scram": 0, "web": 1, "neut": 0, "rep": 0, "sig": 35, "spd": 2100, "orb": 5000, "dps": 23, "alpha": 163, "ehp": 1300},
+    "Emergent Keeper": {"cls": "F", "scram": 0, "web": 0, "neut": 3, "rep": 26, "sig": 35, "spd": 2880, "orb": 5000, "dps": 22, "alpha": 171, "ehp": 4400},
+    "Emergent Patroller": {"cls": "F", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 35, "spd": 1750, "orb": 8000, "dps": 16, "alpha": 115, "ehp": 3000},
+    "Emergent Preserver": {"cls": "F", "scram": 1, "web": 1, "neut": 3, "rep": 0, "sig": 35, "spd": 2600, "orb": 5000, "dps": 32, "alpha": 228, "ehp": 1820},
+    "Emergent Sentinel": {"cls": "F", "scram": 1, "web": 1, "neut": 0, "rep": 0, "sig": 35, "spd": 2610, "orb": 6500, "dps": 29, "alpha": 207, "ehp": 6600},
+    "Emergent Upholder": {"cls": "F", "scram": 0, "web": 0, "neut": 3, "rep": 19, "sig": 35, "spd": 2400, "orb": 5000, "dps": 17, "alpha": 133, "ehp": 2800},
+    "Emergent Warden": {"cls": "F", "scram": 1, "web": 1, "neut": 3, "rep": 0, "sig": 35, "spd": 3150, "orb": 5000, "dps": 41, "alpha": 293, "ehp": 2860},
+    "Emergent Watchman": {"cls": "F", "scram": 0, "web": 0, "neut": 3, "rep": 0, "sig": 35, "spd": 1925, "orb": 5000, "dps": 12, "alpha": 95, "ehp": 2000},
+    "Awakened Defender": {"cls": "C", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 150, "spd": 1480, "orb": 15000, "dps": 59, "alpha": 605, "ehp": 26833},
+    "Awakened Escort": {"cls": "C", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 150, "spd": 980, "orb": 45000, "dps": 55, "alpha": 386, "ehp": 12000},
+    "Awakened Keeper": {"cls": "C", "scram": 1, "web": 1, "neut": 6, "rep": 0, "sig": 150, "spd": 2115, "orb": 30000, "dps": 56, "alpha": 479, "ehp": 19250},
+    "Awakened Patroller": {"cls": "C", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 150, "spd": 1190, "orb": 15000, "dps": 42, "alpha": 432, "ehp": 19167},
+    "Awakened Preserver": {"cls": "C", "scram": 0, "web": 0, "neut": 0, "rep": 52, "sig": 150, "spd": 1240, "orb": 45000, "dps": 77, "alpha": 540, "ehp": 16800},
+    "Awakened Sentinel": {"cls": "C", "scram": 0, "web": 1, "neut": 0, "rep": 0, "sig": 150, "spd": 1800, "orb": 15000, "dps": 76, "alpha": 778, "ehp": 42167},
+    "Awakened Upholder": {"cls": "C", "scram": 0, "web": 1, "neut": 6, "rep": 0, "sig": 150, "spd": 1728, "orb": 30000, "dps": 43, "alpha": 372, "ehp": 12250},
+    "Awakened Warden": {"cls": "C", "scram": 0, "web": 0, "neut": 0, "rep": 58, "sig": 150, "spd": 1485, "orb": 45000, "dps": 99, "alpha": 695, "ehp": 26400},
+    "Awakened Watchman": {"cls": "C", "scram": 0, "web": 0, "neut": 6, "rep": 0, "sig": 150, "spd": 1400, "orb": 30000, "dps": 31, "alpha": 266, "ehp": 8750},
+    "Sleepless Defender": {"cls": "B", "scram": 0, "web": 1, "neut": 0, "rep": 0, "sig": 400, "spd": 920, "orb": 19000, "dps": 362, "alpha": 4469, "ehp": 94000},
+    "Sleepless Escort": {"cls": "B", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 400, "spd": 875, "orb": 55000, "dps": 220, "alpha": 3544, "ehp": 61333},
+    "Sleepless Guardian": {"cls": "B", "scram": 2, "web": 1, "neut": 36, "rep": 0, "sig": 400, "spd": 1575, "orb": 35000, "dps": 693, "alpha": 8352, "ehp": 259079},
+    "Sleepless Keeper": {"cls": "B", "scram": 0, "web": 0, "neut": 12, "rep": 0, "sig": 400, "spd": 945, "orb": 65000, "dps": 565, "alpha": 3802, "ehp": 88629},
+    "Sleepless Outguard": {"cls": "B", "scram": 0, "web": 0, "neut": 10, "rep": 0, "sig": 400, "spd": 1050, "orb": 15000, "dps": 385, "alpha": 4640, "ehp": 117763},
+    "Sleepless Patroller": {"cls": "B", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 400, "spd": 735, "orb": 19000, "dps": 258, "alpha": 3192, "ehp": 90000},
+    "Sleepless Preserver": {"cls": "B", "scram": 0, "web": 0, "neut": 0, "rep": 65, "sig": 400, "spd": 1080, "orb": 55000, "dps": 308, "alpha": 4962, "ehp": 85867},
+    "Sleepless Safeguard": {"cls": "B", "scram": 1, "web": 1, "neut": 20, "rep": 0, "sig": 400, "spd": 1320, "orb": 15000, "dps": 539, "alpha": 6496, "ehp": 164868},
+    "Sleepless Sentinel": {"cls": "B", "scram": 1, "web": 1, "neut": 18, "rep": 0, "sig": 400, "spd": 1125, "orb": 19000, "dps": 465, "alpha": 5746, "ehp": 147714},
+    "Sleepless Upholder": {"cls": "B", "scram": 0, "web": 0, "neut": 10, "rep": 0, "sig": 400, "spd": 800, "orb": 65000, "dps": 439, "alpha": 2957, "ehp": 56400},
+    "Sleepless Warden": {"cls": "B", "scram": 0, "web": 0, "neut": 0, "rep": 73, "sig": 400, "spd": 1305, "orb": 55000, "dps": 396, "alpha": 6379, "ehp": 134933},
+    "Sleepless Watchman": {"cls": "B", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 400, "spd": 630, "orb": 65000, "dps": 314, "alpha": 2112, "ehp": 40286},
+    "Restless Sentry Tower": {"cls": "T", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 50, "spd": 0, "orb": 0, "dps": 94, "alpha": 1404, "ehp": 23833},
+    "Wakeful Sentry Tower": {"cls": "T", "scram": 0, "web": 0, "neut": 0, "rep": 0, "sig": 50, "spd": 0, "orb": 0, "dps": 73, "alpha": 1092, "ehp": 15167}
+  };
+  // w: waves. s: [count, Sleeper, tag]. hack: next wave comes from the hack, not from a kill.
+  var SITES = [
+    { "n": "Forgotten Perimeter Coronation Platform", "c": 1, "t": "relic", "loot": 12.8, "r": 72,
+      "w": [
+        {"s": [[1, "Emergent Escort", ""], [2, "Emergent Patroller", "Trigger"], [2, "Awakened Patroller", ""]], "dps": 139, "alpha": 1257, "ehp": 45633, "neut": 0, "scram": 0, "web": 1, "rep": 0},
+        {"s": [[1, "Emergent Escort", ""], [3, "Awakened Patroller", "Trigger"]], "dps": 149, "alpha": 1459, "ehp": 58800, "neut": 0, "scram": 0, "web": 1, "rep": 0},
+        {"s": [[3, "Emergent Patroller", ""], [2, "Awakened Patroller", ""], [3, "Awakened Watchman", ""]], "dps": 226, "alpha": 2007, "ehp": 73583, "neut": 18, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Forgotten Perimeter Power Array", "c": 1, "t": "relic", "loot": 9.2, "r": 84,
+      "w": [
+        {"s": [[2, "Awakened Patroller", "Trigger"]], "dps": 84, "alpha": 864, "ehp": 38333, "neut": 0, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[3, "Emergent Watchman", ""], [2, "Awakened Escort", "Trigger"]], "dps": 147, "alpha": 1057, "ehp": 30000, "neut": 9, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Awakened Escort", ""], [2, "Awakened Watchman", ""]], "dps": 172, "alpha": 1304, "ehp": 41500, "neut": 12, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Unsecured Perimeter Amplifier", "c": 1, "t": "data", "loot": 10.2, "r": 84,
+      "w": [
+        {"s": [[2, "Awakened Patroller", "Trigger"]], "dps": 84, "alpha": 864, "ehp": 38333, "neut": 0, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[3, "Emergent Watchman", ""], [3, "Awakened Escort", "Trigger"]], "dps": 202, "alpha": 1443, "ehp": 42000, "neut": 9, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Awakened Escort", ""], [2, "Awakened Watchman", ""]], "dps": 172, "alpha": 1304, "ehp": 41500, "neut": 12, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Unsecured Perimeter Information Center", "c": 1, "t": "data", "loot": 11.8, "r": 74,
+      "w": [
+        {"s": [[3, "Emergent Patroller", ""], [1, "Emergent Watchman", ""], [1, "Awakened Patroller", "Trigger"]], "dps": 103, "alpha": 872, "ehp": 30167, "neut": 3, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[1, "Emergent Watchman", ""], [3, "Awakened Patroller", "Trigger"]], "dps": 139, "alpha": 1391, "ehp": 59500, "neut": 3, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Emergent Patroller", ""], [2, "Awakened Patroller", ""], [3, "Awakened Watchman", ""]], "dps": 210, "alpha": 1892, "ehp": 70583, "neut": 18, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Forgotten Perimeter Gateway", "c": 2, "t": "relic", "loot": 19.1, "r": 65,
+      "w": [
+        {"s": [[4, "Awakened Patroller", ""], [1, "Awakened Watchman", "Trigger"]], "dps": 200, "alpha": 1994, "ehp": 85417, "neut": 6, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Emergent Watchman", ""], [1, "Sleepless Patroller", "Trigger"]], "dps": 283, "alpha": 3382, "ehp": 94000, "neut": 6, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[4, "Emergent Patroller", ""], [1, "Sleepless Escort", ""], [1, "Sleepless Watchman", ""]], "dps": 599, "alpha": 6116, "ehp": 113619, "neut": 0, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Forgotten Perimeter Habitation Coils", "c": 2, "t": "relic", "loot": 25.4, "r": 65,
+      "w": [
+        {"s": [[2, "Emergent Escort", "Trigger"], [2, "Emergent Patroller", ""], [3, "Awakened Patroller", ""]], "dps": 204, "alpha": 1851, "ehp": 66100, "neut": 0, "scram": 0, "web": 2, "rep": 0},
+        {"s": [[4, "Emergent Escort", ""], [4, "Awakened Patroller", "Trigger"]], "dps": 259, "alpha": 2378, "ehp": 81867, "neut": 0, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[4, "Emergent Escort", ""], [4, "Emergent Patroller", ""], [1, "Sleepless Patroller", "Trigger"]], "dps": 414, "alpha": 4302, "ehp": 107200, "neut": 0, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[3, "Emergent Escort", ""], [2, "Awakened Escort", ""], [1, "Awakened Patroller", ""], [1, "Sleepless Patroller", ""]], "dps": 478, "alpha": 4884, "ehp": 137067, "neut": 0, "scram": 0, "web": 3, "rep": 0}
+      ] },
+    { "n": "Unsecured Perimeter Comms Relay", "c": 2, "t": "data", "loot": 20.2, "r": 54,
+      "w": [
+        {"s": [[2, "Awakened Patroller", ""], [2, "Awakened Watchman", "Trigger"], [1, "Sleepless Outguard", "Opt"]], "dps": 531, "alpha": 6036, "ehp": 173596, "neut": 22, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Emergent Watchman", ""], [1, "Sleepless Patroller", "Trigger"]], "dps": 283, "alpha": 3382, "ehp": 94000, "neut": 6, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[2, "Emergent Patroller", ""], [1, "Sleepless Escort", ""], [1, "Sleepless Watchman", ""]], "dps": 566, "alpha": 5886, "ehp": 107619, "neut": 0, "scram": 0, "web": 0, "rep": 0}
+      ] },
+    { "n": "Unsecured Perimeter Transponder Farm", "c": 2, "t": "data", "loot": 26.7, "r": 68,
+      "w": [
+        {"s": [[2, "Emergent Escort", "Trigger"], [1, "Emergent Patroller", ""], [3, "Awakened Patroller", ""]], "dps": 188, "alpha": 1736, "ehp": 63100, "neut": 0, "scram": 0, "web": 2, "rep": 0},
+        {"s": [[2, "Emergent Escort", ""], [4, "Awakened Patroller", "Trigger"], [1, "Awakened Watchman", ""]], "dps": 245, "alpha": 2319, "ehp": 88017, "neut": 6, "scram": 0, "web": 2, "rep": 0},
+        {"s": [[4, "Emergent Escort", "Trigger"], [4, "Emergent Patroller", ""], [1, "Sleepless Patroller", ""]], "dps": 414, "alpha": 4302, "ehp": 107200, "neut": 0, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[4, "Emergent Escort", ""], [3, "Awakened Escort", ""], [5, "Awakened Patroller", ""]], "dps": 466, "alpha": 3968, "ehp": 137033, "neut": 0, "scram": 0, "web": 4, "rep": 0}
+      ] },
+    { "n": "Forgotten Frontier Quarantine Outpost", "c": 3, "t": "relic", "loot": 79.4, "r": 153,
+      "w": [
+        {"s": [[6, "Emergent Defender", ""], [3, "Awakened Preserver", "Trigger"]], "dps": 368, "alpha": 2587, "ehp": 75600, "neut": 0, "scram": 0, "web": 6, "rep": 156},
+        {"s": [[3, "Awakened Defender", "Trigger"], [2, "Awakened Preserver", ""], [3, "Awakened Upholder", ""]], "dps": 462, "alpha": 4012, "ehp": 150850, "neut": 18, "scram": 0, "web": 3, "rep": 104},
+        {"s": [[4, "Emergent Upholder", "Trigger"], [1, "Sleepless Defender", ""]], "dps": 431, "alpha": 5001, "ehp": 105200, "neut": 12, "scram": 0, "web": 1, "rep": 76},
+        {"s": [[4, "Emergent Defender", ""], [2, "Sleepless Preserver", ""]], "dps": 707, "alpha": 10567, "ehp": 188533, "neut": 0, "scram": 0, "web": 4, "rep": 130}
+      ] },
+    { "n": "Forgotten Frontier Recursive Depot", "c": 3, "t": "relic", "loot": 92.5, "r": 177,
+      "w": [
+        {"s": [[4, "Emergent Preserver", ""], [2, "Awakened Defender", "Trigger"]], "dps": 244, "alpha": 2120, "ehp": 60947, "neut": 12, "scram": 4, "web": 4, "rep": 0},
+        {"s": [[3, "Awakened Defender", "Trigger"], [4, "Awakened Upholder", ""]], "dps": 351, "alpha": 3304, "ehp": 129500, "neut": 24, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[2, "Emergent Defender", ""], [2, "Awakened Upholder", ""], [2, "Sleepless Upholder", "Trigger"]], "dps": 1011, "alpha": 6980, "ehp": 145700, "neut": 32, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[2, "Emergent Preserver", ""], [1, "Awakened Upholder", ""], [3, "Sleepless Upholder", ""]], "dps": 1424, "alpha": 9698, "ehp": 185090, "neut": 42, "scram": 2, "web": 3, "rep": 0}
+      ] },
+    { "n": "Unsecured Frontier Database", "c": 3, "t": "data", "loot": 88.4, "r": 176,
+      "w": [
+        {"s": [[3, "Emergent Preserver", "Trigger"], [3, "Awakened Defender", ""]], "dps": 271, "alpha": 2497, "ehp": 85960, "neut": 9, "scram": 3, "web": 3, "rep": 0},
+        {"s": [[4, "Awakened Defender", "Trigger"], [4, "Awakened Upholder", ""]], "dps": 410, "alpha": 3909, "ehp": 156333, "neut": 24, "scram": 0, "web": 4, "rep": 0},
+        {"s": [[3, "Emergent Defender", ""], [3, "Awakened Upholder", ""], [1, "Sleepless Upholder", "Trigger"]], "dps": 638, "alpha": 4557, "ehp": 105750, "neut": 28, "scram": 0, "web": 6, "rep": 0},
+        {"s": [[2, "Emergent Preserver", ""], [3, "Awakened Upholder", ""], [2, "Sleepless Upholder", ""]], "dps": 1072, "alpha": 7486, "ehp": 153190, "neut": 44, "scram": 2, "web": 5, "rep": 0}
+      ] },
+    { "n": "Unsecured Frontier Receiver", "c": 3, "t": "data", "loot": 75.1, "r": 150,
+      "w": [
+        {"s": [[5, "Emergent Defender", ""], [3, "Awakened Preserver", "Trigger"]], "dps": 346, "alpha": 2426, "ehp": 71400, "neut": 0, "scram": 0, "web": 5, "rep": 156},
+        {"s": [[3, "Awakened Defender", ""], [1, "Awakened Preserver", "Trigger"], [3, "Awakened Upholder", ""]], "dps": 385, "alpha": 3472, "ehp": 134050, "neut": 18, "scram": 0, "web": 3, "rep": 52},
+        {"s": [[4, "Emergent Upholder", ""], [1, "Sleepless Defender", "Trigger on Attack"]], "dps": 431, "alpha": 5001, "ehp": 105200, "neut": 12, "scram": 0, "web": 1, "rep": 76},
+        {"s": [[4, "Emergent Defender", ""], [2, "Sleepless Preserver", ""]], "dps": 707, "alpha": 10567, "ehp": 188533, "neut": 0, "scram": 0, "web": 4, "rep": 130}
+      ] },
+    { "n": "Forgotten Frontier Conversion Module", "c": 4, "t": "relic", "loot": 146.5, "r": 96, "notes": ["The EVE University wiki says wave 2 comes when you fail a hack, and that the Sleepless Safeguard in wave 1 spawns only if a Talocan relic can is there. It lists 115M of blue loot against the sheet's 146.5M."],
+      "w": [
+        {"s": [[1, "Wakeful Sentry Tower", ""], [6, "Emergent Defender", ""], [6, "Awakened Defender", ""], [1, "Sleepless Upholder", ""], [1, "Sleepless Safeguard", "Opt"]], "hack": 1, "dps": 1542, "alpha": 15140, "ehp": 422635, "neut": 30, "scram": 1, "web": 7, "rep": 0},
+        {"s": [[5, "Emergent Defender", ""], [5, "Awakened Defender", ""], [3, "Sleepless Defender", "Trigger"]], "dps": 1494, "alpha": 17235, "ehp": 437167, "neut": 0, "scram": 0, "web": 8, "rep": 0},
+        {"s": [[4, "Sleepless Safeguard", ""]], "dps": 2155, "alpha": 25984, "ehp": 659474, "neut": 80, "scram": 4, "web": 4, "rep": 0}
+      ] },
+    { "n": "Forgotten Frontier Evacuation Center", "c": 4, "t": "relic", "loot": 91.6, "r": 110,
+      "w": [
+        {"s": [[4, "Emergent Defender", ""], [1, "Sleepless Preserver", ""], [1, "Sleepless Defender", "Opt"]], "hack": 1, "dps": 761, "alpha": 10074, "ehp": 196667, "neut": 0, "scram": 0, "web": 5, "rep": 65},
+        {"s": [[4, "Awakened Defender", ""], [2, "Sleepless Preserver", "Trigger"]], "dps": 852, "alpha": 12342, "ehp": 279067, "neut": 0, "scram": 0, "web": 0, "rep": 130},
+        {"s": [[2, "Sleepless Defender", ""], [2, "Sleepless Preserver", ""]], "dps": 1339, "alpha": 18861, "ehp": 359733, "neut": 0, "scram": 0, "web": 2, "rep": 130}
+      ] },
+    { "n": "Unsecured Frontier Digital Nexus", "c": 4, "t": "data", "loot": 130.1, "r": 93,
+      "w": [
+        {"s": [[4, "Emergent Defender", ""], [6, "Awakened Defender", ""], [1, "Sleepless Safeguard", "Opt"]], "hack": 1, "dps": 984, "alpha": 10769, "ehp": 342668, "neut": 20, "scram": 1, "web": 5, "rep": 0},
+        {"s": [[4, "Emergent Preserver", ""], [4, "Awakened Defender", ""], [3, "Sleepless Defender", "Trigger"]], "dps": 1446, "alpha": 16736, "ehp": 396613, "neut": 12, "scram": 4, "web": 7, "rep": 0},
+        {"s": [[4, "Sleepless Safeguard", ""]], "dps": 2155, "alpha": 25984, "ehp": 659474, "neut": 80, "scram": 4, "web": 4, "rep": 0}
+      ] },
+    { "n": "Unsecured Frontier Trinary Hub", "c": 4, "t": "data", "loot": 91.6, "r": 110,
+      "w": [
+        {"s": [[4, "Emergent Defender", ""], [1, "Sleepless Preserver", "Trigger"], [1, "Sleepless Defender", "Opt"]], "dps": 761, "alpha": 10074, "ehp": 196667, "neut": 0, "scram": 0, "web": 5, "rep": 65},
+        {"s": [[4, "Awakened Defender", ""], [2, "Sleepless Preserver", "Trigger"]], "dps": 852, "alpha": 12342, "ehp": 279067, "neut": 0, "scram": 0, "web": 0, "rep": 130},
+        {"s": [[2, "Sleepless Defender", ""], [2, "Sleepless Preserver", ""]], "dps": 1339, "alpha": 18861, "ehp": 359733, "neut": 0, "scram": 0, "web": 2, "rep": 130}
+      ] },
+    { "n": "Forgotten Core Data Field", "c": 5, "t": "relic", "loot": 279.0, "r": 197,
+      "w": [
+        {"s": [[6, "Emergent Sentinel", ""], [5, "Awakened Keeper", "Trigger"]], "dps": 456, "alpha": 3636, "ehp": 135850, "neut": 30, "scram": 11, "web": 11, "rep": 0},
+        {"s": [[4, "Emergent Keeper", ""], [4, "Emergent Warden", ""], [3, "Awakened Keeper", "Trigger"], [2, "Awakened Sentinel", ""], [3, "Awakened Warden", ""]], "dps": 868, "alpha": 6930, "ehp": 250323, "neut": 42, "scram": 7, "web": 9, "rep": 278},
+        {"s": [[6, "Emergent Warden", ""], [2, "Sleepless Keeper", "Trigger"], [2, "Sleepless Sentinel", ""]], "dps": 2302, "alpha": 20849, "ehp": 489846, "neut": 78, "scram": 8, "web": 8, "rep": 0},
+        {"s": [[2, "Awakened Keeper", ""], [2, "Awakened Warden", ""], [2, "Sleepless Keeper", ""], [2, "Sleepless Warden", ""]], "dps": 2232, "alpha": 22709, "ehp": 538424, "neut": 36, "scram": 2, "web": 2, "rep": 262}
+      ] },
+    { "n": "Forgotten Core Information Pen", "c": 5, "t": "relic", "loot": 332.9, "r": 206, "notes": ["The sheet's printed wave 1 totals leave out the Sleepless Sentinel that may be there. The wave 1 totals here include it."],
+      "w": [
+        {"s": [[3, "Sleepless Keeper", "Trigger"], [1, "Sleepless Sentinel", "Opt"]], "dps": 2160, "alpha": 17152, "ehp": 413601, "neut": 54, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[4, "Emergent Keeper", ""], [4, "Awakened Warden", ""], [2, "Sleepless Keeper", ""]], "hack": 1, "dps": 1615, "alpha": 11066, "ehp": 300457, "neut": 36, "scram": 0, "web": 0, "rep": 336},
+        {"s": [[3, "Emergent Keeper", ""], [3, "Emergent Warden", ""], [3, "Awakened Sentinel", ""], [4, "Awakened Warden", "Trigger"], [3, "Sleepless Keeper", ""]], "dps": 2507, "alpha": 17907, "ehp": 519766, "neut": 54, "scram": 3, "web": 6, "rep": 310},
+        {"s": [[4, "Emergent Warden", ""], [4, "Awakened Keeper", ""], [5, "Sleepless Keeper", ""]], "dps": 3210, "alpha": 22093, "ehp": 531583, "neut": 96, "scram": 8, "web": 8, "rep": 0}
+      ] },
+    { "n": "Unsecured Frontier Enclave Relay", "c": 5, "t": "data", "loot": 329.9, "r": 172, "notes": ["The sheet's printed wave 1 neut figure leaves out the Sleepless Sentinel that may be there. The figure here includes it."],
+      "w": [
+        {"s": [[3, "Sleepless Keeper", "Trigger"], [1, "Sleepless Sentinel", "Opt"]], "dps": 2160, "alpha": 17152, "ehp": 413601, "neut": 54, "scram": 0, "web": 0, "rep": 0},
+        {"s": [[5, "Emergent Keeper", ""], [4, "Awakened Warden", ""], [2, "Sleepless Keeper", "Trigger"]], "dps": 1637, "alpha": 11237, "ehp": 304857, "neut": 39, "scram": 0, "web": 0, "rep": 362},
+        {"s": [[3, "Emergent Keeper", ""], [4, "Emergent Warden", ""], [3, "Awakened Sentinel", ""], [4, "Awakened Warden", ""], [2, "Sleepless Keeper", "Trigger"]], "dps": 1982, "alpha": 14398, "ehp": 433997, "neut": 45, "scram": 4, "web": 7, "rep": 310},
+        {"s": [[3, "Emergent Warden", ""], [3, "Awakened Warden", ""], [5, "Sleepless Warden", ""]], "dps": 2399, "alpha": 34858, "ehp": 762447, "neut": 9, "scram": 3, "web": 3, "rep": 539}
+      ] },
+    { "n": "Unsecured Frontier Server Bank", "c": 5, "t": "data", "loot": 272.1, "r": 206,
+      "w": [
+        {"s": [[5, "Emergent Sentinel", ""], [5, "Awakened Keeper", "Trigger"]], "dps": 427, "alpha": 3429, "ehp": 129250, "neut": 30, "scram": 10, "web": 10, "rep": 0},
+        {"s": [[3, "Emergent Keeper", ""], [3, "Emergent Warden", ""], [4, "Awakened Keeper", "Trigger"], [2, "Awakened Sentinel", ""], [4, "Awakened Warden", ""]], "dps": 960, "alpha": 7640, "ehp": 288713, "neut": 42, "scram": 7, "web": 9, "rep": 310},
+        {"s": [[5, "Emergent Warden", ""], [2, "Sleepless Keeper", "Trigger"], [1, "Sleepless Sentinel", ""]], "dps": 1797, "alpha": 14811, "ehp": 339271, "neut": 57, "scram": 6, "web": 6, "rep": 0},
+        {"s": [[2, "Awakened Keeper", ""], [3, "Awakened Warden", ""], [2, "Sleepless Keeper", ""], [2, "Sleepless Warden", ""]], "dps": 2331, "alpha": 23404, "ehp": 564824, "neut": 36, "scram": 2, "web": 2, "rep": 320}
+      ] },
+    { "n": "Forgotten Core Assembly Hall", "c": 6, "t": "relic", "loot": 642.5, "r": 123,
+      "w": [
+        {"s": [[6, "Restless Sentry Tower", ""], [5, "Emergent Sentinel", ""], [3, "Sleepless Keeper", ""], [3, "Sleepless Sentinel", ""], [3, "Sleepless Warden", "Trigger"], [1, "Sleepless Guardian", "Opt"]], "dps": 5678, "alpha": 65590, "ehp": 1548908, "neut": 126, "scram": 10, "web": 9, "rep": 219},
+        {"s": [[6, "Awakened Keeper", ""], [3, "Sleepless Keeper", ""], [2, "Sleepless Sentinel", ""], [1, "Sleepless Warden", "Trigger"]], "dps": 3356, "alpha": 32148, "ehp": 811748, "neut": 108, "scram": 8, "web": 8, "rep": 73},
+        {"s": [[6, "Awakened Warden", ""], [3, "Sleepless Keeper", ""], [2, "Sleepless Sentinel", ""], [2, "Sleepless Warden", "Trigger"]], "dps": 4011, "alpha": 39823, "ehp": 989581, "neut": 72, "scram": 2, "web": 2, "rep": 494},
+        {"s": [[10, "Emergent Sentinel", ""], [6, "Awakened Sentinel", ""], [6, "Sleepless Guardian", ""]], "dps": 4906, "alpha": 56848, "ehp": 1873474, "neut": 216, "scram": 22, "web": 22, "rep": 0}
+      ] },
+    { "n": "Forgotten Core Circuitry Disassembler", "c": 6, "t": "relic", "loot": 657.6, "r": 147,
+      "w": [
+        {"s": [[3, "Wakeful Sentry Tower", ""], [4, "Restless Sentry Tower", ""], [9, "Emergent Sentinel", ""], [9, "Emergent Keeper", ""], [9, "Emergent Warden", "Trigger"], [1, "Sleepless Guardian", "Opt"]], "dps": 2115, "alpha": 23279, "ehp": 524652, "neut": 90, "scram": 20, "web": 19, "rep": 234},
+        {"s": [[4, "Emergent Warden", ""], [7, "Awakened Sentinel", ""], [7, "Awakened Keeper", ""], [7, "Awakened Warden", "Trigger"]], "dps": 1778, "alpha": 14828, "ehp": 626157, "neut": 54, "scram": 11, "web": 18, "rep": 406},
+        {"s": [[5, "Emergent Sentinel", ""], [1, "Sleepless Guardian", "Trigger"], [3, "Sleepless Keeper", ""], [3, "Sleepless Sentinel", ""], [3, "Sleepless Warden", ""]], "dps": 5117, "alpha": 57166, "ehp": 1405908, "neut": 126, "scram": 10, "web": 9, "rep": 219},
+        {"s": [[4, "Emergent Keeper", ""], [4, "Emergent Sentinel", ""], [4, "Awakened Keeper", ""], [4, "Awakened Sentinel", ""], [4, "Awakened Warden", ""], [3, "Sleepless Guardian", ""], [2, "Sleepless Keeper", ""], [2, "Sleepless Sentinel", ""], [2, "Sleepless Warden", ""]], "dps": 6060, "alpha": 66226, "ehp": 1915056, "neut": 204, "scram": 16, "web": 17, "rep": 482}
+      ] },
+    { "n": "Unsecured Core Backup Array", "c": 6, "t": "data", "loot": 688.3, "r": 123, "notes": ["The sheet says 4 Upgraded Avengers spawn here when capitals are used."],
+      "w": [
+        {"s": [[3, "Wakeful Sentry Tower", ""], [3, "Restless Sentry Tower", ""], [10, "Emergent Sentinel", ""], [1, "Sleepless Guardian", "Opt"], [3, "Sleepless Keeper", ""], [2, "Sleepless Sentinel", ""], [2, "Sleepless Warden", "Trigger"]], "dps": 4902, "alpha": 53564, "ehp": 1273260, "neut": 108, "scram": 14, "web": 13, "rep": 146},
+        {"s": [[6, "Awakened Warden", ""], [3, "Sleepless Keeper", ""], [3, "Sleepless Sentinel", ""], [2, "Sleepless Warden", "Trigger"]], "dps": 4476, "alpha": 45569, "ehp": 1137295, "neut": 90, "scram": 3, "web": 3, "rep": 494},
+        {"s": [[4, "Awakened Warden", ""], [3, "Sleepless Keeper", ""], [3, "Sleepless Sentinel", ""], [3, "Sleepless Warden", "Trigger"]], "dps": 4673, "alpha": 50558, "ehp": 1219429, "neut": 90, "scram": 3, "web": 3, "rep": 451},
+        {"s": [[10, "Emergent Sentinel", ""], [8, "Awakened Sentinel", ""], [6, "Sleepless Guardian", ""]], "dps": 5058, "alpha": 58403, "ehp": 1957807, "neut": 216, "scram": 22, "web": 24, "rep": 0}
+      ] },
+    { "n": "Unsecured Core Emergence", "c": 6, "t": "data", "loot": 627.1, "r": 140,
+      "w": [
+        {"s": [[4, "Wakeful Sentry Tower", ""], [4, "Restless Sentry Tower", ""], [9, "Emergent Sentinel", ""], [9, "Emergent Keeper", ""], [9, "Emergent Warden", "Trigger"], [1, "Sleepless Guardian", "Opt"]], "dps": 2187, "alpha": 24371, "ehp": 539819, "neut": 90, "scram": 20, "web": 19, "rep": 234},
+        {"s": [[4, "Emergent Watchman", ""], [7, "Awakened Keeper", ""], [7, "Awakened Sentinel", ""], [7, "Awakened Warden", "Trigger"]], "dps": 1665, "alpha": 14038, "ehp": 622717, "neut": 54, "scram": 7, "web": 14, "rep": 406},
+        {"s": [[5, "Emergent Sentinel", ""], [1, "Sleepless Guardian", "Trigger"], [3, "Sleepless Keeper", ""], [3, "Sleepless Sentinel", ""], [3, "Sleepless Warden", ""]], "dps": 5117, "alpha": 57166, "ehp": 1405908, "neut": 126, "scram": 10, "web": 9, "rep": 219},
+        {"s": [[4, "Emergent Keeper", ""], [4, "Emergent Sentinel", ""], [4, "Awakened Keeper", ""], [4, "Awakened Sentinel", ""], [4, "Awakened Warden", ""], [3, "Sleepless Guardian", "Opt"], [2, "Sleepless Keeper", ""], [2, "Sleepless Sentinel", ""], [2, "Sleepless Warden", ""]], "dps": 6060, "alpha": 66226, "ehp": 1915056, "neut": 204, "scram": 16, "web": 17, "rep": 482}
+      ] }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function worst(s) { return Math.max.apply(null, s.w.map(function (w) { return w.dps; })); }
+  function threat(dps) { return dps < 150 ? "low" : dps < 700 ? "mid" : "high"; }
+
+  var CLASS_CHIPS = [["all", "All"], ["1", "C1"], ["2", "C2"], ["3", "C3"], ["4", "C4"], ["5", "C5"], ["6", "C6"]];
+  var TYPE_CHIPS = [["all", "Both"], ["relic", "Relic"], ["data", "Data"]];
+  var state = { c: "all", t: "all", sort: "class" };
+  var open = {};
+
+  function chips(id, items, key) {
+    $(id).innerHTML = items.map(function (it) {
+      var col = key === "c" && it[0] !== "all" ? " cc cl" + it[0] : "";
+      return '<button type="button" class="chip' + col + '" data-v="' + it[0] + '" aria-pressed="' + (state[key] === it[0]) + '">' + it[1] + "</button>";
+    }).join("");
+  }
+
+  // the .sr punctuation is for screen readers and the PDF edition
+  function cell(label, cls, text) {
+    return '<span class="cell"><span class="lab">' + label + '<span class="sr">:</span></span><span class="' + cls + '">' + text + '<span class="sr">.</span></span></span>';
+  }
+
+  function nextWave(w, last) {
+    if (last) return "Last wave";
+    if (w.hack) return "The hack";
+    var t = w.s.filter(function (x) { return x[2].indexOf("Trigger") === 0; })[0];
+    return (t[2] === "Trigger on Attack" ? "Attack the " : "Kill the ") + t[1];
+  }
+
+  function effects(w) {
+    var out = [];
+    if (w.scram) out.push("scram " + w.scram);
+    if (w.web) out.push(w.web + (w.web === 1 ? " web" : " webs"));
+    if (w.neut) out.push("neut " + w.neut + " GJ/s");
+    if (w.rep) out.push("Sleepers rep " + w.rep + " HP/s");
+    return out.length ? cap(out.join(", ")) : "None";
+  }
+
+  function waveRow(w, i, all) {
+    var ships = w.s.map(function (x, j) {
+      return "<span>" + x[0] + " " + x[1] + (x[2] === "Opt" ? ' <em class="opt">(may not spawn)</em>' : "") + (j < w.s.length - 1 ? '<b class="sr">,</b>' : "") + "</span>";
+    }).join("");
+    return '<tr><td class="w"><strong>Wave ' + (i + 1) + '</strong></td><td class="ships" data-l="Sleepers">' + ships +
+      '</td><td class="next" data-l="Next wave">' + nextWave(w, i === all.length - 1) +
+      '</td><td class="n mono" data-l="DPS">' + fmt(w.dps) + '</td><td class="n mono" data-l="Alpha">' + fmt(w.alpha) +
+      '</td><td class="n mono" data-l="EHP">' + fmt(w.ehp) + '</td><td class="fx" data-l="Effects">' + effects(w) + "</td></tr>";
+  }
+
+  function siteRow(s) {
+    var dps = worst(s);
+    var ehp = s.w.reduce(function (a, w) { return a + w.ehp; }, 0);
+    return '<details class="site" data-n="' + s.n + '"' + (open[s.n] ? " open" : "") + '><summary><h3 class="site-name">' + s.n + '</h3><div class="stats">' +
+      cell("Class", "val cl" + s.c, "C" + s.c) +
+      cell("Type", "val", cap(s.t)) +
+      cell("Worst wave", "pill " + threat(dps), fmt(dps) + " DPS") +
+      cell("Total EHP", "val", fmt(ehp)) +
+      cell("Blue loot", "val", s.loot.toFixed(1) + "M ISK") +
+      '</div></summary><div class="body"><table class="waves"><thead><tr><th>Wave</th><th>Sleepers</th><th>Next wave</th><th class="n">DPS</th><th class="n">Alpha</th><th class="n">EHP</th><th>Effects</th></tr></thead><tbody>' +
+      s.w.map(waveRow).join("") + "</tbody></table>" +
+      (s.notes || []).map(function (n) { return '<p class="note">' + n + "</p>"; }).join("") + "</div></details>";
+  }
+
+  function render() {
+    chips("classChips", CLASS_CHIPS, "c");
+    chips("typeChips", TYPE_CHIPS, "t");
+    var list = SITES.filter(function (s) {
+      return (state.c === "all" || String(s.c) === state.c) && (state.t === "all" || s.t === state.t);
+    });
+    if (state.sort === "dps") list.sort(function (a, b) { return worst(a) - worst(b); });
+    if (state.sort === "loot") list.sort(function (a, b) { return b.loot - a.loot; });
+    var prev = 0;
+    $("sites").innerHTML = list.map(function (s) {
+      var h = state.sort === "class" && s.c !== prev ? '<h2 class="cl' + s.c + '">Class ' + s.c + "</h2>" : "";
+      prev = s.c;
+      return h + siteRow(s);
+    }).join("");
+  }
+
+  function onChip(id, key) {
+    $(id).addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      render();
+      $(id).querySelector('[data-v="' + state[key] + '"]').focus();
+    });
+  }
+  onChip("classChips", "c");
+  onChip("typeChips", "t");
+  $("sort").addEventListener("change", function () { state.sort = this.value; render(); });
+  $("sites").addEventListener("toggle", function (e) { open[e.target.getAttribute("data-n")] = e.target.open; }, true);
+
+  var HULL = { F: "Frigate", C: "Cruiser", B: "Battleship", T: "Tower" };
+  $("slTbl").innerHTML = '<thead><tr><th>Sleeper</th><th>Hull</th><th class="n">DPS</th><th class="n">EHP</th><th class="n">Scram</th><th class="n">Web</th><th class="n">Neut</th><th class="n">Rep</th><th class="n">Sig</th><th class="n">Speed</th><th class="n">Orbit</th></tr></thead><tbody>' +
+    Object.keys(SLEEPERS).map(function (k) {
+      var v = SLEEPERS[k];
+      return "<tr><td>" + k + "</td><td>" + HULL[v.cls] + "</td>" +
+        [v.dps, v.ehp, v.scram, v.web, v.neut, v.rep, v.sig, v.spd].map(function (n) { return '<td class="n mono">' + fmt(n) + "</td>"; }).join("") +
+        '<td class="n mono">' + v.orb / 1000 + "</td></tr>";
+    }).join("") + "</tbody>";
+  render();
+})();
+</script>
+</body>
+</html>
