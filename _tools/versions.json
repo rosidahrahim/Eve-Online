@@ -117,6 +117,22 @@
       ]
     },
     {
+      "slug": "relic-data",
+      "title": "Relic and Data Sites",
+      "file": "Relic-and-Data-Sites",
+      "docx": "Relic and Data Sites",
+      "desc": "The 24 Sleeper relic and data sites in C1 to C6: waves, triggers, DPS and blue loot, and which sites are safe to hack.",
+      "version": "1.0",
+      "date": "2026-12-23",
+      "history": [
+        {
+          "version": "1.0",
+          "date": "2026-12-23",
+          "change": "First edition, from Rykki's wormhole site guide."
+        }
+      ]
+    },
+    {
       "slug": "sop",
       "title": "SOP: Gas Harvesting and Transport",
       "file": "SOP-Gas-Harvesting-and-Transport",
